@@ -22,6 +22,7 @@ and cheap.
 """
 from __future__ import annotations
 
+from .dataset_synth import SynthesisRecord, SynthesisReport, synthesize
 from .judge import JudgeResult, rule_based_judge
 from .llm_judge import (
     AggregateStats,
@@ -43,4 +44,7 @@ __all__ = [
     "expand_seed",
     "expand_seeds",
     "available_factor",
+    "SynthesisRecord",
+    "SynthesisReport",
+    "synthesize",
 ]
