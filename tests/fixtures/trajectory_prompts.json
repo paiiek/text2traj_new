@@ -1,0 +1,12 @@
+[
+  {"id": "traj-01", "text": "a car passes from left to right over two seconds",                              "expected_mode": "trajectory", "direction": "lateral",      "min_keyframes": 2, "max_keyframes": 6},
+  {"id": "traj-02", "text": "a helicopter circles overhead clockwise twice",                                 "expected_mode": "trajectory", "direction": "lateral",      "min_keyframes": 4, "max_keyframes": 12},
+  {"id": "traj-03", "text": "footsteps approach from behind, pause, then continue past on the right",        "expected_mode": "trajectory", "direction": "approaching",  "min_keyframes": 3, "max_keyframes": 8},
+  {"id": "traj-04", "text": "a bird flies from front-left to back-right",                                    "expected_mode": "trajectory", "direction": "lateral",      "min_keyframes": 2, "max_keyframes": 6},
+  {"id": "traj-05", "text": "thunder rumbles on the horizon, drifting overhead, then fading to front-left",  "expected_mode": "trajectory", "direction": "lateral",      "min_keyframes": 3, "max_keyframes": 8},
+  {"id": "traj-06", "text": "a swarm of insects crosses from right to left across my face",                  "expected_mode": "trajectory", "direction": "lateral",      "min_keyframes": 2, "max_keyframes": 6},
+  {"id": "traj-07", "text": "a train approaches from far behind and passes by on the left",                  "expected_mode": "trajectory", "direction": "approaching",  "min_keyframes": 3, "max_keyframes": 8},
+  {"id": "traj-08", "text": "a boat motor recedes into the distance over five seconds",                      "expected_mode": "trajectory", "direction": "receding",     "min_keyframes": 2, "max_keyframes": 6},
+  {"id": "traj-09", "text": "a bee zigzags around my head from left ear to right ear",                       "expected_mode": "trajectory", "direction": "lateral",      "min_keyframes": 4, "max_keyframes": 10},
+  {"id": "traj-10", "text": "a siren wails as it speeds past from front-right to behind-left",               "expected_mode": "trajectory", "direction": "lateral",      "min_keyframes": 3, "max_keyframes": 8}
+]

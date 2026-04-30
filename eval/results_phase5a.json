@@ -1,0 +1,2336 @@
+{
+  "total": 31,
+  "passed": 26,
+  "pass_rate": 0.8387,
+  "ac_target": 0.8,
+  "ac_met": true,
+  "wall_clock_sec": 157.8,
+  "mean_score": 8.299,
+  "by_category": {
+    "edge": {
+      "pass": "3/5",
+      "mean_score": 6.3
+    },
+    "kr_en": {
+      "pass": "6/6",
+      "mean_score": 9.67
+    },
+    "long": {
+      "pass": "6/6",
+      "mean_score": 9.01
+    },
+    "metaphor": {
+      "pass": "8/8",
+      "mean_score": 9.47
+    },
+    "poetic": {
+      "pass": "3/6",
+      "mean_score": 6.33
+    }
+  },
+  "results": [
+    {
+      "id": "ood-meta-01",
+      "category": "metaphor",
+      "expected_mode": "trajectory",
+      "direction": "approaching",
+      "text": "a soul drifting from the heavens to the earth below",
+      "elapsed_sec": 4.44,
+      "output": [
+        {
+          "label": "soul",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.0,
+              "el": 1.5707963267948966,
+              "dist": 0.9,
+              "gain": 0.2,
+              "lpf_hz": 800.0
+            },
+            {
+              "t": 4.0,
+              "az": 0.0,
+              "el": 0.6,
+              "dist": 0.65,
+              "gain": 0.5,
+              "lpf_hz": 3000.0
+            },
+            {
+              "t": 8.0,
+              "az": 0.0,
+              "el": 0.1,
+              "dist": 0.3,
+              "gain": 0.8,
+              "lpf_hz": 10000.0
+            },
+            {
+              "t": 12.0,
+              "az": 0.0,
+              "el": -0.3,
+              "dist": 0.1,
+              "gain": 1.0
+            }
+          ]
+        }
+      ],
+      "judge": {
+        "total": 10.0,
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0,
+        "passed": true,
+        "notes": []
+      }
+    },
+    {
+      "id": "ood-meta-02",
+      "category": "metaphor",
+      "expected_mode": "trajectory",
+      "direction": "approaching",
+      "text": "thunder rolling in from afar, then crashing overhead",
+      "elapsed_sec": 3.34,
+      "output": [
+        {
+          "label": "thunder",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -2.8,
+              "el": 0.3,
+              "dist": 0.92,
+              "gain": 0.2,
+              "lpf_hz": 300.0
+            },
+            {
+              "t": 3.0,
+              "az": -1.5,
+              "el": 0.6,
+              "dist": 0.6,
+              "gain": 0.5,
+              "lpf_hz": 800.0
+            },
+            {
+              "t": 6.0,
+              "az": 0.0,
+              "el": 1.5707963267948966,
+              "dist": 0.08,
+              "gain": 1.0,
+              "lpf_hz": 8000.0
+            }
+          ]
+        }
+      ],
+      "judge": {
+        "total": 10.0,
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0,
+        "passed": true,
+        "notes": []
+      }
+    },
+    {
+      "id": "ood-meta-03",
+      "category": "metaphor",
+      "expected_mode": "trajectory",
+      "direction": "lateral",
+      "text": "the silence creeping behind me until it surrounds the room",
+      "elapsed_sec": 4.38,
+      "output": [
+        {
+          "label": "silence (ambient room tone)",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 3.14,
+              "el": 0.0,
+              "dist": 0.85,
+              "gain": 0.35,
+              "lpf_hz": 800
+            },
+            {
+              "t": 3.0,
+              "az": 2.2,
+              "el": 0.1,
+              "dist": 0.7,
+              "gain": 0.28,
+              "lpf_hz": 600
+            },
+            {
+              "t": 6.0,
+              "az": 1.0,
+              "el": 0.15,
+              "dist": 0.55,
+              "gain": 0.22,
+              "lpf_hz": 400
+            },
+            {
+              "t": 9.0,
+              "az": 0.0,
+              "el": 0.2,
+              "dist": 0.4,
+              "gain": 0.15,
+              "lpf_hz": 250
+            },
+            {
+              "t": 12.0,
+              "az": -1.0,
+              "el": 0.15,
+              "dist": 0.3,
+              "gain": 0.1,
+              "lpf_hz": 150
+            },
+            {
+              "t": 15.0,
+              "az": -2.2,
+              "el": 0.1,
+              "dist": 0.2,
+              "gain": 0.05,
+              "lpf_hz": 80
+            },
+            {
+              "t": 18.0,
+              "az": 3.14,
+              "el": 0.0,
+              "dist": 0.1,
+              "gain": 0.02,
+              "lpf_hz": 40
+            }
+          ]
+        }
+      ],
+      "judge": {
+        "total": 10.0,
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0,
+        "passed": true,
+        "notes": []
+      }
+    },
+    {
+      "id": "ood-meta-04",
+      "category": "metaphor",
+      "expected_mode": "trajectory",
+      "direction": "receding",
+      "text": "a memory fading into the distance, getting quieter as it goes",
+      "elapsed_sec": 3.68,
+      "output": [
+        {
+          "label": "memory",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.05,
+              "gain": 1.0,
+              "lpf_hz": 18000
+            },
+            {
+              "t": 3.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.4,
+              "gain": 0.6,
+              "lpf_hz": 8000
+            },
+            {
+              "t": 6.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.75,
+              "gain": 0.25,
+              "lpf_hz": 3000
+            },
+            {
+              "t": 9.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.95,
+              "gain": 0.05,
+              "lpf_hz": 800
+            }
+          ]
+        }
+      ],
+      "judge": {
+        "total": 10.0,
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0,
+        "passed": true,
+        "notes": []
+      }
+    },
+    {
+      "id": "ood-meta-05",
+      "category": "metaphor",
+      "expected_mode": "trajectory",
+      "direction": "lateral",
+      "text": "regret circling overhead like a slow black bird",
+      "elapsed_sec": 6.28,
+      "output": [
+        {
+          "label": "regret (slow black bird)",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.0,
+              "el": 0.8,
+              "dist": 0.5,
+              "gain": 0.5,
+              "lpf_hz": 3000
+            },
+            {
+              "t": 3.0,
+              "az": 1.5707963267948966,
+              "el": 0.9,
+              "dist": 0.55,
+              "gain": 0.55,
+              "lpf_hz": 2800
+            },
+            {
+              "t": 6.0,
+              "az": 3.141592653589793,
+              "el": 0.85,
+              "dist": 0.6,
+              "gain": 0.5,
+              "lpf_hz": 2600
+            },
+            {
+              "t": 9.0,
+              "az": -1.5707963267948966,
+              "el": 0.9,
+              "dist": 0.55,
+              "gain": 0.55,
+              "lpf_hz": 2800
+            },
+            {
+              "t": 12.0,
+              "az": 0.0,
+              "el": 0.8,
+              "dist": 0.5,
+              "gain": 0.5,
+              "lpf_hz": 3000
+            },
+            {
+              "t": 15.0,
+              "az": 1.5707963267948966,
+              "el": 0.95,
+              "dist": 0.65,
+              "gain": 0.45,
+              "lpf_hz": 2500
+            },
+            {
+              "t": 18.0,
+              "az": 3.141592653589793,
+              "el": 1.0,
+              "dist": 0.7,
+              "gain": 0.4,
+              "lpf_hz": 2200
+            },
+            {
+              "t": 21.0,
+              "az": -1.5707963267948966,
+              "el": 1.1,
+              "dist": 0.75,
+              "gain": 0.35,
+              "lpf_hz": 2000
+            },
+            {
+              "t": 24.0,
+              "az": 0.0,
+              "el": 1.3,
+              "dist": 0.85,
+              "gain": 0.25,
+              "lpf_hz": 1800
+            }
+          ]
+        }
+      ],
+      "judge": {
+        "total": 10.0,
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0,
+        "passed": true,
+        "notes": []
+      }
+    },
+    {
+      "id": "ood-meta-06",
+      "category": "metaphor",
+      "expected_mode": "trajectory",
+      "direction": "approaching",
+      "text": "a whisper that crawls up your spine from below",
+      "elapsed_sec": 3.65,
+      "output": [
+        {
+          "label": "whisper",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.0,
+              "el": -1.5707963267948966,
+              "dist": 0.15,
+              "gain": 0.3,
+              "lpf_hz": 3500.0
+            },
+            {
+              "t": 3.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.1,
+              "gain": 0.55,
+              "lpf_hz": 6000.0
+            },
+            {
+              "t": 5.5,
+              "az": 0.0,
+              "el": 1.2,
+              "dist": 0.07,
+              "gain": 0.8,
+              "lpf_hz": 9000.0
+            }
+          ]
+        }
+      ],
+      "judge": {
+        "total": 9.0,
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 1.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0,
+        "passed": true,
+        "notes": []
+      }
+    },
+    {
+      "id": "ood-meta-07",
+      "category": "metaphor",
+      "expected_mode": "trajectory",
+      "direction": "lateral",
+      "text": "the dawn breaking over the eastern hills with birdcalls scattering everywhere",
+      "elapsed_sec": 11.61,
+      "output": [
+        {
+          "label": "bird 1 (near, front-right)",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.4,
+              "el": 0.3,
+              "dist": 0.15,
+              "gain": 0.0
+            },
+            {
+              "t": 2.0,
+              "az": 0.4,
+              "el": 0.3,
+              "dist": 0.15,
+              "gain": 0.8
+            },
+            {
+              "t": 6.0,
+              "az": 0.6,
+              "el": 0.4,
+              "dist": 0.2,
+              "gain": 0.9
+            },
+            {
+              "t": 12.0,
+              "az": 0.8,
+              "el": 0.5,
+              "dist": 0.25,
+              "gain": 0.7
+            }
+          ]
+        },
+        {
+          "label": "bird 2 (far, left)",
+          "keyframes": [
+            {
+              "t": 1.0,
+              "az": -1.1,
+              "el": 0.4,
+              "dist": 0.75,
+              "gain": 0.0
+            },
+            {
+              "t": 3.0,
+              "az": -1.1,
+              "el": 0.4,
+              "dist": 0.75,
+              "gain": 0.5
+            },
+            {
+              "t": 8.0,
+              "az": -0.9,
+              "el": 0.5,
+              "dist": 0.7,
+              "gain": 0.6
+            },
+            {
+              "t": 12.0,
+              "az": -0.8,
+              "el": 0.5,
+              "dist": 0.65,
+              "gain": 0.5
+            }
+          ]
+        },
+        {
+          "label": "bird 3 (mid, rear-right)",
+          "keyframes": [
+            {
+              "t": 2.5,
+              "az": 2.0,
+              "el": 0.6,
+              "dist": 0.55,
+              "gain": 0.0
+            },
+            {
+              "t": 4.0,
+              "az": 2.0,
+              "el": 0.6,
+              "dist": 0.55,
+              "gain": 0.6
+            },
+            {
+              "t": 9.0,
+              "az": 1.8,
+              "el": 0.7,
+              "dist": 0.5,
+              "gain": 0.7
+            },
+            {
+              "t": 12.0,
+              "az": 1.6,
+              "el": 0.7,
+              "dist": 0.5,
+              "gain": 0.6
+            }
+          ]
+        },
+        {
+          "label": "bird 4 (very far, above-east)",
+          "keyframes": [
+            {
+              "t": 3.5,
+              "az": 0.2,
+              "el": 0.8,
+              "dist": 0.9,
+              "gain": 0.0,
+              "lpf_hz": 3000
+            },
+            {
+              "t": 5.5,
+              "az": 0.2,
+              "el": 0.8,
+              "dist": 0.9,
+              "gain": 0.4,
+              "lpf_hz": 3000
+            },
+            {
+              "t": 10.0,
+              "az": 0.3,
+              "el": 0.85,
+              "dist": 0.85,
+              "gain": 0.45,
+              "lpf_hz": 4000
+            },
+            {
+              "t": 12.0,
+              "az": 0.3,
+              "el": 0.85,
+              "dist": 0.85,
+              "gain": 0.45,
+              "lpf_hz": 4000
+            }
+          ]
+        },
+        {
+          "label": "bird 5 (mid, rear-left)",
+          "keyframes": [
+            {
+              "t": 1.5,
+              "az": -2.3,
+              "el": 0.35,
+              "dist": 0.6,
+              "gain": 0.0
+            },
+            {
+              "t": 4.5,
+              "az": -2.3,
+              "el": 0.35,
+              "dist": 0.6,
+              "gain": 0.55
+            },
+            {
+              "t": 12.0,
+              "az": -2.1,
+              "el": 0.45,
+              "dist": 0.55,
+              "gain": 0.6
+            }
+          ]
+        },
+        {
+          "label": "dawn ambience (eastern hills)",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.0,
+              "el": 0.2,
+              "dist": 0.95,
+              "gain": 0.0,
+              "lpf_hz": 800
+            },
+            {
+              "t": 4.0,
+              "az": 0.0,
+              "el": 0.3,
+              "dist": 0.9,
+              "gain": 0.3,
+              "lpf_hz": 2000
+            },
+            {
+              "t": 12.0,
+              "az": 0.0,
+              "el": 0.4,
+              "dist": 0.85,
+              "gain": 0.5,
+              "lpf_hz": 6000
+            }
+          ]
+        }
+      ],
+      "judge": {
+        "total": 7.75,
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 0.8333333333333334,
+        "dynamic_range": 1.6666666666666667,
+        "envelope_coherence": 1.25,
+        "passed": true,
+        "notes": []
+      }
+    },
+    {
+      "id": "ood-meta-08",
+      "category": "metaphor",
+      "expected_mode": "trajectory",
+      "direction": "lateral",
+      "text": "the heart of the storm passing directly overhead and then gone",
+      "elapsed_sec": 7.29,
+      "output": [
+        {
+          "label": "thunder",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -3.14,
+              "el": 0.3,
+              "dist": 0.85,
+              "gain": 0.3,
+              "lpf_hz": 800
+            },
+            {
+              "t": 4.0,
+              "az": -1.57,
+              "el": 0.7,
+              "dist": 0.5,
+              "gain": 0.7,
+              "lpf_hz": 1800
+            },
+            {
+              "t": 8.0,
+              "az": 0.0,
+              "el": 1.57,
+              "dist": 0.15,
+              "gain": 1.0
+            },
+            {
+              "t": 12.0,
+              "az": 1.57,
+              "el": 0.7,
+              "dist": 0.5,
+              "gain": 0.7,
+              "lpf_hz": 1800
+            },
+            {
+              "t": 16.0,
+              "az": 3.14,
+              "el": 0.3,
+              "dist": 0.85,
+              "gain": 0.3,
+              "lpf_hz": 800
+            }
+          ]
+        },
+        {
+          "label": "rain",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.0,
+              "el": 0.8,
+              "dist": 0.9,
+              "gain": 0.2,
+              "lpf_hz": 1200
+            },
+            {
+              "t": 6.0,
+              "az": 0.0,
+              "el": 1.0,
+              "dist": 0.3,
+              "gain": 0.85
+            },
+            {
+              "t": 8.0,
+              "az": 0.0,
+              "el": 1.2,
+              "dist": 0.1,
+              "gain": 1.0
+            },
+            {
+              "t": 12.0,
+              "az": 0.0,
+              "el": 1.0,
+              "dist": 0.4,
+              "gain": 0.7
+            },
+            {
+              "t": 16.0,
+              "az": 0.0,
+              "el": 0.6,
+              "dist": 0.9,
+              "gain": 0.15,
+              "lpf_hz": 1000
+            }
+          ]
+        },
+        {
+          "label": "wind",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -2.0,
+              "el": 0.2,
+              "dist": 0.8,
+              "gain": 0.25,
+              "lpf_hz": 600
+            },
+            {
+              "t": 5.0,
+              "az": -0.5,
+              "el": 0.5,
+              "dist": 0.4,
+              "gain": 0.6
+            },
+            {
+              "t": 8.0,
+              "az": 0.0,
+              "el": 0.9,
+              "dist": 0.2,
+              "gain": 0.9
+            },
+            {
+              "t": 11.0,
+              "az": 0.8,
+              "el": 0.5,
+              "dist": 0.45,
+              "gain": 0.55
+            },
+            {
+              "t": 16.0,
+              "az": 2.5,
+              "el": 0.2,
+              "dist": 0.9,
+              "gain": 0.2,
+              "lpf_hz": 500
+            }
+          ]
+        }
+      ],
+      "judge": {
+        "total": 9.0,
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 1.0,
+        "passed": true,
+        "notes": []
+      }
+    },
+    {
+      "id": "ood-long-01",
+      "category": "long",
+      "expected_mode": "trajectory",
+      "direction": "lateral",
+      "text": "a small propeller plane appears from far behind on the right, climbs slowly overhead, banks left, and disappears toward the horizon ahead",
+      "elapsed_sec": 5.79,
+      "output": [
+        {
+          "label": "propeller plane",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 2.8,
+              "el": -0.1,
+              "dist": 0.95,
+              "gain": 0.15,
+              "lpf_hz": 800
+            },
+            {
+              "t": 4.0,
+              "az": 2.0,
+              "el": 0.3,
+              "dist": 0.75,
+              "gain": 0.45,
+              "lpf_hz": 2000
+            },
+            {
+              "t": 8.0,
+              "az": 1.0,
+              "el": 0.8,
+              "dist": 0.45,
+              "gain": 0.75
+            },
+            {
+              "t": 12.0,
+              "az": 0.0,
+              "el": 1.2,
+              "dist": 0.25,
+              "gain": 1.0
+            },
+            {
+              "t": 16.0,
+              "az": -1.0,
+              "el": 0.7,
+              "dist": 0.45,
+              "gain": 0.75
+            },
+            {
+              "t": 20.0,
+              "az": -2.0,
+              "el": 0.2,
+              "dist": 0.75,
+              "gain": 0.4,
+              "lpf_hz": 2000
+            },
+            {
+              "t": 25.0,
+              "az": -3.0,
+              "el": 0.05,
+              "dist": 0.95,
+              "gain": 0.1,
+              "lpf_hz": 700
+            }
+          ]
+        }
+      ],
+      "judge": {
+        "total": 9.0,
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 1.0,
+        "passed": true,
+        "notes": []
+      }
+    },
+    {
+      "id": "ood-long-02",
+      "category": "long",
+      "expected_mode": "trajectory",
+      "direction": "approaching",
+      "text": "footsteps approach from the hallway, pause briefly at the doorway behind me, walk past my left side, and continue toward the kitchen ahead",
+      "elapsed_sec": 3.93,
+      "output": [
+        {
+          "label": "footsteps",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 3.14,
+              "el": 0.0,
+              "dist": 0.9,
+              "gain": 0.3
+            },
+            {
+              "t": 2.5,
+              "az": 3.14,
+              "el": 0.0,
+              "dist": 0.25,
+              "gain": 0.7
+            },
+            {
+              "t": 3.5,
+              "az": 3.14,
+              "el": 0.0,
+              "dist": 0.2,
+              "gain": 0.75
+            },
+            {
+              "t": 5.0,
+              "az": -1.5708,
+              "el": 0.0,
+              "dist": 0.2,
+              "gain": 0.8
+            },
+            {
+              "t": 7.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.55
+            },
+            {
+              "t": 9.5,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.85,
+              "gain": 0.3
+            }
+          ]
+        }
+      ],
+      "judge": {
+        "total": 9.2,
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 1.2,
+        "passed": true,
+        "notes": []
+      }
+    },
+    {
+      "id": "ood-long-03",
+      "category": "long",
+      "expected_mode": "trajectory",
+      "direction": "approaching",
+      "text": "thunder begins as a distant rumble far ahead, rolls slowly closer, breaks directly above, and then continues fading off behind on the left",
+      "elapsed_sec": 5.13,
+      "output": [
+        {
+          "label": "thunder",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.0,
+              "el": 0.1,
+              "dist": 0.95,
+              "gain": 0.2,
+              "lpf_hz": 200
+            },
+            {
+              "t": 3.0,
+              "az": 0.0,
+              "el": 0.3,
+              "dist": 0.7,
+              "gain": 0.5,
+              "lpf_hz": 400
+            },
+            {
+              "t": 6.0,
+              "az": 0.0,
+              "el": 0.7,
+              "dist": 0.35,
+              "gain": 0.85,
+              "lpf_hz": 1200
+            },
+            {
+              "t": 8.0,
+              "az": 0.0,
+              "el": 1.5707963267948966,
+              "dist": 0.1,
+              "gain": 1.0,
+              "lpf_hz": 6000
+            },
+            {
+              "t": 11.0,
+              "az": -1.2,
+              "el": 0.5,
+              "dist": 0.55,
+              "gain": 0.55,
+              "lpf_hz": 800
+            },
+            {
+              "t": 14.0,
+              "az": -2.2,
+              "el": 0.2,
+              "dist": 0.85,
+              "gain": 0.25,
+              "lpf_hz": 250
+            }
+          ]
+        }
+      ],
+      "judge": {
+        "total": 9.2,
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 1.2,
+        "passed": true,
+        "notes": []
+      }
+    },
+    {
+      "id": "ood-long-04",
+      "category": "long",
+      "expected_mode": "trajectory",
+      "direction": "lateral",
+      "text": "a hummingbird darts up to the feeder on my right, hovers a moment, zips out to the front, circles back behind, and finally disappears upward",
+      "elapsed_sec": 4.79,
+      "output": [
+        {
+          "label": "hummingbird",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 1.5,
+              "el": 0.1,
+              "dist": 0.7,
+              "gain": 0.4
+            },
+            {
+              "t": 1.0,
+              "az": 1.4,
+              "el": 0.1,
+              "dist": 0.1,
+              "gain": 0.9
+            },
+            {
+              "t": 2.5,
+              "az": 1.3,
+              "el": 0.1,
+              "dist": 0.1,
+              "gain": 0.9
+            },
+            {
+              "t": 3.5,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.2,
+              "gain": 0.85
+            },
+            {
+              "t": 5.0,
+              "az": -3.0,
+              "el": 0.1,
+              "dist": 0.3,
+              "gain": 0.75
+            },
+            {
+              "t": 6.5,
+              "az": 3.0,
+              "el": 0.3,
+              "dist": 0.5,
+              "gain": 0.6
+            },
+            {
+              "t": 8.0,
+              "az": 0.3,
+              "el": 1.2,
+              "dist": 0.85,
+              "gain": 0.2,
+              "lpf_hz": 3000
+            }
+          ]
+        }
+      ],
+      "judge": {
+        "total": 9.0,
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 1.0,
+        "passed": true,
+        "notes": []
+      }
+    },
+    {
+      "id": "ood-long-05",
+      "category": "long",
+      "expected_mode": "trajectory",
+      "direction": "approaching",
+      "text": "a fire engine siren grows louder from far down the street ahead, screams past on the right, and slowly fades behind into the city blocks",
+      "elapsed_sec": 5.2,
+      "output": [
+        {
+          "label": "fire engine siren",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.95,
+              "gain": 0.15,
+              "lpf_hz": 800
+            },
+            {
+              "t": 3.0,
+              "az": 0.3,
+              "el": 0.0,
+              "dist": 0.6,
+              "gain": 0.6,
+              "lpf_hz": 3000
+            },
+            {
+              "t": 5.5,
+              "az": 1.45,
+              "el": 0.0,
+              "dist": 0.1,
+              "gain": 1.0,
+              "lpf_hz": 24000
+            },
+            {
+              "t": 7.0,
+              "az": 2.4,
+              "el": 0.0,
+              "dist": 0.35,
+              "gain": 0.65,
+              "lpf_hz": 5000
+            },
+            {
+              "t": 10.0,
+              "az": 2.9,
+              "el": 0.0,
+              "dist": 0.7,
+              "gain": 0.3,
+              "lpf_hz": 2000
+            },
+            {
+              "t": 14.0,
+              "az": 3.14,
+              "el": 0.0,
+              "dist": 0.92,
+              "gain": 0.08,
+              "lpf_hz": 900
+            }
+          ]
+        }
+      ],
+      "judge": {
+        "total": 8.8,
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 0.8,
+        "passed": true,
+        "notes": []
+      }
+    },
+    {
+      "id": "ood-long-06",
+      "category": "long",
+      "expected_mode": "trajectory",
+      "direction": "lateral",
+      "text": "wind chimes hanging on the porch tinkle softly first on the left, then stronger gusts move them all together, and the sound settles back to the right side of the porch",
+      "elapsed_sec": 5.89,
+      "output": [
+        {
+          "label": "wind chimes left",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -1.0,
+              "el": 0.2,
+              "dist": 0.15,
+              "gain": 0.3
+            },
+            {
+              "t": 3.0,
+              "az": -1.0,
+              "el": 0.2,
+              "dist": 0.15,
+              "gain": 0.5
+            },
+            {
+              "t": 6.0,
+              "az": -0.3,
+              "el": 0.2,
+              "dist": 0.12,
+              "gain": 0.9
+            },
+            {
+              "t": 9.0,
+              "az": -0.3,
+              "el": 0.2,
+              "dist": 0.15,
+              "gain": 0.2
+            },
+            {
+              "t": 12.0,
+              "az": -1.0,
+              "el": 0.2,
+              "dist": 0.2,
+              "gain": 0.1
+            }
+          ]
+        },
+        {
+          "label": "wind chimes right",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 1.0,
+              "el": 0.2,
+              "dist": 0.25,
+              "gain": 0.05
+            },
+            {
+              "t": 3.0,
+              "az": 1.0,
+              "el": 0.2,
+              "dist": 0.2,
+              "gain": 0.15
+            },
+            {
+              "t": 6.0,
+              "az": 0.3,
+              "el": 0.2,
+              "dist": 0.12,
+              "gain": 0.9
+            },
+            {
+              "t": 9.0,
+              "az": 1.0,
+              "el": 0.2,
+              "dist": 0.15,
+              "gain": 0.6
+            },
+            {
+              "t": 12.0,
+              "az": 1.0,
+              "el": 0.2,
+              "dist": 0.15,
+              "gain": 0.75
+            }
+          ]
+        },
+        {
+          "label": "wind gust",
+          "keyframes": [
+            {
+              "t": 4.5,
+              "az": -1.2,
+              "el": 0.1,
+              "dist": 0.3,
+              "gain": 0.0
+            },
+            {
+              "t": 6.0,
+              "az": 0.0,
+              "el": 0.1,
+              "dist": 0.2,
+              "gain": 0.6
+            },
+            {
+              "t": 7.5,
+              "az": 1.2,
+              "el": 0.1,
+              "dist": 0.3,
+              "gain": 0.0
+            }
+          ]
+        }
+      ],
+      "judge": {
+        "total": 8.833,
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 0.8333333333333334,
+        "passed": true,
+        "notes": []
+      }
+    },
+    {
+      "id": "ood-kren-01",
+      "category": "kr_en",
+      "expected_mode": "trajectory",
+      "direction": "lateral",
+      "text": "왼쪽에서 오른쪽으로 자동차가 지나간다",
+      "elapsed_sec": 2.49,
+      "output": [
+        {
+          "label": "car",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -1.5707963267948966,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.6,
+              "lpf_hz": 8000.0
+            },
+            {
+              "t": 1.5,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.15,
+              "gain": 1.0
+            },
+            {
+              "t": 3.0,
+              "az": 1.5707963267948966,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.6,
+              "lpf_hz": 8000.0
+            }
+          ]
+        }
+      ],
+      "judge": {
+        "total": 10.0,
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0,
+        "passed": true,
+        "notes": []
+      }
+    },
+    {
+      "id": "ood-kren-02",
+      "category": "kr_en",
+      "expected_mode": "trajectory",
+      "direction": "lateral",
+      "text": "헬리콥터가 머리 위에서 천천히 circles 한 바퀴 돈다",
+      "elapsed_sec": 5.56,
+      "output": [
+        {
+          "label": "helicopter",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.0,
+              "el": 1.1,
+              "dist": 0.35,
+              "gain": 0.85
+            },
+            {
+              "t": 2.0,
+              "az": 1.5708,
+              "el": 1.1,
+              "dist": 0.35,
+              "gain": 0.85
+            },
+            {
+              "t": 4.0,
+              "az": 3.1415,
+              "el": 1.1,
+              "dist": 0.35,
+              "gain": 0.85
+            },
+            {
+              "t": 6.0,
+              "az": -1.5708,
+              "el": 1.1,
+              "dist": 0.35,
+              "gain": 0.85
+            },
+            {
+              "t": 8.0,
+              "az": 0.0,
+              "el": 1.1,
+              "dist": 0.35,
+              "gain": 0.85
+            }
+          ]
+        }
+      ],
+      "judge": {
+        "total": 9.0,
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 1.0,
+        "passed": true,
+        "notes": []
+      }
+    },
+    {
+      "id": "ood-kren-03",
+      "category": "kr_en",
+      "expected_mode": "trajectory",
+      "direction": "approaching",
+      "text": "멀리서 천둥이 approaches, 머리 위로 와서 사라진다",
+      "elapsed_sec": 4.29,
+      "output": [
+        {
+          "label": "thunder",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.0,
+              "el": 0.2,
+              "dist": 0.95,
+              "gain": 0.2,
+              "lpf_hz": 300
+            },
+            {
+              "t": 4.0,
+              "az": 0.0,
+              "el": 0.6,
+              "dist": 0.55,
+              "gain": 0.7,
+              "lpf_hz": 800
+            },
+            {
+              "t": 7.0,
+              "az": 0.0,
+              "el": 1.5707963267948966,
+              "dist": 0.1,
+              "gain": 1.0,
+              "lpf_hz": 4000
+            },
+            {
+              "t": 10.0,
+              "az": 0.0,
+              "el": 0.8,
+              "dist": 0.75,
+              "gain": 0.4,
+              "lpf_hz": 500
+            },
+            {
+              "t": 13.0,
+              "az": 0.0,
+              "el": 0.3,
+              "dist": 0.95,
+              "gain": 0.1,
+              "lpf_hz": 250
+            }
+          ]
+        }
+      ],
+      "judge": {
+        "total": 9.0,
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 1.0,
+        "passed": true,
+        "notes": []
+      }
+    },
+    {
+      "id": "ood-kren-04",
+      "category": "kr_en",
+      "expected_mode": "trajectory",
+      "direction": "approaching",
+      "text": "오른쪽 뒤에서 발자국 소리가 점점 가까워진다",
+      "elapsed_sec": 3.25,
+      "output": [
+        {
+          "label": "footsteps",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 2.0,
+              "el": -0.1,
+              "dist": 0.9,
+              "gain": 0.2,
+              "lpf_hz": 800
+            },
+            {
+              "t": 2.0,
+              "az": 1.8,
+              "el": -0.05,
+              "dist": 0.65,
+              "gain": 0.45,
+              "lpf_hz": 2000
+            },
+            {
+              "t": 4.0,
+              "az": 1.5,
+              "el": 0.0,
+              "dist": 0.35,
+              "gain": 0.7,
+              "lpf_hz": 6000
+            },
+            {
+              "t": 6.0,
+              "az": 1.1,
+              "el": 0.0,
+              "dist": 0.1,
+              "gain": 1.0
+            }
+          ]
+        }
+      ],
+      "judge": {
+        "total": 10.0,
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0,
+        "passed": true,
+        "notes": []
+      }
+    },
+    {
+      "id": "ood-kren-05",
+      "category": "kr_en",
+      "expected_mode": "trajectory",
+      "direction": "receding",
+      "text": "drone이 정면에서 출발해서 위로 슈웅 올라가 사라진다",
+      "elapsed_sec": 3.3,
+      "output": [
+        {
+          "label": "drone",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.2,
+              "gain": 1.0,
+              "lpf_hz": 8000
+            },
+            {
+              "t": 1.5,
+              "az": 0.0,
+              "el": 0.6,
+              "dist": 0.4,
+              "gain": 0.85,
+              "lpf_hz": 6000
+            },
+            {
+              "t": 3.0,
+              "az": 0.0,
+              "el": 1.2,
+              "dist": 0.7,
+              "gain": 0.5,
+              "lpf_hz": 3000
+            },
+            {
+              "t": 4.5,
+              "az": 0.0,
+              "el": 1.5707963267948966,
+              "dist": 0.95,
+              "gain": 0.1,
+              "lpf_hz": 1200
+            }
+          ]
+        }
+      ],
+      "judge": {
+        "total": 10.0,
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0,
+        "passed": true,
+        "notes": []
+      }
+    },
+    {
+      "id": "ood-kren-06",
+      "category": "kr_en",
+      "expected_mode": "trajectory",
+      "direction": "receding",
+      "text": "왼쪽 귀 옆에서 모기가 buzz 하다가 멀어진다",
+      "elapsed_sec": 4.49,
+      "output": [
+        {
+          "label": "mosquito buzz",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -1.5,
+              "el": 0.1,
+              "dist": 0.05,
+              "gain": 0.9,
+              "lpf_hz": 8000
+            },
+            {
+              "t": 1.5,
+              "az": -1.3,
+              "el": 0.2,
+              "dist": 0.1,
+              "gain": 0.85,
+              "lpf_hz": 7000
+            },
+            {
+              "t": 3.0,
+              "az": -0.8,
+              "el": 0.3,
+              "dist": 0.35,
+              "gain": 0.6,
+              "lpf_hz": 5000
+            },
+            {
+              "t": 5.0,
+              "az": -0.3,
+              "el": 0.2,
+              "dist": 0.65,
+              "gain": 0.35,
+              "lpf_hz": 3000
+            },
+            {
+              "t": 7.0,
+              "az": 0.2,
+              "el": 0.1,
+              "dist": 0.9,
+              "gain": 0.1,
+              "lpf_hz": 1500
+            }
+          ]
+        }
+      ],
+      "judge": {
+        "total": 10.0,
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0,
+        "passed": true,
+        "notes": []
+      }
+    },
+    {
+      "id": "ood-poet-01",
+      "category": "poetic",
+      "expected_mode": "static",
+      "direction": "none",
+      "text": "the ocean breathing under the cliffs at dusk",
+      "elapsed_sec": 5.54,
+      "output": [
+        {
+          "label": "ocean waves",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.0,
+              "el": -0.4,
+              "dist": 0.7,
+              "gain": 0.8,
+              "lpf_hz": 800
+            },
+            {
+              "t": 6.0,
+              "az": 0.0,
+              "el": -0.4,
+              "dist": 0.6,
+              "gain": 1.0,
+              "lpf_hz": 1200
+            },
+            {
+              "t": 12.0,
+              "az": 0.0,
+              "el": -0.4,
+              "dist": 0.7,
+              "gain": 0.8,
+              "lpf_hz": 800
+            }
+          ]
+        },
+        {
+          "label": "deep cliff resonance",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -0.5,
+              "el": -0.6,
+              "dist": 0.85,
+              "gain": 0.4,
+              "lpf_hz": 200
+            },
+            {
+              "t": 8.0,
+              "az": 0.5,
+              "el": -0.6,
+              "dist": 0.9,
+              "gain": 0.3,
+              "lpf_hz": 200
+            },
+            {
+              "t": 16.0,
+              "az": -0.5,
+              "el": -0.6,
+              "dist": 0.85,
+              "gain": 0.4,
+              "lpf_hz": 200
+            }
+          ]
+        },
+        {
+          "label": "distant sea breeze",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.3,
+              "el": 0.1,
+              "dist": 0.9,
+              "gain": 0.25,
+              "lpf_hz": 3000
+            },
+            {
+              "t": 8.0,
+              "az": -0.3,
+              "el": 0.15,
+              "dist": 0.88,
+              "gain": 0.3,
+              "lpf_hz": 3500
+            },
+            {
+              "t": 16.0,
+              "az": 0.3,
+              "el": 0.1,
+              "dist": 0.9,
+              "gain": 0.25,
+              "lpf_hz": 3000
+            }
+          ]
+        }
+      ],
+      "judge": {
+        "total": 2.0,
+        "structural_validity": 2.0,
+        "count_in_band": 0.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 0.0,
+        "envelope_coherence": 0.0,
+        "passed": false,
+        "notes": []
+      }
+    },
+    {
+      "id": "ood-poet-02",
+      "category": "poetic",
+      "expected_mode": "static",
+      "direction": "none",
+      "text": "a single bell tolling somewhere far in the valley",
+      "elapsed_sec": 3.66,
+      "output": [
+        {
+          "label": "bell",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.0,
+              "el": -0.3,
+              "dist": 0.9,
+              "gain": 0.4,
+              "lpf_hz": 800
+            }
+          ]
+        }
+      ],
+      "judge": {
+        "total": 10.0,
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0,
+        "passed": true,
+        "notes": []
+      }
+    },
+    {
+      "id": "ood-poet-03",
+      "category": "poetic",
+      "expected_mode": "static",
+      "direction": "none",
+      "text": "the cicadas weaving a curtain of sound around the porch",
+      "elapsed_sec": 6.39,
+      "output": [
+        {
+          "label": "cicadas front-left",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -0.8,
+              "el": 0.2,
+              "dist": 0.3,
+              "gain": 0.7
+            },
+            {
+              "t": 8.0,
+              "az": -0.8,
+              "el": 0.2,
+              "dist": 0.35,
+              "gain": 0.65
+            }
+          ]
+        },
+        {
+          "label": "cicadas front-right",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.8,
+              "el": 0.2,
+              "dist": 0.3,
+              "gain": 0.65
+            },
+            {
+              "t": 8.0,
+              "az": 0.8,
+              "el": 0.2,
+              "dist": 0.28,
+              "gain": 0.7
+            }
+          ]
+        },
+        {
+          "label": "cicadas rear-left",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -2.4,
+              "el": 0.25,
+              "dist": 0.5,
+              "gain": 0.6
+            },
+            {
+              "t": 8.0,
+              "az": -2.4,
+              "el": 0.25,
+              "dist": 0.45,
+              "gain": 0.65
+            }
+          ]
+        },
+        {
+          "label": "cicadas rear-right",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 2.4,
+              "el": 0.25,
+              "dist": 0.5,
+              "gain": 0.6
+            },
+            {
+              "t": 8.0,
+              "az": 2.4,
+              "el": 0.25,
+              "dist": 0.55,
+              "gain": 0.55
+            }
+          ]
+        },
+        {
+          "label": "cicadas overhead-canopy",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.0,
+              "el": 0.9,
+              "dist": 0.55,
+              "gain": 0.5
+            },
+            {
+              "t": 8.0,
+              "az": 0.3,
+              "el": 0.85,
+              "dist": 0.6,
+              "gain": 0.5
+            }
+          ]
+        }
+      ],
+      "judge": {
+        "total": 3.0,
+        "structural_validity": 2.0,
+        "count_in_band": 1.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 0.0,
+        "envelope_coherence": 0.0,
+        "passed": false,
+        "notes": []
+      }
+    },
+    {
+      "id": "ood-poet-04",
+      "category": "poetic",
+      "expected_mode": "static",
+      "direction": "none",
+      "text": "stars whispering their names overhead, cold and clear",
+      "elapsed_sec": 6.36,
+      "output": [
+        {
+          "label": "star whisper 1",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -2.8,
+              "el": 1.2,
+              "dist": 0.95,
+              "gain": 0.15,
+              "lpf_hz": 3500
+            },
+            {
+              "t": 10.0,
+              "az": -2.5,
+              "el": 1.3,
+              "dist": 0.95,
+              "gain": 0.12,
+              "lpf_hz": 3500
+            }
+          ]
+        },
+        {
+          "label": "star whisper 2",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.3,
+              "el": 1.5,
+              "dist": 0.92,
+              "gain": 0.18,
+              "lpf_hz": 4000
+            },
+            {
+              "t": 10.0,
+              "az": 0.5,
+              "el": 1.4,
+              "dist": 0.93,
+              "gain": 0.15,
+              "lpf_hz": 4000
+            }
+          ]
+        },
+        {
+          "label": "star whisper 3",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 1.9,
+              "el": 1.1,
+              "dist": 0.94,
+              "gain": 0.14,
+              "lpf_hz": 3800
+            },
+            {
+              "t": 10.0,
+              "az": 2.1,
+              "el": 1.2,
+              "dist": 0.95,
+              "gain": 0.13,
+              "lpf_hz": 3800
+            }
+          ]
+        },
+        {
+          "label": "star whisper 4",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -1.0,
+              "el": 1.45,
+              "dist": 0.9,
+              "gain": 0.16,
+              "lpf_hz": 4200
+            },
+            {
+              "t": 10.0,
+              "az": -0.8,
+              "el": 1.5,
+              "dist": 0.91,
+              "gain": 0.14,
+              "lpf_hz": 4200
+            }
+          ]
+        },
+        {
+          "label": "star whisper 5",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 2.9,
+              "el": 1.0,
+              "dist": 0.93,
+              "gain": 0.13,
+              "lpf_hz": 3600
+            },
+            {
+              "t": 10.0,
+              "az": 3.0,
+              "el": 1.1,
+              "dist": 0.94,
+              "gain": 0.12,
+              "lpf_hz": 3600
+            }
+          ]
+        }
+      ],
+      "judge": {
+        "total": 3.0,
+        "structural_validity": 2.0,
+        "count_in_band": 1.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 0.0,
+        "envelope_coherence": 0.0,
+        "passed": false,
+        "notes": []
+      }
+    },
+    {
+      "id": "ood-poet-05",
+      "category": "poetic",
+      "expected_mode": "trajectory",
+      "direction": "lateral",
+      "text": "the ghost of a melody walking in slow circles around the empty room",
+      "elapsed_sec": 4.84,
+      "output": [
+        {
+          "label": "ghost melody",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.55,
+              "gain": 0.35,
+              "lpf_hz": 1800
+            },
+            {
+              "t": 3.0,
+              "az": 1.5707963,
+              "el": 0.0,
+              "dist": 0.6,
+              "gain": 0.3,
+              "lpf_hz": 1600
+            },
+            {
+              "t": 6.0,
+              "az": 3.141592653589793,
+              "el": 0.0,
+              "dist": 0.58,
+              "gain": 0.35,
+              "lpf_hz": 1800
+            },
+            {
+              "t": 9.0,
+              "az": -1.5707963,
+              "el": 0.0,
+              "dist": 0.62,
+              "gain": 0.28,
+              "lpf_hz": 1500
+            },
+            {
+              "t": 12.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.55,
+              "gain": 0.35,
+              "lpf_hz": 1800
+            }
+          ]
+        }
+      ],
+      "judge": {
+        "total": 10.0,
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0,
+        "passed": true,
+        "notes": []
+      }
+    },
+    {
+      "id": "ood-poet-06",
+      "category": "poetic",
+      "expected_mode": "static",
+      "direction": "none",
+      "text": "a candle flame muttering to itself an arm's length to the right",
+      "elapsed_sec": 3.26,
+      "output": [
+        {
+          "label": "candle flame",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 1.5707963267948966,
+              "el": -0.1,
+              "dist": 0.1,
+              "gain": 0.3,
+              "lpf_hz": 800.0
+            }
+          ]
+        }
+      ],
+      "judge": {
+        "total": 10.0,
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0,
+        "passed": true,
+        "notes": []
+      }
+    },
+    {
+      "id": "ood-edge-01",
+      "category": "edge",
+      "expected_mode": "static",
+      "direction": "none",
+      "text": "silence",
+      "elapsed_sec": 1.92,
+      "output": [
+        {
+          "label": "silence",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 1.0,
+              "gain": 0.0
+            }
+          ]
+        }
+      ],
+      "judge": {
+        "total": 10.0,
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0,
+        "passed": true,
+        "notes": []
+      }
+    },
+    {
+      "id": "ood-edge-02",
+      "category": "edge",
+      "expected_mode": "static",
+      "direction": "none",
+      "text": "everywhere at once",
+      "error": "SchemaValidationError: schema: -3.1416 is less than the minimum of -3.141592653589793",
+      "judge": {
+        "total": 0.0,
+        "passed": false,
+        "notes": [
+          "SchemaValidationError: schema: -3.1416 is less than the minimum of -3.141592653589793"
+        ]
+      }
+    },
+    {
+      "id": "ood-edge-03",
+      "category": "edge",
+      "expected_mode": "trajectory",
+      "direction": "lateral",
+      "text": "a sound that exists only in dreams, drifting past behind",
+      "elapsed_sec": 3.36,
+      "output": [
+        {
+          "label": "dream sound",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 3.1415,
+              "el": 0.2,
+              "dist": 0.9,
+              "gain": 0.0,
+              "lpf_hz": 800
+            },
+            {
+              "t": 4.0,
+              "az": 2.5,
+              "el": 0.35,
+              "dist": 0.75,
+              "gain": 0.4,
+              "lpf_hz": 600
+            },
+            {
+              "t": 8.0,
+              "az": 1.8,
+              "el": 0.5,
+              "dist": 0.85,
+              "gain": 0.25,
+              "lpf_hz": 450
+            },
+            {
+              "t": 12.0,
+              "az": 3.1415,
+              "el": 0.2,
+              "dist": 0.95,
+              "gain": 0.0,
+              "lpf_hz": 300
+            }
+          ]
+        }
+      ],
+      "judge": {
+        "total": 10.0,
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0,
+        "passed": true,
+        "notes": []
+      }
+    },
+    {
+      "id": "ood-edge-04",
+      "category": "edge",
+      "expected_mode": "static",
+      "direction": "none",
+      "text": "the absence of any cricket where one used to chirp on the left",
+      "elapsed_sec": 2.7,
+      "output": [
+        {
+          "label": "cricket",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -1.0472,
+              "el": -0.2,
+              "dist": 0.35,
+              "gain": 0.7,
+              "lpf_hz": 6000.0
+            },
+            {
+              "t": 3.0,
+              "az": -1.0472,
+              "el": -0.2,
+              "dist": 0.35,
+              "gain": 0.0
+            }
+          ]
+        }
+      ],
+      "judge": {
+        "total": 3.0,
+        "structural_validity": 2.0,
+        "count_in_band": 1.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 0.0,
+        "envelope_coherence": 0.0,
+        "passed": false,
+        "notes": []
+      }
+    },
+    {
+      "id": "ood-edge-05",
+      "category": "edge",
+      "expected_mode": "trajectory",
+      "direction": "approaching",
+      "text": "imagine a door slowly opening directly behind you and a chill stepping through",
+      "elapsed_sec": 9.89,
+      "output": [
+        {
+          "label": "door creaking open",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 3.141592653589793,
+              "el": 0.0,
+              "dist": 0.7,
+              "gain": 0.0
+            },
+            {
+              "t": 1.5,
+              "az": 3.141592653589793,
+              "el": 0.0,
+              "dist": 0.6,
+              "gain": 0.6
+            },
+            {
+              "t": 4.0,
+              "az": 3.141592653589793,
+              "el": 0.0,
+              "dist": 0.55,
+              "gain": 0.4
+            },
+            {
+              "t": 6.0,
+              "az": 3.141592653589793,
+              "el": 0.0,
+              "dist": 0.55,
+              "gain": 0.0
+            }
+          ]
+        },
+        {
+          "label": "cold wind / chill presence",
+          "keyframes": [
+            {
+              "t": 3.0,
+              "az": 3.141592653589793,
+              "el": 0.0,
+              "dist": 0.8,
+              "gain": 0.0,
+              "lpf_hz": 400
+            },
+            {
+              "t": 5.0,
+              "az": 3.141592653589793,
+              "el": 0.1,
+              "dist": 0.55,
+              "gain": 0.5,
+              "lpf_hz": 300
+            },
+            {
+              "t": 7.5,
+              "az": 3.141592653589793,
+              "el": 0.2,
+              "dist": 0.2,
+              "gain": 0.7,
+              "lpf_hz": 200
+            },
+            {
+              "t": 10.0,
+              "az": 0.0,
+              "el": 0.15,
+              "dist": 0.1,
+              "gain": 0.35,
+              "lpf_hz": 150
+            }
+          ]
+        }
+      ],
+      "judge": {
+        "total": 8.5,
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 1.5,
+        "envelope_coherence": 1.0,
+        "passed": true,
+        "notes": []
+      }
+    }
+  ]
+}

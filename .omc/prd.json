@@ -1,0 +1,126 @@
+{
+  "task": "Implement claude_text2traj v0 per .omc/plans/claude-text2traj-v0-plan.md",
+  "spec_path": ".omc/specs/deep-interview-claude-text2traj.md",
+  "plan_path": ".omc/plans/claude-text2traj-v0-plan.md",
+  "notes": [
+    "anthropic SDK installed: 0.84.0 (much newer than plan's >=0.39 floor; verify tool_use+tool_choice surface).",
+    "Live tests (pytest -m live) require ANTHROPIC_API_KEY and incur cost \u2014 implementation must be runnable but not invoked during ralph offline verification.",
+    "Acceptance for ralph completion = pytest -m 'not live' passes + lsp diagnostics clean + plan-file structure present."
+  ],
+  "stories": [
+    {
+      "id": "US-001",
+      "title": "Package skeleton + pyproject + Step 0 ping",
+      "passes": true,
+      "acceptanceCriteria": [
+        "pyproject.toml exists with [project], [project.optional-dependencies] dev = [pytest>=7, pytest-mock, jsonschema>=4, hypothesis>=6], and [tool.pytest.ini_options] markers registering 'live'",
+        "claude_text2traj/__init__.py exposes text_to_traj (may import-fail until US-006; the import line is present)",
+        "tools/ping_model.py runs `assert r.stop_reason==\"end_turn\"` and `assert r.model.startswith(\"claude-sonnet-4\")`, exits 0/non-zero",
+        "tools/ping_model.py header comment includes 'Re-run on every SDK upgrade'",
+        ".gitignore ignores __pycache__, .pytest_cache, eval/results.json, eval/retry_log.jsonl, eval/cache.jsonl, tests/cassettes/, .env, dist/, *.egg-info"
+      ]
+    },
+    {
+      "id": "US-002",
+      "title": "errors.py + schema.py (lenient + strict + tool_def_version)",
+      "passes": true,
+      "acceptanceCriteria": [
+        "errors.py defines ClaudeTextToTrajError, BackendError, SchemaValidationError, MonotonicityError, NonFiniteValueError",
+        "schema.py exposes tool_input_schema() (lenient: no additionalProperties:false) and validation_schema() (strict)",
+        "schema.py exposes tool_def_version() returning a sha256 hex prefix derived from the tool definition",
+        "Both schemas agree on properties+required, differ only on additionalProperties handling",
+        "TOOL_NAME constant ('emit_keyframes') is exported"
+      ]
+    },
+    {
+      "id": "US-003",
+      "title": "validate.py with monotonic + finite checks",
+      "passes": true,
+      "acceptanceCriteria": [
+        "validate_keyframes(payload) raises SchemaValidationError on schema violation, MonotonicityError on non-monotonic t, NonFiniteValueError on NaN/Inf",
+        "Comment in validate.py notes that json.loads accepts NaN/Infinity and jsonschema passes Infinity numerically, so math.isfinite is the actual finiteness gate",
+        "validate_keyframes returns the payload unchanged when valid",
+        "Range checks: az \u2208 [-\u03c0, \u03c0], el \u2208 [-\u03c0/2, \u03c0/2], dist \u2208 [0, 1], gain \u2208 [0, 1], t \u2265 0"
+      ]
+    },
+    {
+      "id": "US-004",
+      "title": "BackendInterface + LocalBackend stub + RecordedBackend (versioned key)",
+      "passes": true,
+      "acceptanceCriteria": [
+        "backends/__init__.py defines abstract BackendInterface with abstract method generate(text)->list[dict] and abstract property name",
+        "backends/local.py: LocalBackend.generate raises NotImplementedError; name returns 'local:<path>'",
+        "backends/recorded.py: cassette key uses sha256(text || _PROMPT_VERSION || tool_def_version())[:16]; name returns 'recorded:<dir>'",
+        "RecordedBackend supports cassette schema with optional recorded_at, messages_trace, keyframes fields and accepts legacy plain-list format"
+      ]
+    },
+    {
+      "id": "US-005",
+      "title": "ClaudeBackend (Sonnet 4.6 + tool_use + retry)",
+      "passes": true,
+      "acceptanceCriteria": [
+        "ClaudeBackend uses anthropic.Anthropic(timeout=30.0), model='claude-sonnet-4-5' (verified via ping; 4-6 alias may not exist on SDK 0.84.0 \u2014 pick whichever returns from ping)",
+        "messages.create called with tools=[{name: TOOL_NAME, input_schema: tool_input_schema()}], tool_choice={'type':'tool','name':TOOL_NAME}, disable_parallel_tool_use=True",
+        "Response parser collects all tool_use blocks where name==TOOL_NAME; raises BackendError if count != 1",
+        "On SchemaValidationError | MonotonicityError | NonFiniteValueError: ONE retry via fresh messages.create with messages=[user, assistant(failed tool_use replayed as dict), user(tool_result is_error=True)]; system prompt unchanged",
+        "BackendError (auth/network) propagates immediately, no retry",
+        "name property returns 'claude:<model>@tool_use'",
+        "Few-shot examples include N=1, N=2, N=3, N=5 keyframes spanning dist [0.10, 0.90]"
+      ]
+    },
+    {
+      "id": "US-006",
+      "title": "core.py with lazy locked default backend + _PROMPT_VERSION",
+      "passes": true,
+      "acceptanceCriteria": [
+        "core.py defines _PROMPT_VERSION='1' with a docstring listing bump triggers: SYSTEM_PROMPT changes, FEW_SHOT_EXAMPLES changes",
+        "text_to_traj(text, backend=None) -> list[dict]; raises ValueError on empty/whitespace",
+        "Lazy module-level _DEFAULT_BACKEND with threading.Lock around None-check + init",
+        "Concurrent test calling text_to_traj from 4 threads instantiates ClaudeBackend exactly once"
+      ]
+    },
+    {
+      "id": "US-007",
+      "title": "CLI __main__.py with documented exit codes",
+      "passes": true,
+      "acceptanceCriteria": [
+        "python -m claude_text2traj 'text' returns exit 0 + valid single-document JSON on stdout (logging on stderr only)",
+        "Empty text \u2192 exit 1",
+        "BackendError/SchemaValidationError surfaced after retry \u2192 exit 2",
+        "Auth/network failure \u2192 exit 3",
+        "stdout passes `python -c 'import sys, json; json.load(sys.stdin)'` round-trip"
+      ]
+    },
+    {
+      "id": "US-008",
+      "title": "Fixtures + conftest validator + offline tests",
+      "passes": true,
+      "acceptanceCriteria": [
+        "tests/fixtures/static_prompts.json + trajectory_prompts.json + direction_prompts.json with the fixture entry schema (id, text, expected_mode, direction, min_keyframes, max_keyframes)",
+        "tests/fixtures/conftest.py validates entries at collection time: static \u21d2 min==max==1, trajectory \u21d2 min>=2 \u2227 max>=min, direction \u2208 valid set",
+        "tests/test_schema.py + test_validate.py + test_recorded_backend.py + test_cli.py + test_core.py + test_local_backend.py all pass under `pytest -m 'not live'`",
+        "test_recorded_backend.py covers both legacy plain-list format and new dict-with-recorded_at format"
+      ]
+    },
+    {
+      "id": "US-009",
+      "title": "Hypothesis schema invariant test + cassette key parity test",
+      "passes": true,
+      "acceptanceCriteria": [
+        "tests/test_schema_invariant.py uses hypothesis to fuzz keyframe payloads with allow_nan=False, allow_infinity=False; asserts strict.is_valid(p) \u21d2 lenient.is_valid(p)",
+        "tests/test_cassette_key.py asserts that bumping _PROMPT_VERSION changes the RecordedBackend lookup key (no stale-cassette match)",
+        "Both pass under `pytest -m 'not live'`"
+      ]
+    },
+    {
+      "id": "US-010",
+      "title": "README + cassettes/README + tools/check_cassette_freshness.py",
+      "passes": true,
+      "acceptanceCriteria": [
+        "README.md documents: install, usage (function+CLI), env var, exit-code table, v0 vs Phase 2 scope, ping_model.py instructions",
+        "tests/cassettes/README.md documents schema + 30-day TTL policy + how to re-record",
+        "tools/check_cassette_freshness.py exits non-zero if any tests/cassettes/*.json has recorded_at > 30d old; emits warnings to stderr; exits 0 if cassettes/ is empty or absent"
+      ]
+    }
+  ]
+}

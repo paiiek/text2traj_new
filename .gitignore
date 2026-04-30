@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+eval/results.json
+eval/retry_log.jsonl
+eval/cache.jsonl
+tests/cassettes/
+.env
+dist/
+*.egg-info/
+build/
+
+# OMC ephemeral session/replay state. Plans/specs/prd under .omc/ are kept;
+# per-session runtime files are not.
+.omc/state/
+.omc/logs/
+.omc/research/
+.omc/notepad.md
+.omc/project-memory.json

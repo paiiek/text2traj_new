@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claude_text2traj"
+version = "0.1.0"
+description = "Text -> spatial-audio keyframe trajectory via Claude Sonnet tool_use"
+requires-python = ">=3.10"
+dependencies = [
+    "anthropic>=0.39",  # revisit pin on 1.0 release; verify model id with tools/ping_model.py
+    "jsonschema>=4",
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7",
+    "pytest-mock",
+    "jsonschema>=4",
+    "hypothesis>=6",
+]
+osc = [
+    "python-osc>=1.8",
+]
+binaural = [
+    "scipy>=1.10",
+    "h5py>=3.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["claude_text2traj*"]
+exclude = ["tests*", "tools*", "eval*"]
+
+[tool.pytest.ini_options]
+markers = [
+    "live: hits Anthropic API; requires ANTHROPIC_API_KEY (skipped by default in 'not live' selection)",
+]
+testpaths = ["tests"]

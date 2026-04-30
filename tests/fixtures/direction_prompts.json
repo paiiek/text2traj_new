@@ -1,0 +1,13 @@
+[
+  {"id": "dir-app-01", "text": "footsteps slowly approach from across the room",                                "expected_mode": "trajectory", "direction": "approaching", "min_keyframes": 2, "max_keyframes": 6},
+  {"id": "dir-app-02", "text": "a motorcycle approaches the intersection from far down the road",              "expected_mode": "trajectory", "direction": "approaching", "min_keyframes": 2, "max_keyframes": 6},
+  {"id": "dir-app-03", "text": "a swarm of bees moves from far away straight toward me",                       "expected_mode": "trajectory", "direction": "approaching", "min_keyframes": 2, "max_keyframes": 6},
+  {"id": "dir-app-04", "text": "a child runs from across the field, getting closer with each step",            "expected_mode": "trajectory", "direction": "approaching", "min_keyframes": 2, "max_keyframes": 6},
+  {"id": "dir-app-05", "text": "a tide rolls in toward the shore where I stand",                                "expected_mode": "trajectory", "direction": "approaching", "min_keyframes": 2, "max_keyframes": 6},
+
+  {"id": "dir-rec-01", "text": "a hot-air balloon drifts away into the distance",                               "expected_mode": "trajectory", "direction": "receding",    "min_keyframes": 2, "max_keyframes": 6},
+  {"id": "dir-rec-02", "text": "the train pulls out of the station and recedes down the track",                 "expected_mode": "trajectory", "direction": "receding",    "min_keyframes": 2, "max_keyframes": 6},
+  {"id": "dir-rec-03", "text": "the speaker walks away from the microphone toward the back of the hall",        "expected_mode": "trajectory", "direction": "receding",    "min_keyframes": 2, "max_keyframes": 6},
+  {"id": "dir-rec-04", "text": "a flock of geese flies away over the lake",                                     "expected_mode": "trajectory", "direction": "receding",    "min_keyframes": 2, "max_keyframes": 6},
+  {"id": "dir-rec-05", "text": "the boat motors out of the harbor toward the horizon",                          "expected_mode": "trajectory", "direction": "receding",    "min_keyframes": 2, "max_keyframes": 6}
+]

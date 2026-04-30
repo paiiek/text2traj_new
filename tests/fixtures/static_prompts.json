@@ -1,0 +1,12 @@
+[
+  {"id": "static-01", "text": "the cat purrs in my lap",                                    "expected_mode": "static", "direction": "none", "min_keyframes": 1, "max_keyframes": 1},
+  {"id": "static-02", "text": "a clock ticks on the wall to my right",                      "expected_mode": "static", "direction": "none", "min_keyframes": 1, "max_keyframes": 1},
+  {"id": "static-03", "text": "wind chimes hang directly above me",                         "expected_mode": "static", "direction": "none", "min_keyframes": 1, "max_keyframes": 1},
+  {"id": "static-04", "text": "a streetlamp hums far away on the left",                     "expected_mode": "static", "direction": "none", "min_keyframes": 1, "max_keyframes": 1},
+  {"id": "static-05", "text": "a fireplace crackles in front of me",                        "expected_mode": "static", "direction": "none", "min_keyframes": 1, "max_keyframes": 1},
+  {"id": "static-06", "text": "a bee buzzes near my right ear",                             "expected_mode": "static", "direction": "none", "min_keyframes": 1, "max_keyframes": 1},
+  {"id": "static-07", "text": "a refrigerator hums behind me in the kitchen",               "expected_mode": "static", "direction": "none", "min_keyframes": 1, "max_keyframes": 1},
+  {"id": "static-08", "text": "a tv plays softly in the next room to the left",             "expected_mode": "static", "direction": "none", "min_keyframes": 1, "max_keyframes": 1},
+  {"id": "static-09", "text": "a fan spins steadily on the floor below the desk",           "expected_mode": "static", "direction": "none", "min_keyframes": 1, "max_keyframes": 1},
+  {"id": "static-10", "text": "a streetlamp ticks faintly across the road in front",        "expected_mode": "static", "direction": "none", "min_keyframes": 1, "max_keyframes": 1}
+]
