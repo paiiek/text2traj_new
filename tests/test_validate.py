@@ -99,3 +99,69 @@ def test_lpf_hz_nan_fails_finite_check():
 def test_lpf_hz_out_of_range_fails_schema():
     with pytest.raises(SchemaValidationError):
         validate_keyframes([_kf() | {"lpf_hz": 5.0}])
+
+
+# Phase 5a hardening — model 4-decimal rounding (e.g. -3.1416, 1.5708) overshoots
+# the exact ±π / ±π/2 bounds. Schema admits a ±1e-3 pad; validate then clamps in-place.
+
+def test_az_just_over_pi_within_eps_is_accepted_and_clamped():
+    payload = [_kf(az=-3.1416)]  # |az| - π ≈ 7.3e-5
+    out = validate_keyframes(payload)
+    assert out[0]["az"] == -math.pi
+
+
+def test_az_at_eps_boundary_is_accepted_and_clamped():
+    payload = [_kf(az=math.pi + 1e-3)]
+    out = validate_keyframes(payload)
+    assert out[0]["az"] == math.pi
+
+
+def test_az_well_beyond_eps_still_rejected():
+    with pytest.raises(SchemaValidationError):
+        validate_keyframes([_kf(az=math.pi + 1e-2)])
+
+
+def test_el_just_over_half_pi_within_eps_is_accepted_and_clamped():
+    payload = [_kf(el=1.5708)]  # |el| - π/2 ≈ 3.5e-5
+    out = validate_keyframes(payload)
+    assert out[0]["el"] == math.pi / 2.0
+
+
+def test_el_well_beyond_eps_still_rejected():
+    with pytest.raises(SchemaValidationError):
+        validate_keyframes([_kf(el=-(math.pi / 2.0) - 1e-2)])
+
+
+def test_in_range_az_el_unchanged_by_clamp():
+    payload = [_kf(az=0.5, el=-0.3)]
+    out = validate_keyframes(payload)
+    assert out[0]["az"] == 0.5
+    assert out[0]["el"] == -0.3
+
+
+# validate_sources also clamps every keyframe across every source.
+
+def test_validate_sources_clamps_overshoot_in_each_source():
+    from claude_text2traj.validate import validate_sources
+
+    payload = {
+        "sources": [
+            {
+                "label": "car",
+                "keyframes": [
+                    {"t": 0.0, "az": -3.1416, "el": 0.0, "dist": 0.4, "gain": 0.7},
+                    {"t": 1.0, "az": 1.4, "el": 1.5708, "dist": 0.4, "gain": 0.7},
+                ],
+            },
+            {
+                "label": "bird",
+                "keyframes": [
+                    {"t": 0.0, "az": math.pi + 1e-3, "el": 0.0, "dist": 0.5, "gain": 0.5},
+                ],
+            },
+        ]
+    }
+    out = validate_sources(payload)
+    assert out["sources"][0]["keyframes"][0]["az"] == -math.pi
+    assert out["sources"][0]["keyframes"][1]["el"] == math.pi / 2.0
+    assert out["sources"][1]["keyframes"][0]["az"] == math.pi

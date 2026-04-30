@@ -1,13 +1,16 @@
 """Strict validation of keyframe payloads.
 
-The contract: a `list[dict]` payload passes only if it survives all three checks:
-  1. Strict JSON Schema (validation_schema) — types, required fields, ranges.
-  2. Monotonic time:        all `t` values are non-decreasing.
-  3. Finite numerics:       all numeric fields satisfy `math.isfinite`.
+The contract: a `list[dict]` payload passes only if it survives all four checks:
+  1. Strict JSON Schema (validation_schema) — types, required fields, ranges
+     (with a small ±1e-3 pad on az/el to absorb model 4-decimal rounding).
+  2. Numerical clamp:        az/el clamped to exact [-π, π] / [-π/2, π/2] in-place
+     so downstream code (renderers, dsp) sees canonical values.
+  3. Monotonic time:        all `t` values are non-decreasing.
+  4. Finite numerics:       all numeric fields satisfy `math.isfinite`.
 
 Note: Python's `json.loads` accepts NaN/Infinity by default, AND `jsonschema` numeric
 validation passes `Infinity` (Infinity > 0 is True). So `math.isfinite` is the actual
-finiteness gate — not the schema. Order of checks matters: schema → monotonic → finite.
+finiteness gate — not the schema.
 """
 from __future__ import annotations
 
@@ -29,6 +32,26 @@ from claude_text2traj.schema import (
 )
 
 _NUMERIC_FIELDS = tuple(_KEYFRAME_REQUIRED)  # all required keyframe fields are numeric
+_PI = math.pi
+_HALF_PI = math.pi / 2.0
+
+
+def _clamp_angles(kf: dict) -> None:
+    """Clamp az/el to canonical [-π, π] and [-π/2, π/2] in-place.
+
+    Schema admits ±1e-3 over to absorb model rounding; this collapses those
+    over-range values so downstream code sees exact bounds.
+    """
+    az = kf["az"]
+    if az > _PI:
+        kf["az"] = _PI
+    elif az < -_PI:
+        kf["az"] = -_PI
+    el = kf["el"]
+    if el > _HALF_PI:
+        kf["el"] = _HALF_PI
+    elif el < -_HALF_PI:
+        kf["el"] = -_HALF_PI
 
 
 def validate_keyframes(payload: Any) -> list[dict]:
@@ -40,6 +63,9 @@ def validate_keyframes(payload: Any) -> list[dict]:
         jsonschema.validate(payload, validation_schema())
     except jsonschema.ValidationError as e:
         raise SchemaValidationError(f"schema: {e.message}") from e
+
+    for kf in payload:
+        _clamp_angles(kf)
 
     # 2) monotonic t (non-decreasing)
     prev_t = None
@@ -76,6 +102,10 @@ def validate_sources(payload: Any) -> dict:
         jsonschema.validate(payload, sources_validation_schema())
     except jsonschema.ValidationError as e:
         raise SchemaValidationError(f"schema: {e.message}") from e
+
+    for src in payload["sources"]:
+        for kf in src["keyframes"]:
+            _clamp_angles(kf)
 
     for src_idx, src in enumerate(payload["sources"]):
         kfs = src["keyframes"]

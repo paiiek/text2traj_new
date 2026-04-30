@@ -21,11 +21,16 @@ MULTI_TOOL_NAME = "emit_sources"
 
 _PI = math.pi
 _HALF_PI = math.pi / 2.0
+# Numerical-precision pad for az/el bounds. Models commonly emit 4-decimal values
+# like ``-3.1416`` which is ~1e-4 outside the exact ±π. Without padding this
+# triggers a SchemaValidationError that retry can't recover from. ε must stay
+# small enough that hard out-of-range values (e.g. ±2π) are still rejected.
+_PI_EPS = 1e-3
 
 _KEYFRAME_PROPERTIES: dict[str, dict[str, Any]] = {
     "t": {"type": "number", "minimum": 0.0, "description": "Time in seconds, must be non-decreasing across keyframes."},
-    "az": {"type": "number", "minimum": -_PI, "maximum": _PI, "description": "Azimuth in radians; right=+, range (-pi, pi]."},
-    "el": {"type": "number", "minimum": -_HALF_PI, "maximum": _HALF_PI, "description": "Elevation in radians; up=+, range [-pi/2, pi/2]."},
+    "az": {"type": "number", "minimum": -(_PI + _PI_EPS), "maximum": _PI + _PI_EPS, "description": "Azimuth in radians; right=+, range (-pi, pi]."},
+    "el": {"type": "number", "minimum": -(_HALF_PI + _PI_EPS), "maximum": _HALF_PI + _PI_EPS, "description": "Elevation in radians; up=+, range [-pi/2, pi/2]."},
     "dist": {"type": "number", "minimum": 0.0, "maximum": 1.0, "description": "Normalized distance; 0=very close, 1=very far."},
     "gain": {"type": "number", "minimum": 0.0, "maximum": 1.0, "description": "Linear gain; 0=silent, 1=unity."},
     # Optional (v1, Phase 1.1): per-keyframe lowpass cutoff. When omitted the renderer derives

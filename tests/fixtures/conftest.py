@@ -16,7 +16,7 @@ import json
 import pathlib
 
 VALID_DIRECTIONS = {"approaching", "receding", "lateral", "none"}
-VALID_MODES = {"static", "trajectory"}
+VALID_MODES = {"static", "trajectory", "ambiguous"}
 
 
 def _validate_entry(entry: dict, source: str) -> None:
@@ -33,8 +33,11 @@ def _validate_entry(entry: dict, source: str) -> None:
         assert mn == 1 and mx == 1, (
             f"{source}/{entry['id']}: static must have min==max==1, got min={mn} max={mx}"
         )
-    else:  # trajectory
+    elif mode == "trajectory":
         assert mn >= 2, f"{source}/{entry['id']}: trajectory min_keyframes must be >= 2, got {mn}"
+        assert mx >= mn, f"{source}/{entry['id']}: max < min ({mx} < {mn})"
+    else:  # ambiguous — accepts either single-keyframe (static-like) or trajectory
+        assert 1 <= mn, f"{source}/{entry['id']}: ambiguous min_keyframes must be >=1, got {mn}"
         assert mx >= mn, f"{source}/{entry['id']}: max < min ({mx} < {mn})"
 
 

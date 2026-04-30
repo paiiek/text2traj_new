@@ -80,3 +80,24 @@ def test_strict_rejects_lpf_hz_above_nyquist_ceiling():
     payload = [_kf() | {"lpf_hz": 30000.0}]
     with __import__("pytest").raises(jsonschema.ValidationError):
         jsonschema.validate(payload, validation_schema())
+
+
+# Phase 5a hardening — schema absorbs ±1e-3 over on az/el for model 4-decimal rounding.
+
+def test_strict_accepts_az_at_pi_plus_eps():
+    import math
+    payload = [_kf(az=math.pi + 1e-3)]
+    jsonschema.validate(payload, validation_schema())
+
+
+def test_strict_rejects_az_well_beyond_eps():
+    import math
+    payload = [_kf(az=math.pi + 1e-2)]
+    with __import__("pytest").raises(jsonschema.ValidationError):
+        jsonschema.validate(payload, validation_schema())
+
+
+def test_strict_accepts_el_at_half_pi_plus_eps():
+    import math
+    payload = [_kf(el=-(math.pi / 2.0) - 1e-3)]
+    jsonschema.validate(payload, validation_schema())
