@@ -1,26 +1,256 @@
-"""LocalBackend — Phase 2 placeholder.
+"""LocalBackend — Phase 5c §0: distilled Qwen2.5-1.5B-Instruct + LoRA adapter.
 
-Implements the BackendInterface signature so callers can swap in a distilled local model
-without changing the call site. v0 raises NotImplementedError on generate.
+Heavy deps (torch, transformers, peft) are imported lazily so that
+``import claude_text2traj`` works without the ``[distill]`` extra.
+
+Prompt format matches train/data.py: ``User: {text}\\nAssistant: ``
+The model is trained to emit a JSON object:
+  - multi-source: ``{"sources": [{"label": ..., "keyframes": [...]}]}``
+  - single-source fallback: a bare list ``[{...keyframe...}]``
+
+Validation + retry logic mirrors ClaudeBackend: one self-correction
+attempt on SchemaValidationError / MonotonicityError / NonFiniteValueError;
+no retry on generation failures.
 """
 from __future__ import annotations
 
+import json
+import re
+from pathlib import Path
+from typing import Any
+
 from claude_text2traj.backends import BackendInterface
+from claude_text2traj.errors import BackendError
+
+# Validation imports (pure-python, always available)
+from claude_text2traj.validate import (
+    validate_keyframes,
+    validate_sources,
+)
+from claude_text2traj.errors import (
+    SchemaValidationError,
+    MonotonicityError,
+    NonFiniteValueError,
+)
+
+_VALIDATION_ERRORS = (SchemaValidationError, MonotonicityError, NonFiniteValueError)
+
+_PROMPT_TEMPLATE = "User: {text}\nAssistant: "
+_RETRY_TEMPLATE = (
+    "User: {text}\nAssistant: {bad_json}\n"
+    "User: Validation failed: {error}. Re-emit corrected JSON.\nAssistant: "
+)
+
+
+def _extract_json(text: str) -> Any:
+    """Extract the first JSON object or array from generated text."""
+    text = text.strip()
+    # Try direct parse first
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        pass
+    # Find the first { or [ and try to parse from there
+    for start_char, end_char in [('{', '}'), ('[', ']')]:
+        idx = text.find(start_char)
+        if idx == -1:
+            continue
+        # Walk to find balanced closing
+        depth = 0
+        in_str = False
+        esc = False
+        for j, ch in enumerate(text[idx:], idx):
+            if esc:
+                esc = False
+                continue
+            if ch == '\\' and in_str:
+                esc = True
+                continue
+            if ch == '"':
+                in_str = not in_str
+                continue
+            if in_str:
+                continue
+            if ch in ('{', '['):
+                depth += 1
+            elif ch in ('}', ']'):
+                depth -= 1
+                if depth == 0:
+                    try:
+                        return json.loads(text[idx:j + 1])
+                    except json.JSONDecodeError:
+                        break
+    raise ValueError(f"no valid JSON found in: {text[:200]!r}")
+
+
+def _validate_any(payload: Any) -> tuple[list[dict], dict | None]:
+    """Try to validate payload as sources or keyframes.
+
+    Returns (keyframes_list, sources_dict_or_None).
+    Raises a validation error if neither form is valid.
+    """
+    if isinstance(payload, dict) and "sources" in payload:
+        validated = validate_sources(payload)
+        kfs = [kf for src in validated["sources"] for kf in src["keyframes"]]
+        return kfs, validated
+    if isinstance(payload, list):
+        validated = validate_keyframes(payload)
+        return validated, None
+    raise SchemaValidationError(
+        f"expected a JSON object with 'sources' or a list; got {type(payload).__name__}"
+    )
 
 
 class LocalBackend(BackendInterface):
-    def __init__(self, model_path: str = ""):
-        self._model_path = model_path
+    """Distilled local model backend.
+
+    Args:
+        adapter_path: path to the LoRA adapter directory produced by Phase 5b §6.
+            Pass ``""`` or ``None`` to use the base model without adapters
+            (useful for smoke-testing the wiring).
+        base_model_id: HuggingFace model id for the 4-bit quantized base.
+        max_new_tokens: generation budget per call.
+        device_map: passed to ``from_pretrained``; ``"auto"`` picks GPU/CPU.
+    """
+
+    def __init__(
+        self,
+        adapter_path: str | Path = "",
+        base_model_id: str = "Qwen/Qwen2.5-1.5B-Instruct",
+        max_new_tokens: int = 512,
+        device_map: str = "auto",
+    ) -> None:
+        self._adapter_path = str(adapter_path) if adapter_path else ""
+        self._base_model_id = base_model_id
+        self._max_new_tokens = max_new_tokens
+        self._device_map = device_map
+        # Lazy: model + tokenizer loaded on first call
+        self._model: Any = None
+        self._tokenizer: Any = None
 
     @property
     def name(self) -> str:
-        return f"local:{self._model_path or 'unset'}"
+        suffix = Path(self._adapter_path).name if self._adapter_path else "base"
+        return f"local:{self._base_model_id}@{suffix}"
+
+    # ------------------------------------------------------------------
+    def _load(self) -> None:
+        if self._model is not None:
+            return
+        try:
+            from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig  # type: ignore[import]
+        except ImportError as e:
+            raise BackendError(
+                "transformers not installed; run: pip install claude_text2traj[distill]"
+            ) from e
+
+        import torch  # type: ignore[import]
+
+        bnb_config = BitsAndBytesConfig(
+            load_in_4bit=True,
+            bnb_4bit_use_double_quant=True,
+            bnb_4bit_quant_type="nf4",
+            bnb_4bit_compute_dtype=torch.bfloat16,
+        )
+
+        tokenizer = AutoTokenizer.from_pretrained(
+            self._base_model_id, trust_remote_code=True
+        )
+        if tokenizer.pad_token is None:
+            tokenizer.pad_token = tokenizer.eos_token
+
+        model = AutoModelForCausalLM.from_pretrained(
+            self._base_model_id,
+            quantization_config=bnb_config,
+            device_map=self._device_map,
+            trust_remote_code=True,
+        )
+        model.config.use_cache = False
+
+        if self._adapter_path:
+            try:
+                from peft import PeftModel  # type: ignore[import]
+            except ImportError as e:
+                raise BackendError(
+                    "peft not installed; run: pip install claude_text2traj[distill]"
+                ) from e
+            model = PeftModel.from_pretrained(model, self._adapter_path)
+            model = model.merge_and_unload()
+
+        model.eval()
+        self._model = model
+        self._tokenizer = tokenizer
+        self._torch = torch
+
+    def _generate_text(self, prompt: str) -> str:
+        self._load()
+        inputs = self._tokenizer(
+            prompt,
+            return_tensors="pt",
+            truncation=True,
+            max_length=512,
+        )
+        input_ids = inputs["input_ids"]
+        attention_mask = inputs["attention_mask"]
+        try:
+            device = next(self._model.parameters()).device
+            input_ids = input_ids.to(device)
+            attention_mask = attention_mask.to(device)
+        except StopIteration:
+            pass
+
+        with self._torch.no_grad():
+            output_ids = self._model.generate(
+                input_ids,
+                attention_mask=attention_mask,
+                max_new_tokens=self._max_new_tokens,
+                do_sample=False,
+                pad_token_id=self._tokenizer.eos_token_id,
+            )
+        new_tokens = output_ids[0][input_ids.shape[-1]:]
+        return self._tokenizer.decode(new_tokens, skip_special_tokens=True)
+
+    # ------------------------------------------------------------------
+    def generate_sources(self, text: str) -> list[dict]:
+        """Generate a multi-source payload and return validated sources list.
+
+        Returns ``[{"label": ..., "keyframes": [...]}]``.
+        """
+        prompt = _PROMPT_TEMPLATE.format(text=text)
+        raw = self._generate_text(prompt)
+
+        try:
+            payload = _extract_json(raw)
+        except ValueError as e:
+            raise BackendError(f"model output contained no JSON: {e}") from e
+
+        try:
+            _, sources = _validate_any(payload)
+        except _VALIDATION_ERRORS as first_err:
+            # One self-correction retry
+            retry_prompt = _RETRY_TEMPLATE.format(
+                text=text,
+                bad_json=raw[:500],
+                error=str(first_err),
+            )
+            raw2 = self._generate_text(retry_prompt)
+            try:
+                payload2 = _extract_json(raw2)
+            except ValueError as e:
+                raise BackendError(f"retry output contained no JSON: {e}") from e
+            _, sources = _validate_any(payload2)
+
+        if sources is not None:
+            return sources["sources"]
+        # model emitted a bare keyframe list — wrap it
+        return [{"label": "source_0", "keyframes": payload}]  # type: ignore[index]
 
     def generate(self, text: str) -> list[dict]:
-        raise NotImplementedError("LocalBackend is a Phase 2 placeholder; v0 has no local model.")
-
-    def generate_sources(self, text: str) -> list[dict]:
-        raise NotImplementedError("LocalBackend does not support multi-source; Phase 5 placeholder.")
+        """Generate a single-source keyframe list."""
+        sources = self.generate_sources(text)
+        if sources:
+            return sources[0]["keyframes"]
+        raise BackendError("generate_sources returned empty list")
 
 
 __all__ = ["LocalBackend"]

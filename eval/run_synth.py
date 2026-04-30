@@ -43,6 +43,8 @@ def main(argv: list[str] | None = None) -> int:
                     help="Skip cassette writing.")
     ap.add_argument("--report", type=pathlib.Path, default=DEFAULT_REPORT,
                     help="Aggregate report JSON path.")
+    ap.add_argument("--resample", type=int, default=1,
+                    help="Repeat each expanded seed this many times (different API samples).")
     args = ap.parse_args(argv)
 
     if not args.live:
@@ -67,12 +69,23 @@ def main(argv: list[str] | None = None) -> int:
     if args.limit > 0:
         expanded = expanded[: args.limit]
 
+    # Replicate each seed args.resample times so the backend samples
+    # multiple diverse outputs per prompt (API default temp=1.0).
+    if args.resample > 1:
+        resampled = []
+        for seed in expanded:
+            for r in range(args.resample):
+                s = dict(seed)
+                s["id"] = f"{seed['id']}.r{r}"
+                resampled.append(s)
+        expanded = resampled
+
     backend = ClaudeBackend()
     cassette_dir = None if args.no_cassettes else args.cassette_dir
 
     print(f"Phase 5b §1: synthesizing {len(expanded)} prompts via {backend.name}",
           file=sys.stderr)
-    print(f"  factor={args.factor}  limit={args.limit}  threshold={args.threshold}",
+    print(f"  factor={args.factor}  limit={args.limit}  resample={args.resample}  threshold={args.threshold}",
           file=sys.stderr)
     print(f"  out={args.out}  cassettes={cassette_dir}", file=sys.stderr)
 
