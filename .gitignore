@@ -6,9 +6,11 @@ eval/cache.jsonl
 eval/cache_llm_judge.jsonl
 eval/results.json
 eval/results_phase5a_llm.json
+eval/results_phase5a_llm.summary.md
 eval/retry_log.jsonl
 eval/synth_dataset.jsonl
 eval/synth_report.json
+.claude/
 tests/cassettes/
 .env
 dist/
