@@ -30,6 +30,7 @@ from .llm_judge import (
     judge_prompt_hash,
     llm_judge,
 )
+from .synth import available_factor, expand_seed, expand_seeds
 
 __all__ = [
     "JudgeResult",
@@ -39,4 +40,7 @@ __all__ = [
     "llm_judge",
     "aggregate",
     "judge_prompt_hash",
+    "expand_seed",
+    "expand_seeds",
+    "available_factor",
 ]
