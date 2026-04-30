@@ -2,9 +2,11 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .hypothesis/
-eval/results.json
-eval/retry_log.jsonl
 eval/cache.jsonl
+eval/cache_llm_judge.jsonl
+eval/results.json
+eval/results_phase5a_llm.json
+eval/retry_log.jsonl
 tests/cassettes/
 .env
 dist/
