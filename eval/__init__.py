@@ -22,6 +22,7 @@ and cheap.
 """
 from __future__ import annotations
 
+from .az_mae import AggregateMAE, aggregate_az_mae, pairwise_az_mae
 from .dataset_synth import SynthesisRecord, SynthesisReport, synthesize
 from .judge import JudgeResult, rule_based_judge
 from .llm_judge import (
@@ -47,4 +48,7 @@ __all__ = [
     "SynthesisRecord",
     "SynthesisReport",
     "synthesize",
+    "AggregateMAE",
+    "pairwise_az_mae",
+    "aggregate_az_mae",
 ]
