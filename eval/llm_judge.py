@@ -62,6 +62,8 @@ Rate FIVE criteria, each on a 0.0-2.0 scale (half-points allowed):
 4. dynamic_range: trajectory moves enough to be perceptible. Static: 2.0 if exactly 1 kf, else 0.0.
 5. envelope_coherence: gain envelope is monotone in the expected direction (approach/recede) or has a gentle pass-by bump (lateral) without cliffs.
 
+Important numeric constants: π ≈ 3.14159265 (az range: [-3.14159265, +3.14159265]), π/2 ≈ 1.5707963 (el range: [-1.5707963, +1.5707963]). Use these exact values when checking bounds — do not estimate. A value of 3.0 is within [-π, π] because 3.0 < 3.14159265. A value of 1.1 is within [-π/2, π/2] because 1.1 < 1.5707963.
+
 Output via the `emit_judgment` tool. Provide a single short rationale string (under 60 words) explaining your scoring."""
 
 _RUBRIC_FIELDS = (

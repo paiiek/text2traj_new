@@ -113,6 +113,12 @@ def _structural_validity(kfs: list[dict]) -> tuple[float, list[str]]:
         g = float(kf["gain"])
         if g < -1e-9 or g > _GAIN_LIMIT:
             return 0.0, [f"kf[{i}].gain out of [0,1]"]
+    # Consecutive az-jump check: large jumps indicate wrap confusion.
+    az_values = [float(kf["az"]) for kf in kfs]
+    for i in range(len(az_values) - 1):
+        jump = abs(az_values[i + 1] - az_values[i])
+        if jump > math.pi + 1e-6:
+            return 0.0, [f"kf[{i}→{i+1}] az jump > π (likely wrap confusion)"]
     return 2.0, notes
 
 
