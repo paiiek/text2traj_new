@@ -45,6 +45,9 @@ def main(argv: list[str] | None = None) -> int:
                     help="Aggregate report JSON path.")
     ap.add_argument("--resample", type=int, default=1,
                     help="Repeat each expanded seed this many times (different API samples).")
+    ap.add_argument("--category", default="",
+                    help="Comma-separated categories to include (default: all). "
+                         "Example: --category kr_en,poetic,edge")
     args = ap.parse_args(argv)
 
     if not args.live:
@@ -65,6 +68,13 @@ def main(argv: list[str] | None = None) -> int:
     from eval.synth import expand_seeds
 
     seeds = json.loads(OOD_FIXTURE.read_text())
+    if args.category:
+        cats = {c.strip() for c in args.category.split(",") if c.strip()}
+        seeds = [s for s in seeds if s.get("category") in cats]
+        if not seeds:
+            print(f"ERROR: no seeds match --category={args.category!r}", file=sys.stderr)
+            return 2
+        print(f"  category filter={cats}  seeds_remaining={len(seeds)}", file=sys.stderr)
     expanded = expand_seeds(seeds, factor=args.factor)
     if args.limit > 0:
         expanded = expanded[: args.limit]
