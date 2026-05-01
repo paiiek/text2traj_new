@@ -55,6 +55,35 @@ def _build_chat_prompt(tokenizer: Any, messages: list[dict]) -> str:
     return f"User: {user_msg}\nAssistant: "
 
 
+def _repair_json(fragment: str) -> Any | None:
+    """Close any unclosed brackets/braces in a truncated JSON fragment."""
+    stack: list[str] = []
+    in_str = False
+    esc = False
+    for ch in fragment:
+        if esc:
+            esc = False
+            continue
+        if ch == "\\" and in_str:
+            esc = True
+            continue
+        if ch == '"':
+            in_str = not in_str
+            continue
+        if in_str:
+            continue
+        if ch in ("{", "["):
+            stack.append("}" if ch == "{" else "]")
+        elif ch in ("}", "]") and stack and stack[-1] == ch:
+            stack.pop()
+    if not stack:
+        return None  # already balanced; normal parse would have worked
+    try:
+        return json.loads(fragment + "".join(reversed(stack)))
+    except json.JSONDecodeError:
+        return None
+
+
 def _extract_json(text: str) -> Any:
     """Extract the first JSON object or array from generated text."""
     text = text.strip()
@@ -93,6 +122,10 @@ def _extract_json(text: str) -> Any:
                         return json.loads(text[idx:j + 1])
                     except json.JSONDecodeError:
                         break
+        # Balanced walk failed — try repairing the fragment from idx onward
+        repaired = _repair_json(text[idx:])
+        if repaired is not None:
+            return repaired
     raise ValueError(f"no valid JSON found in: {text[:200]!r}")
 
 
@@ -130,7 +163,7 @@ class LocalBackend(BackendInterface):
         self,
         adapter_path: str | Path = "",
         base_model_id: str = "Qwen/Qwen2.5-1.5B-Instruct",
-        max_new_tokens: int = 512,
+        max_new_tokens: int = 1024,
         device_map: str = "auto",
         do_sample: bool = False,
         temperature: float = 1.0,
