@@ -69,21 +69,24 @@ v1 목표: Claude API를 teacher로 삼아 Qwen2.5-1.5B-Instruct를 QLoRA 증류
 
 ---
 
-## 3. 현재 상태 (2026-05-01 10:33 KST)
+## 3. 현재 상태 (2026-05-01 11:35 KST)
 
 ```
 테스트:  283 passed, 1 skipped
-커밋:    68751c0 (main)
-학습:    🔄 진행 중 — train/adapters/run1 (RTX 2080 Ti 11.5GB, ~15-20분 예상)
+커밋:    5988e8c (main)
+학습:    🔄 run3 진행 중 — train/adapters/run3 (6 epochs, lr_main=5e-5)
 ```
 
-### 미완료 (GPU 학습 완료 후)
+### Phase 5c §1 AC 측정 결과 (run2, final_epoch3)
 
-| 작업 | 명령 |
-|---|---|
-| Phase 5b §6 완료 확인 | adapter 저장 확인 |
-| Phase 5c §1 AC 측정 | `python eval/run_phase5c.py --adapter-path train/adapters/run1/final_epoch3` |
-| 결과 커밋 | `eval/results_phase5c.json` + summary |
+- **parse 성공률**: 28/31 (parse error 12→3으로 감소)
+- **mean_mae**: 1.25 rad (목표 ≤ 0.30) — **MISSED**
+- **kr_en_mae**: 0.93 rad (목표 ≤ 0.60) — **MISSED**
+- 파싱 파이프라인 개선사항 (run2 AC 과정에서 추가):
+  - `_preprocess`: 수식 평가 (`-3.14/2`, `Math.PI`, `π`, `f` suffix 제거)
+  - `_repair_payload`: el/az degree→rad 변환, missing label, nested sources, extra keyframe fields, missing keyframes
+  - `_repair_json`: mismatched closers 제거, 마지막 완성 keyframe까지 잘라내기
+- 원인 분석: 파싱 문제가 아닌 **모델 trajectory 품질 문제** — 동일 프롬프트에 대해 Claude와 다른 방향 선택 (az MAE ~π)
 
 ---
 
@@ -91,10 +94,10 @@ v1 목표: Claude API를 teacher로 삼아 Qwen2.5-1.5B-Instruct를 QLoRA 증류
 
 | AC | 기준 | 현황 |
 |---|---|---|
-| Rule-based judge ≥6.0 @ ≥80% OOD | pass_rate ≥ 0.80 | MISSED (73.3%) — gate 강화 후 개선 예상 |
+| Rule-based judge ≥6.0 @ ≥80% OOD | pass_rate ≥ 0.80 | MISSED (73.3%) |
 | LLM judge lower_95_CI ≥ 6.5 | CI ≥ 6.5 | MISSED (6.224) |
-| LocalBackend az MAE ≤ 0.30 rad | mean_mae vs claude frozen | 학습 완료 후 측정 예정 |
-| kr_en 슬라이스 MAE ≤ 0.60 rad | subset mean_mae | 학습 완료 후 측정 예정 |
+| LocalBackend az MAE ≤ 0.30 rad | mean_mae vs claude frozen | MISSED (1.25 rad, run2) — run3 측정 예정 |
+| kr_en 슬라이스 MAE ≤ 0.60 rad | subset mean_mae | MISSED (0.93 rad, run2) — run3 측정 예정 |
 
 ---
 
