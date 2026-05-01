@@ -35,11 +35,24 @@ from claude_text2traj.errors import (
 
 _VALIDATION_ERRORS = (SchemaValidationError, MonotonicityError, NonFiniteValueError)
 
-_PROMPT_TEMPLATE = "User: {text}\nAssistant: "
-_RETRY_TEMPLATE = (
-    "User: {text}\nAssistant: {bad_json}\n"
-    "User: Validation failed: {error}. Re-emit corrected JSON.\nAssistant: "
+_SYSTEM_PROMPT = (
+    "Output spatial audio trajectory JSON only. No text explanations.\n"
+    'Required format: {"sources": [{"label": "name", "keyframes": '
+    '[{"t": 0.0, "az": 0.0, "el": 0.0, "dist": 0.5, "gain": 0.8}]}]}\n'
+    "az: azimuth radians [-π, π], el: elevation [-π/2, π/2], "
+    "dist: [0,1], gain: [0,1], t: seconds ≥ 0, strictly increasing."
 )
+
+
+def _build_chat_prompt(tokenizer: Any, messages: list[dict]) -> str:
+    """Build prompt string using tokenizer chat template when available."""
+    if hasattr(tokenizer, "apply_chat_template"):
+        return tokenizer.apply_chat_template(
+            messages, tokenize=False, add_generation_prompt=True
+        )
+    # Fallback for test stubs without chat template support
+    user_msg = next((m["content"] for m in messages if m["role"] == "user"), "")
+    return f"User: {user_msg}\nAssistant: "
 
 
 def _extract_json(text: str) -> Any:
@@ -224,7 +237,12 @@ class LocalBackend(BackendInterface):
 
         Returns ``[{"label": ..., "keyframes": [...]}]``.
         """
-        prompt = _PROMPT_TEMPLATE.format(text=text)
+        self._load()
+        base_messages = [
+            {"role": "system", "content": _SYSTEM_PROMPT},
+            {"role": "user", "content": text},
+        ]
+        prompt = _build_chat_prompt(self._tokenizer, base_messages)
         raw = self._generate_text(prompt)
 
         try:
@@ -235,12 +253,15 @@ class LocalBackend(BackendInterface):
         try:
             kfs, sources = _validate_any(payload)
         except _VALIDATION_ERRORS as first_err:
-            # One self-correction retry
-            retry_prompt = _RETRY_TEMPLATE.format(
-                text=text,
-                bad_json=raw[:500],
-                error=str(first_err),
-            )
+            # One self-correction retry via multi-turn chat
+            retry_messages = base_messages + [
+                {"role": "assistant", "content": raw[:500]},
+                {"role": "user", "content": (
+                    f"Validation failed: {first_err}. "
+                    "Re-emit corrected JSON only."
+                )},
+            ]
+            retry_prompt = _build_chat_prompt(self._tokenizer, retry_messages)
             raw2 = self._generate_text(retry_prompt)
             try:
                 payload2 = _extract_json(raw2)

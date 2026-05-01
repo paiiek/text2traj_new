@@ -7,6 +7,15 @@ Provides:
 """
 from __future__ import annotations
 
+# Must match _SYSTEM_PROMPT in claude_text2traj/backends/local.py exactly
+_SYSTEM_PROMPT = (
+    "Output spatial audio trajectory JSON only. No text explanations.\n"
+    'Required format: {"sources": [{"label": "name", "keyframes": '
+    '[{"t": 0.0, "az": 0.0, "el": 0.0, "dist": 0.5, "gain": 0.8}]}]}\n'
+    "az: azimuth radians [-π, π], el: elevation [-π/2, π/2], "
+    "dist: [0,1], gain: [0,1], t: seconds ≥ 0, strictly increasing."
+)
+
 import json
 from pathlib import Path
 from typing import Any
@@ -67,9 +76,24 @@ class DistillDataset:
                 m["content"] for m in messages if m["role"] == "assistant"
             )
 
-            # Build full text: user portion + assistant reply
-            user_text = f"User: {user_content}\nAssistant: "
-            full_text = user_text + assistant_content
+            # Build prompt and full text using chat template when available
+            prompt_messages = [
+                {"role": "system", "content": _SYSTEM_PROMPT},
+                {"role": "user", "content": user_content},
+            ]
+            if hasattr(tokenizer, "apply_chat_template"):
+                prompt_text = tokenizer.apply_chat_template(
+                    prompt_messages, tokenize=False, add_generation_prompt=True
+                )
+                full_messages = prompt_messages + [
+                    {"role": "assistant", "content": assistant_content}
+                ]
+                full_text = tokenizer.apply_chat_template(
+                    full_messages, tokenize=False, add_generation_prompt=False
+                )
+            else:
+                prompt_text = f"User: {user_content}\nAssistant: "
+                full_text = prompt_text + assistant_content
 
             # Tokenize full sequence
             full_enc = tokenizer(
@@ -80,14 +104,14 @@ class DistillDataset:
             )
             input_ids = full_enc["input_ids"]
 
-            # Find split point by tokenizing just the user portion
-            user_enc = tokenizer(
-                user_text,
+            # Find split point by tokenizing just the prompt portion
+            prompt_enc = tokenizer(
+                prompt_text,
                 truncation=True,
                 max_length=max_length,
                 return_tensors=None,
             )
-            split = len(user_enc["input_ids"])
+            split = len(prompt_enc["input_ids"])
 
             labels = list(input_ids)
             # Mask prompt tokens
