@@ -392,6 +392,8 @@ def _repair_payload(payload: Any) -> Any:
         for i, src in enumerate(payload["sources"]):
             if "label" not in src or not src["label"]:
                 src["label"] = f"source_{i}"
+            if "keyframes" not in src or not src["keyframes"]:
+                src["keyframes"] = [{"t": 0.0, "az": 0.0, "el": 0.0, "dist": 0.5, "gain": 0.8}]
             for kf in src.get("keyframes", []):
                 _repair_kf_angles(kf)
     elif isinstance(payload, list):
