@@ -161,6 +161,25 @@ def test_retry_on_invalid_first_output():
     assert b._call_count[0] == 2
 
 
+BAD_KF_PAYLOAD = [
+    {"t": 0.0, "az": 999.0, "el": 0.0, "dist": 0.5, "gain": 0.5},
+]
+
+GOOD_KF_PAYLOAD = [
+    {"t": 0.0, "az": 1.0, "el": 0.0, "dist": 0.5, "gain": 0.8},
+    {"t": 2.0, "az": 1.5, "el": 0.0, "dist": 0.4, "gain": 0.9},
+]
+
+
+def test_retry_bare_keyframe_list_uses_validated_kfs():
+    """R-LB-2 regression: retry bare-list wrap must use validated retry kfs, not original bad payload."""
+    b = _make_backend([json.dumps(BAD_KF_PAYLOAD), json.dumps(GOOD_KF_PAYLOAD)])
+    result = b.generate_sources("test")
+    assert result[0]["label"] == "source_0"
+    assert result[0]["keyframes"][0]["az"] == 1.0  # retry payload, NOT az=999
+    assert b._call_count[0] == 2
+
+
 def test_retry_twice_raises_validation_error():
     from claude_text2traj.errors import SchemaValidationError, MonotonicityError, NonFiniteValueError
     b = _make_backend([json.dumps(BAD_PAYLOAD), json.dumps(BAD_PAYLOAD)])
@@ -227,6 +246,13 @@ def test_name_without_adapter():
 # ---------------------------------------------------------------------------
 # Import-guard (no torch)
 # ---------------------------------------------------------------------------
+
+def test_sampling_params_stored():
+    b = LocalBackend(do_sample=True, temperature=0.3, top_p=0.9)
+    assert b._do_sample is True
+    assert b._temperature == 0.3
+    assert b._top_p == 0.9
+
 
 def test_local_backend_importable_without_torch():
     saved = {k: v for k, v in sys.modules.items() if k.startswith("torch")}

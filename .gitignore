@@ -10,6 +10,8 @@ eval/results_phase5a_llm.summary.md
 eval/retry_log.jsonl
 eval/synth_dataset.jsonl
 eval/synth_report.json
+eval/results_phase5c.json
+eval/results_phase5c.summary.md
 .claude/
 tests/cassettes/
 .env

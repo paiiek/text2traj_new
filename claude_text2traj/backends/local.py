@@ -119,11 +119,17 @@ class LocalBackend(BackendInterface):
         base_model_id: str = "Qwen/Qwen2.5-1.5B-Instruct",
         max_new_tokens: int = 512,
         device_map: str = "auto",
+        do_sample: bool = False,
+        temperature: float = 1.0,
+        top_p: float = 1.0,
     ) -> None:
         self._adapter_path = str(adapter_path) if adapter_path else ""
         self._base_model_id = base_model_id
         self._max_new_tokens = max_new_tokens
         self._device_map = device_map
+        self._do_sample = do_sample
+        self._temperature = temperature
+        self._top_p = top_p
         # Lazy: model + tokenizer loaded on first call
         self._model: Any = None
         self._tokenizer: Any = None
@@ -165,8 +171,6 @@ class LocalBackend(BackendInterface):
             device_map=self._device_map,
             trust_remote_code=True,
         )
-        model.config.use_cache = False
-
         if self._adapter_path:
             try:
                 from peft import PeftModel  # type: ignore[import]
@@ -178,6 +182,7 @@ class LocalBackend(BackendInterface):
             model = model.merge_and_unload()
 
         model.eval()
+        model.config.use_cache = True
         self._model = model
         self._tokenizer = tokenizer
         self._torch = torch
@@ -200,13 +205,16 @@ class LocalBackend(BackendInterface):
             pass
 
         with self._torch.no_grad():
-            output_ids = self._model.generate(
-                input_ids,
+            gen_kwargs: dict[str, Any] = dict(
                 attention_mask=attention_mask,
                 max_new_tokens=self._max_new_tokens,
-                do_sample=False,
+                do_sample=self._do_sample,
                 pad_token_id=self._tokenizer.eos_token_id,
             )
+            if self._do_sample:
+                gen_kwargs["temperature"] = self._temperature
+                gen_kwargs["top_p"] = self._top_p
+            output_ids = self._model.generate(input_ids, **gen_kwargs)
         new_tokens = output_ids[0][input_ids.shape[-1]:]
         return self._tokenizer.decode(new_tokens, skip_special_tokens=True)
 
@@ -225,7 +233,7 @@ class LocalBackend(BackendInterface):
             raise BackendError(f"model output contained no JSON: {e}") from e
 
         try:
-            _, sources = _validate_any(payload)
+            kfs, sources = _validate_any(payload)
         except _VALIDATION_ERRORS as first_err:
             # One self-correction retry
             retry_prompt = _RETRY_TEMPLATE.format(
@@ -238,12 +246,12 @@ class LocalBackend(BackendInterface):
                 payload2 = _extract_json(raw2)
             except ValueError as e:
                 raise BackendError(f"retry output contained no JSON: {e}") from e
-            _, sources = _validate_any(payload2)
+            kfs, sources = _validate_any(payload2)
 
         if sources is not None:
             return sources["sources"]
-        # model emitted a bare keyframe list — wrap it
-        return [{"label": "source_0", "keyframes": payload}]  # type: ignore[index]
+        # model emitted a bare keyframe list — use the validated kfs
+        return [{"label": "source_0", "keyframes": kfs}]
 
     def generate(self, text: str) -> list[dict]:
         """Generate a single-source keyframe list."""
