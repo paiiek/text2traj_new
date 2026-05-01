@@ -232,12 +232,54 @@ def _extract_json(text: str) -> Any:
     raise ValueError(f"no valid JSON found in: {text[:200]!r}")
 
 
+import math as _math
+
+_HALF_PI = _math.pi / 2
+_DEG2RAD = _math.pi / 180.0
+
+
+def _repair_payload(payload: Any) -> Any:
+    """Fix common model output errors in place before schema validation.
+
+    - el clamped to [-π/2, π/2] (model confuses az range with el range)
+    - el > π assumed to be degrees → converted to radians then clamped
+    - nested ``{"sources": ...}`` inside sources array flattened
+    """
+    if isinstance(payload, dict) and "sources" in payload:
+        flat: list[dict] = []
+        for src in payload.get("sources", []):
+            if isinstance(src, dict) and "sources" in src:
+                # Model nested a sources object where a source object was expected
+                flat.extend(src["sources"])
+            else:
+                flat.append(src)
+        payload = {"sources": flat}
+        for i, src in enumerate(payload["sources"]):
+            if "label" not in src or not src["label"]:
+                src["label"] = f"source_{i}"
+            for kf in src.get("keyframes", []):
+                el = kf.get("el")
+                if isinstance(el, (int, float)):
+                    if abs(el) > _math.pi:
+                        el = el * _DEG2RAD
+                    kf["el"] = max(-_HALF_PI, min(_HALF_PI, el))
+    elif isinstance(payload, list):
+        for kf in payload:
+            el = kf.get("el")
+            if isinstance(el, (int, float)):
+                if abs(el) > _math.pi:
+                    el = el * _DEG2RAD
+                kf["el"] = max(-_HALF_PI, min(_HALF_PI, el))
+    return payload
+
+
 def _validate_any(payload: Any) -> tuple[list[dict], dict | None]:
     """Try to validate payload as sources or keyframes.
 
     Returns (keyframes_list, sources_dict_or_None).
     Raises a validation error if neither form is valid.
     """
+    payload = _repair_payload(payload)
     if isinstance(payload, dict) and "sources" in payload:
         validated = validate_sources(payload)
         kfs = [kf for src in validated["sources"] for kf in src["keyframes"]]
