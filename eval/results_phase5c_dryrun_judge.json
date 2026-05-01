@@ -1,0 +1,233 @@
+{
+  "timestamp": "2026-05-01T12:53:38.137521",
+  "source": "eval/results_phase5c.json",
+  "adapter": "train/adapters/run3/final_epoch6",
+  "n_total": 31,
+  "n_ok": 29,
+  "pass_rate": 0.5172,
+  "n_passed": 15,
+  "kr_en_mean": 3.8333,
+  "teacher_pass_rate": 0.8387,
+  "teacher_relative_target": 0.7129,
+  "gate_threshold": 0.65,
+  "gate_result": "ABORT",
+  "results": [
+    {
+      "id": "ood-meta-01",
+      "category": "metaphor",
+      "status": "ok",
+      "score": 3.0,
+      "passed": false
+    },
+    {
+      "id": "ood-meta-02",
+      "category": "metaphor",
+      "status": "ok",
+      "score": 5.0,
+      "passed": false
+    },
+    {
+      "id": "ood-meta-03",
+      "category": "metaphor",
+      "status": "ok",
+      "score": 4.0,
+      "passed": false
+    },
+    {
+      "id": "ood-meta-04",
+      "category": "metaphor",
+      "status": "ok",
+      "score": 9.0,
+      "passed": true
+    },
+    {
+      "id": "ood-meta-05",
+      "category": "metaphor",
+      "status": "ok",
+      "score": 2.0,
+      "passed": false
+    },
+    {
+      "id": "ood-meta-06",
+      "category": "metaphor",
+      "status": "ok",
+      "score": 7.0,
+      "passed": true
+    },
+    {
+      "id": "ood-meta-07",
+      "category": "metaphor",
+      "status": "ok",
+      "score": 2.0,
+      "passed": false
+    },
+    {
+      "id": "ood-meta-08",
+      "category": "metaphor",
+      "status": "ok",
+      "score": 9.0,
+      "passed": true
+    },
+    {
+      "id": "ood-long-01",
+      "category": "long",
+      "status": "ok",
+      "score": 9.0,
+      "passed": true
+    },
+    {
+      "id": "ood-long-02",
+      "category": "long",
+      "status": "error",
+      "score": null,
+      "passed": false
+    },
+    {
+      "id": "ood-long-03",
+      "category": "long",
+      "status": "ok",
+      "score": 8.0,
+      "passed": true
+    },
+    {
+      "id": "ood-long-04",
+      "category": "long",
+      "status": "ok",
+      "score": 6.0,
+      "passed": true
+    },
+    {
+      "id": "ood-long-05",
+      "category": "long",
+      "status": "ok",
+      "score": 6.0,
+      "passed": true
+    },
+    {
+      "id": "ood-long-06",
+      "category": "long",
+      "status": "ok",
+      "score": 8.0,
+      "passed": true
+    },
+    {
+      "id": "ood-kren-01",
+      "category": "kr_en",
+      "status": "ok",
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "id": "ood-kren-02",
+      "category": "kr_en",
+      "status": "ok",
+      "score": 2.0,
+      "passed": false
+    },
+    {
+      "id": "ood-kren-03",
+      "category": "kr_en",
+      "status": "ok",
+      "score": 2.0,
+      "passed": false
+    },
+    {
+      "id": "ood-kren-04",
+      "category": "kr_en",
+      "status": "ok",
+      "score": 7.0,
+      "passed": true
+    },
+    {
+      "id": "ood-kren-05",
+      "category": "kr_en",
+      "status": "ok",
+      "score": 9.0,
+      "passed": true
+    },
+    {
+      "id": "ood-kren-06",
+      "category": "kr_en",
+      "status": "ok",
+      "score": 3.0,
+      "passed": false
+    },
+    {
+      "id": "ood-poet-01",
+      "category": "poetic",
+      "status": "ok",
+      "score": 2.0,
+      "passed": false
+    },
+    {
+      "id": "ood-poet-02",
+      "category": "poetic",
+      "status": "ok",
+      "score": 9.0,
+      "passed": true
+    },
+    {
+      "id": "ood-poet-03",
+      "category": "poetic",
+      "status": "error",
+      "score": null,
+      "passed": false
+    },
+    {
+      "id": "ood-poet-04",
+      "category": "poetic",
+      "status": "ok",
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "id": "ood-poet-05",
+      "category": "poetic",
+      "status": "ok",
+      "score": 5.0,
+      "passed": false
+    },
+    {
+      "id": "ood-poet-06",
+      "category": "poetic",
+      "status": "ok",
+      "score": 2.0,
+      "passed": false
+    },
+    {
+      "id": "ood-edge-01",
+      "category": "edge",
+      "status": "ok",
+      "score": 10.0,
+      "passed": true
+    },
+    {
+      "id": "ood-edge-02",
+      "category": "edge",
+      "status": "ok",
+      "score": 10.0,
+      "passed": true
+    },
+    {
+      "id": "ood-edge-03",
+      "category": "edge",
+      "status": "ok",
+      "score": 3.0,
+      "passed": false
+    },
+    {
+      "id": "ood-edge-04",
+      "category": "edge",
+      "status": "ok",
+      "score": 10.0,
+      "passed": true
+    },
+    {
+      "id": "ood-edge-05",
+      "category": "edge",
+      "status": "ok",
+      "score": 7.0,
+      "passed": true
+    }
+  ]
+}

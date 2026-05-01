@@ -155,3 +155,34 @@ tests/
 ```
 
 **총 283 passed, 1 skipped** — 모두 `pytest -m 'not live'` 오프라인 실행 가능.
+
+---
+
+## 8. Phase 5c §2 계획 (2026-05-01 갱신)
+
+### §8.1 다음 단계 결정
+
+Option C (데이터 스케일업 690→3000+) 직행 결정:
+- Teacher-relative AC: rule-based pass_rate ≥ 71.3% (= 0.85 × teacher 83.87%)
+- 카테고리 합성 우선순위: kr_en > poetic > edge > long > metaphor
+
+### §8.2 Option A ABORT 근거 (Dry-run Gate)
+
+| 항목 | 값 | 목표 |
+|---|---|---|
+| run3 rule-based pass_rate | 51.7% (15/29) | ≥ 65% (gate) / ≥ 80% (AC) |
+| kr_en slice mean | 3.83 | ≥ 6.0 |
+| teacher rule-based pass_rate | 83.87% (26/31) | — |
+| Teacher-relative target | 71.3% (0.85×83.87%) | — |
+
+결론: dry-run gate (51.7% < 65%) 미통과 → Option A ABORTED. 데이터/capacity 부족이 근본 원인.
+
+### §8.3 Dry-run Judge Evidence
+
+`eval/results_phase5c_dryrun_judge.json` 생성 완료 (2026-05-01).
+
+- `n_total`: 31, `n_ok`: 29 (2건 parse/status 오류)
+- `pass_rate`: 0.5172 (15/29) — gate 0.65 미통과
+- `kr_en_mean`: 3.8333 (목표 ≥ 6.0)
+- `gate_result`: ABORT
+- `adapter`: train/adapters/run3/final_epoch6
