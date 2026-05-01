@@ -238,8 +238,14 @@ _HALF_PI = _math.pi / 2
 _DEG2RAD = _math.pi / 180.0
 
 
+_KF_ALLOWED = {"t", "az", "el", "dist", "gain"}
+
+
 def _repair_kf_angles(kf: dict) -> None:
-    """Convert degrees→radians and clamp el for a single keyframe in place."""
+    """Sanitize a single keyframe in place: drop extra fields, fix angles."""
+    for k in list(kf):
+        if k not in _KF_ALLOWED:
+            del kf[k]
     az = kf.get("az")
     if isinstance(az, (int, float)) and abs(az) > _math.pi:
         kf["az"] = az * _DEG2RAD
