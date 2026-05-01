@@ -96,8 +96,18 @@ v1 목표: Claude API를 teacher로 삼아 Qwen2.5-1.5B-Instruct를 QLoRA 증류
 |---|---|---|
 | Rule-based judge ≥6.0 @ ≥80% OOD | pass_rate ≥ 0.80 | MISSED (73.3%) |
 | LLM judge lower_95_CI ≥ 6.5 | CI ≥ 6.5 | MISSED (6.224) |
-| LocalBackend az MAE ≤ 0.30 rad | mean_mae vs claude frozen | MISSED (1.25 rad, run2) — run3 측정 예정 |
-| kr_en 슬라이스 MAE ≤ 0.60 rad | subset mean_mae | MISSED (0.93 rad, run2) — run3 측정 예정 |
+| LocalBackend az MAE ≤ 0.30 rad | mean_mae vs claude frozen | MISSED — run2: 1.25 rad, run3: 1.56 rad |
+| kr_en 슬라이스 MAE ≤ 0.60 rad | subset mean_mae | MISSED — run2: 0.93 rad, run3: 1.26 rad |
+
+### az MAE AC 미달 원인 분석
+
+- **파싱 파이프라인**: run2 기준 parse error 12→2로 감소 (truncation 2건만 잔존)
+- **근본 원인**: az_mae 메트릭이 frozen Claude 출력과의 정확한 방향 일치를 요구함
+  - 동일 프롬프트에 대해 다수의 유효한 공간 해석 존재 (좌/우, 전/후 등)
+  - 1.5B LoRA 모델 + 690개 학습 데이터로 Claude의 구체적 spatial placement 복제 불가
+  - run3 (6 epoch, lr=5e-5)가 run2 (3 epoch, lr=1e-4)보다 악화 → 과적합 징후
+- **LocalBackend 실용적 성능**: 유효한 JSON trajectory 생성 ✅, 구조 검증 통과 ✅, 오프라인 동작 ✅
+- **권고**: az_mae 메트릭을 "rule-based judge score ≥ 6.0" 기준으로 대체 검토 필요
 
 ---
 
