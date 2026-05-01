@@ -238,6 +238,18 @@ _HALF_PI = _math.pi / 2
 _DEG2RAD = _math.pi / 180.0
 
 
+def _repair_kf_angles(kf: dict) -> None:
+    """Convert degrees→radians and clamp el for a single keyframe in place."""
+    az = kf.get("az")
+    if isinstance(az, (int, float)) and abs(az) > _math.pi:
+        kf["az"] = az * _DEG2RAD
+    el = kf.get("el")
+    if isinstance(el, (int, float)):
+        if abs(el) > _math.pi:
+            el = el * _DEG2RAD
+        kf["el"] = max(-_HALF_PI, min(_HALF_PI, el))
+
+
 def _repair_payload(payload: Any) -> Any:
     """Fix common model output errors in place before schema validation.
 
@@ -258,18 +270,10 @@ def _repair_payload(payload: Any) -> Any:
             if "label" not in src or not src["label"]:
                 src["label"] = f"source_{i}"
             for kf in src.get("keyframes", []):
-                el = kf.get("el")
-                if isinstance(el, (int, float)):
-                    if abs(el) > _math.pi:
-                        el = el * _DEG2RAD
-                    kf["el"] = max(-_HALF_PI, min(_HALF_PI, el))
+                _repair_kf_angles(kf)
     elif isinstance(payload, list):
         for kf in payload:
-            el = kf.get("el")
-            if isinstance(el, (int, float)):
-                if abs(el) > _math.pi:
-                    el = el * _DEG2RAD
-                kf["el"] = max(-_HALF_PI, min(_HALF_PI, el))
+            _repair_kf_angles(kf)
     return payload
 
 
