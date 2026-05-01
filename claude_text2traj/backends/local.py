@@ -94,6 +94,36 @@ def _repair_json(fragment: str) -> Any | None:
         except json.JSONDecodeError:
             pass
 
+    # Try removing mismatched closers and re-applying closing logic
+    cleaned = _remove_mismatched_closers(fragment)
+    if cleaned != fragment:
+        try:
+            return json.loads(cleaned)
+        except json.JSONDecodeError:
+            pass
+        # Also try closing the cleaned fragment
+        cleaned_stack: list[str] = []
+        _in_str = _esc = False
+        for _ch in cleaned:
+            if _esc:
+                _esc = False; continue
+            if _ch == "\\" and _in_str:
+                _esc = True; continue
+            if _ch == '"':
+                _in_str = not _in_str; continue
+            if _in_str: continue
+            if _ch in ("{", "["):
+                cleaned_stack.append("}" if _ch == "{" else "]")
+            elif _ch in ("}", "]"):
+                if cleaned_stack and cleaned_stack[-1] == _ch:
+                    cleaned_stack.pop()
+        if cleaned_stack:
+            closing2 = "".join(reversed(cleaned_stack))
+            try:
+                return json.loads(cleaned + closing2)
+            except json.JSONDecodeError:
+                pass
+
     if not stack:
         return None
     # Append the closers the stack says we need
@@ -107,7 +137,94 @@ def _repair_json(fragment: str) -> Any | None:
             return json.loads(attempt)
         except json.JSONDecodeError:
             pass
+    # Last resort: strip back to last complete keyframe object (depth-aware)
+    stripped = _strip_to_last_complete_object(fragment)
+    if stripped and stripped != fragment:
+        try:
+            return json.loads(stripped)
+        except json.JSONDecodeError:
+            pass
     return None
+
+
+def _strip_to_last_complete_object(fragment: str) -> str | None:
+    """Find the last position where a JSON object closed at depth ≥ 2 and close from there."""
+    last_close = -1
+    depth = 0
+    in_str = False
+    esc = False
+    for i, ch in enumerate(fragment):
+        if esc:
+            esc = False; continue
+        if ch == "\\" and in_str:
+            esc = True; continue
+        if ch == '"':
+            in_str = not in_str; continue
+        if in_str: continue
+        if ch in ("{", "["):
+            depth += 1
+        elif ch in ("}", "]"):
+            depth -= 1
+            if depth >= 2 and ch == "}":
+                last_close = i
+    if last_close == -1:
+        return None
+    # Trim after last complete inner object, then close remaining structure
+    trimmed = fragment[:last_close + 1]
+    # Recompute stack for trimmed portion
+    stack2: list[str] = []
+    in_str2 = esc2 = False
+    for ch in trimmed:
+        if esc2:
+            esc2 = False; continue
+        if ch == "\\" and in_str2:
+            esc2 = True; continue
+        if ch == '"':
+            in_str2 = not in_str2; continue
+        if in_str2: continue
+        if ch in ("{", "["):
+            stack2.append("}" if ch == "{" else "]")
+        elif ch in ("}", "]"):
+            if stack2 and stack2[-1] == ch:
+                stack2.pop()
+    if not stack2:
+        return trimmed
+    return trimmed + "".join(reversed(stack2))
+
+
+def _remove_mismatched_closers(fragment: str) -> str:
+    """Return fragment with mismatched closer characters removed."""
+    stack: list[str] = []
+    keep = []
+    in_str = False
+    esc = False
+    for ch in fragment:
+        if esc:
+            esc = False
+            keep.append(ch)
+            continue
+        if ch == "\\" and in_str:
+            esc = True
+            keep.append(ch)
+            continue
+        if ch == '"':
+            in_str = not in_str
+            keep.append(ch)
+            continue
+        if in_str:
+            keep.append(ch)
+            continue
+        if ch in ("{", "["):
+            stack.append("}" if ch == "{" else "]")
+            keep.append(ch)
+        elif ch in ("}", "]"):
+            if stack and stack[-1] == ch:
+                stack.pop()
+                keep.append(ch)
+            # else: mismatched closer — drop it
+        else:
+            keep.append(ch)
+    return "".join(keep)
 
 
 _NUM = r"-?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?f?"
