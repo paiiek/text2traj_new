@@ -56,7 +56,7 @@ def _build_chat_prompt(tokenizer: Any, messages: list[dict]) -> str:
 
 
 def _repair_json(fragment: str) -> Any | None:
-    """Close any unclosed brackets/braces in a truncated JSON fragment."""
+    """Close unclosed brackets and ignore mismatched closers in model output."""
     stack: list[str] = []
     in_str = False
     esc = False
@@ -74,19 +74,88 @@ def _repair_json(fragment: str) -> Any | None:
             continue
         if ch in ("{", "["):
             stack.append("}" if ch == "{" else "]")
-        elif ch in ("}", "]") and stack and stack[-1] == ch:
-            stack.pop()
+        elif ch in ("}", "]"):
+            if stack and stack[-1] == ch:
+                stack.pop()
+            # Mismatched closer (e.g. model emits "}" where "]" expected):
+            # ignore — the stack tracks what we still need to close
+    # Try common missing-bracket patterns (handles truncation AND mismatch)
+    for attempt in [
+        fragment,                        # already valid (no-op)
+        fragment[:-1] + "]}",           # trailing } → ]} (main model error)
+        fragment[:-2] + "]}",           # trailing }} → ]}
+        fragment + "]}",                 # missing ]} at end
+        fragment + "]",                  # missing ] at end
+        fragment + "}",                  # missing } at end
+    ]:
+        try:
+            result = json.loads(attempt)
+            return result
+        except json.JSONDecodeError:
+            pass
+
     if not stack:
-        return None  # already balanced; normal parse would have worked
-    try:
-        return json.loads(fragment + "".join(reversed(stack)))
-    except json.JSONDecodeError:
         return None
+    # Append the closers the stack says we need
+    closing = "".join(reversed(stack))
+    for attempt in [
+        fragment + closing,
+        fragment[:-1] + closing,
+        fragment[:-2] + closing,
+    ]:
+        try:
+            return json.loads(attempt)
+        except json.JSONDecodeError:
+            pass
+    return None
+
+
+def _preprocess(text: str) -> str:
+    """Strip code fences and JS-style comments before JSON extraction."""
+    text = text.strip()
+    # Strip ```json ... ``` or ``` ... ``` code fences
+    if text.startswith("```"):
+        end = text.rfind("```", 3)
+        if end != -1:
+            inner = text[3:end].strip()
+            if inner.startswith("json"):
+                inner = inner[4:].strip()
+            text = inner
+    # Remove JS line comments (// ...) — only outside strings
+    lines = []
+    for line in text.splitlines():
+        in_str, esc, out = False, False, []
+        i = 0
+        while i < len(line):
+            ch = line[i]
+            if esc:
+                esc = False; out.append(ch); i += 1; continue
+            if ch == "\\" and in_str:
+                esc = True; out.append(ch); i += 1; continue
+            if ch == '"':
+                in_str = not in_str; out.append(ch); i += 1; continue
+            if not in_str and line[i:i+2] == "//":
+                break  # rest of line is comment
+            out.append(ch); i += 1
+        lines.append("".join(out))
+    text = "\n".join(lines)
+    # Remove /* ... */ block comments
+    result, i = [], 0
+    in_str = False
+    while i < len(text):
+        if not in_str and text[i:i+2] == "/*":
+            end = text.find("*/", i + 2)
+            i = end + 2 if end != -1 else len(text)
+        else:
+            if text[i] == '"' and (i == 0 or text[i-1] != "\\"):
+                in_str = not in_str
+            result.append(text[i]); i += 1
+    return "".join(result).strip()
 
 
 def _extract_json(text: str) -> Any:
     """Extract the first JSON object or array from generated text."""
-    text = text.strip()
+    text = _preprocess(text)
     # Try direct parse first
     try:
         return json.loads(text)
