@@ -110,8 +110,31 @@ def _repair_json(fragment: str) -> Any | None:
     return None
 
 
+_NUM = r"-?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?f?"
+_EXPR_RE = re.compile(
+    r"(?<=[:\[,\s])(" + _NUM + r")\s*([+\-*/])\s*(" + _NUM + r")(?=[,\}\]\s\n+\-*/])"
+)
+_MATH_CONSTS = [
+    (re.compile(r"\bMath\.PI\b"), "3.141592653589793"),
+    (re.compile(r"\bmath\.pi\b"), "3.141592653589793"),
+    (re.compile(r"\bπ\b"), "3.141592653589793"),
+]
+_FLOAT_F_RE = re.compile(r"(-?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)f\b")
+
+
+def _eval_expr(m: re.Match) -> str:
+    try:
+        a = float(m.group(1).rstrip("f"))
+        op = m.group(2)
+        b = float(m.group(3).rstrip("f"))
+        ops = {"+": a + b, "-": a - b, "*": a * b, "/": a / b if b != 0 else 0.0}
+        return str(round(ops[op], 9))
+    except Exception:
+        return m.group(0)
+
+
 def _preprocess(text: str) -> str:
-    """Strip code fences and JS-style comments before JSON extraction."""
+    """Strip code fences, JS comments, and evaluate inline math expressions."""
     text = text.strip()
     # Strip ```json ... ``` or ``` ... ``` code fences
     if text.startswith("```"):
@@ -121,6 +144,17 @@ def _preprocess(text: str) -> str:
             if inner.startswith("json"):
                 inner = inner[4:].strip()
             text = inner
+    # Replace known math constants
+    for pattern, value in _MATH_CONSTS:
+        text = pattern.sub(value, text)
+    # Strip f-suffix from float literals (e.g. 0.785398268f → 0.785398268)
+    text = _FLOAT_F_RE.sub(r"\1", text)
+    # Evaluate simple binary numeric expressions (e.g. -3.14159 / 2 → -1.570795)
+    for _ in range(4):  # up to 4 nested ops
+        text2 = _EXPR_RE.sub(_eval_expr, text)
+        if text2 == text:
+            break
+        text = text2
     # Remove JS line comments (// ...) — only outside strings
     lines = []
     for line in text.splitlines():
