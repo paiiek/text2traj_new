@@ -1,0 +1,24 @@
+{
+  "total": 120,
+  "kept": 20,
+  "failed": 91,
+  "skipped_low_quality": 9,
+  "pass_rate": 0.1667,
+  "mean_score": 7.523,
+  "by_category": {
+    "edge": {
+      "n": 120,
+      "kept": 20,
+      "failed": 91,
+      "skipped_limit": 0,
+      "mean_score": 7.523
+    }
+  },
+  "wall_clock_sec": 131.67,
+  "factor": 7,
+  "limit": 0,
+  "limit_per_category": 368,
+  "threshold": 7.0,
+  "estimated_cost_usd": 1.008,
+  "stopped_early": false
+}
