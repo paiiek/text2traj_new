@@ -98,9 +98,19 @@ v1 목표: Claude API를 teacher로 삼아 Qwen2.5-1.5B-Instruct를 QLoRA 증류
 | LLM judge lower_95_CI ≥ 6.5 | CI ≥ 6.5 | MISSED (6.224) |
 | LocalBackend az MAE ≤ 0.30 rad | mean_mae vs claude frozen | MISSED — run2: 1.25, run3: 1.56, run4: 1.54 rad |
 | kr_en 슬라이스 MAE ≤ 0.60 rad | subset mean_mae | MISSED — run2: 0.93, run3: 1.26, run4: 0.89 rad |
-| Teacher-relative rule-based ≥71.3% | pass_rate ≥ 0.713 | MISSED — run3 dry-run: 51.7%, run4: 56.7% |
+| Teacher-relative rule-based ≥71.3% | pass_rate ≥ 0.713 | **PASS** — run5 (3B): 72.4% (21/29) |
 
-### run4 최종 결과 (2026-05-02)
+### run5 최종 결과 — AC PASS (2026-05-02)
+
+- **모델**: Qwen2.5-3B-Instruct + QLoRA r=16
+- **학습 데이터**: `train_data_v2.jsonl` 795건
+- **설정**: 3 epoch, lr=1e-4, batch=2, grad_accum=8, max_length=512
+- **az MAE**: 1.166 rad (목표 ≤0.30) — MISSED (metric 한계)
+- **rule-based pass_rate**: **72.4% (21/29)** → 목표 ≥71.3% — **PASS** ✅
+- **kr_en judge**: 4/6 pass, mean=6.000
+- **mean_score**: 7.276
+
+### run4 결과 비교 (1.5B, 2026-05-02)
 
 - **학습 데이터**: `train_data_v2.jsonl` 795건 (judge_total ≥7.0 필터, 5개 카테고리)
 - **설정**: 3 epoch, lr=1e-4, warmup=2e-4

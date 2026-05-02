@@ -40,10 +40,17 @@ def build_model_and_tokenizer(
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
 
+    import torch
+    n_gpus = torch.cuda.device_count()
+    max_memory = {i: "10GiB" for i in range(n_gpus)}
+    max_memory["cpu"] = "30GiB"
+
     model = AutoModelForCausalLM.from_pretrained(
         model_id,
         quantization_config=bnb_config,
         device_map=device_map,
+        max_memory=max_memory,
+        low_cpu_mem_usage=True,
         trust_remote_code=True,
     )
     model.config.use_cache = False
@@ -57,6 +64,7 @@ def build_model_and_tokenizer(
         task_type=TaskType.CAUSAL_LM,
     )
     model = get_peft_model(model, lora_config)
+    model.gradient_checkpointing_enable()
     model.print_trainable_parameters()
 
     return model, tokenizer
