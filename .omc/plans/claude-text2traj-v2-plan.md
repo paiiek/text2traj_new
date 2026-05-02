@@ -1,6 +1,6 @@
-# claude_text2traj v2 — Implementation Plan (RALPLAN-DR, Consensus) — **r3**
+# claude_text2traj v2 — Implementation Plan (RALPLAN-DR, Consensus) — **r4**
 
-> **Status**: PLAN r3 — drafted 2026-05-02 by planner; revised 2026-05-02 post Architect + Critic review; r3 mechanical corrections 2026-05-02.
+> **Status**: PLAN r4 — drafted 2026-05-02 by planner; revised 2026-05-02 post Architect + Critic review; r3 mechanical corrections 2026-05-02; r4 Phase 1 partial-set deviation log 2026-05-02 (see §12).
 > **Predecessor**: Phase 5c §2 r2 (run5: 3B QLoRA, rule-based 72.4% — AC MISSED).
 > **Mode**: SHORT (consensus). Pre-mortem 3 scenarios + ADR included; deliberate-mode test plan deferred unless requested.
 > **Scope**: v2 = (a) close the 7.6 pp rule-based gap to >=80%, (b) hit LLM judge `lower_95_CI >= 6.5` (Phase 5a precedent — see §4 AC-1), (c) ship HTTP API, (d) ship Web UI demo. v3 (VST/Reaper OSC) explicitly out of scope.
@@ -436,7 +436,8 @@
 ## 12. Changelog
 
 - 2026-05-02 — Initial v2 plan drafted post deep-interview (ambiguity 15.25 %). Option A chosen via RALPLAN-DR. Scope freeze: HTTP API + Web UI included; VST / Reaper OSC v3.
-- 2026-05-02 — **r2 (this revision)**. Architect + Critic findings applied:
+- 2026-05-02 — **r4**. Phase 1 deviation logged: actual `train_data_v3.jsonl` reached 1488 records (target 3000+), partial-set bar (kr_en≥500, edge≥300, poetic≥350) all missed. User explicitly approved proceeding to Phase 2 with Phase 0.5 tripwire as safety net (run5 was 795→72.4%, +87% data is single-variable delta). On tripwire MISS or AC-1 MISS, escalate via Option C (DPO) or seed expansion + Phase 1 redo.
+- 2026-05-02 — **r2**. Architect + Critic findings applied:
   - **Critical #1**: Phase 3 now creates new `eval/run_phase6.py` (not reuse `run_phase5c.py`) which emits `rule_based_pass_rate`, `llm_judge.lower_95_ci`, `kr_en_pass` in `eval/results_phase6_run6.json`. Schema documented inline.
   - **Critical #2**: AC-1 LLM gate changed from `mean >= 7.0` (non-discriminator vs run5's 7.276) to `lower_95_CI >= 6.5` (Phase 5a precedent). Field name `llm_judge.lower_95_ci`.
   - **Critical #3**: Removed mention of non-existent `--target-distribution` flag in `eval/run_synth.py`. Synthesis is N separate `--category` invocations using existing `--limit-per-category`. `eval/make_train_data.py` reads `_provenance.category`.
