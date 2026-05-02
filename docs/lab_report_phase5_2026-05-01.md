@@ -179,6 +179,18 @@ tests/
 
 ---
 
+## 9. v2 전환 노트 (2026-05-02)
+
+v1 최종 상태: run5 (Qwen2.5-3B, 795건) rule-based pass_rate 72.4% (AC MISS, 목표 ≥80%). LocalBackend 오프라인 동작 ✅.
+
+**v2 계획**: `.omc/plans/claude-text2traj-v2-plan.md` (r3, APPROVED) — deep-interview(7라운드) → ralplan 3-iteration 컨센서스.
+- 목표: 3B + 데이터 795→3000+ → rule-based ≥80% + LLM lower_95_CI ≥6.5
+- HTTP API (FastAPI) + 웹 UI 데모 추가
+- VST는 v3로 연기
+- 7B: GPU probe OOM 확인 → 이스케이프 밸브는 Option C (DPO on run5)
+
+---
+
 ## 8. Phase 5c §2 계획 (2026-05-01 갱신)
 
 ### §8.1 다음 단계 결정

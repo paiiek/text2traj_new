@@ -459,6 +459,10 @@ class LocalBackend(BackendInterface):
         suffix = Path(self._adapter_path).name if self._adapter_path else "base"
         return f"local:{self._base_model_id}@{suffix}"
 
+    def load(self) -> None:
+        """Public eager-load method for FastAPI lifespan warm-up."""
+        self._load()
+
     # ------------------------------------------------------------------
     def _load(self) -> None:
         if self._model is not None:
