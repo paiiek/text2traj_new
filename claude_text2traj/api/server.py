@@ -7,16 +7,20 @@ Env vars:
 from __future__ import annotations
 
 import os
+import pathlib
 from contextlib import asynccontextmanager
 from typing import Any
 
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from starlette.concurrency import run_in_threadpool
 
 from claude_text2traj.backends.local import LocalBackend
 from claude_text2traj.errors import BackendError, SchemaValidationError
+
+_STATIC_DIR = pathlib.Path(__file__).resolve().parent.parent.parent / "static"
 
 
 # ---------------------------------------------------------------------------
@@ -65,6 +69,14 @@ async def lifespan(app: FastAPI):
 # ---------------------------------------------------------------------------
 
 app = FastAPI(title="claude_text2traj", lifespan=lifespan)
+
+if _STATIC_DIR.is_dir():
+    app.mount("/static", StaticFiles(directory=str(_STATIC_DIR)), name="static")
+
+
+@app.get("/", include_in_schema=False)
+async def index():
+    return FileResponse(str(_STATIC_DIR / "index.html"))
 
 
 @app.get("/health", response_model=HealthResponse)

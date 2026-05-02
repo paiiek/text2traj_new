@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>claude_text2traj — Demo</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0f0f13;
+      color: #e2e8f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+    }
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #a78bfa;
+      margin-bottom: 0.25rem;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      font-size: 0.8rem;
+      color: #64748b;
+      margin-bottom: 2rem;
+    }
+    .card {
+      background: #1e1e2e;
+      border: 1px solid #2d2d3f;
+      border-radius: 12px;
+      padding: 1.5rem;
+      width: 100%;
+      max-width: 720px;
+    }
+    label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.5rem;
+    }
+    textarea {
+      width: 100%;
+      height: 110px;
+      background: #12121c;
+      border: 1px solid #2d2d3f;
+      border-radius: 8px;
+      color: #e2e8f0;
+      font-size: 0.9rem;
+      font-family: inherit;
+      padding: 0.75rem;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    textarea:focus { border-color: #7c3aed; }
+    button {
+      margin-top: 0.875rem;
+      width: 100%;
+      padding: 0.65rem;
+      background: #7c3aed;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, opacity 0.15s;
+    }
+    button:hover { background: #6d28d9; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .result-card {
+      margin-top: 1.25rem;
+      background: #12121c;
+      border: 1px solid #2d2d3f;
+      border-radius: 8px;
+      padding: 1rem;
+      display: none;
+    }
+    .result-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+    }
+    pre {
+      font-size: 0.8rem;
+      font-family: "JetBrains Mono", "Fira Code", monospace;
+      color: #a5f3c0;
+      white-space: pre-wrap;
+      word-break: break-all;
+      max-height: 420px;
+      overflow-y: auto;
+    }
+    .error-text { color: #f87171; }
+    .status-bar {
+      margin-top: 0.6rem;
+      font-size: 0.75rem;
+      color: #64748b;
+      text-align: right;
+      min-height: 1.1em;
+    }
+    .spinner {
+      display: inline-block;
+      width: 0.7em;
+      height: 0.7em;
+      border: 2px solid #7c3aed;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      vertical-align: middle;
+      margin-right: 0.35em;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .examples {
+      margin-top: 0.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .example-chip {
+      font-size: 0.72rem;
+      color: #94a3b8;
+      background: #2d2d3f;
+      border: 1px solid #3f3f5a;
+      border-radius: 100px;
+      padding: 0.25rem 0.65rem;
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s;
+    }
+    .example-chip:hover { background: #7c3aed; color: #fff; border-color: #7c3aed; }
+  </style>
+</head>
+<body>
+  <h1>claude_text2traj</h1>
+  <div class="subtitle">Text → Spatial Audio Trajectory · LocalBackend (Qwen2.5-3B QLoRA)</div>
+
+  <div class="card">
+    <label for="prompt">Describe a sound scene</label>
+    <textarea id="prompt" placeholder="e.g. A helicopter approaches from the left, flies overhead, then recedes to the right."></textarea>
+
+    <div class="examples">
+      <span class="example-chip" onclick="setPrompt(this)">Helicopter flies overhead</span>
+      <span class="example-chip" onclick="setPrompt(this)">Thunder rolls in from the horizon</span>
+      <span class="example-chip" onclick="setPrompt(this)">새가 왼쪽에서 날아와 오른쪽으로 사라진다</span>
+      <span class="example-chip" onclick="setPrompt(this)">A car passes by at high speed</span>
+      <span class="example-chip" onclick="setPrompt(this)">Waves crash gently all around</span>
+    </div>
+
+    <button id="btn" onclick="generate()">Generate Trajectory</button>
+
+    <div class="result-card" id="result-card">
+      <div class="result-label">Trajectory JSON</div>
+      <pre id="output"></pre>
+    </div>
+    <div class="status-bar" id="status"></div>
+  </div>
+
+  <script>
+    function setPrompt(chip) {
+      document.getElementById('prompt').value = chip.textContent;
+    }
+
+    async function generate() {
+      const text = document.getElementById('prompt').value.trim();
+      if (!text) return;
+
+      const btn = document.getElementById('btn');
+      const statusEl = document.getElementById('status');
+      const resultCard = document.getElementById('result-card');
+      const outputEl = document.getElementById('output');
+
+      btn.disabled = true;
+      outputEl.className = '';
+      resultCard.style.display = 'none';
+      statusEl.innerHTML = '<span class="spinner"></span>Generating…';
+
+      const t0 = Date.now();
+      try {
+        const resp = await fetch('/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text }),
+        });
+        const elapsed = ((Date.now() - t0) / 1000).toFixed(1);
+
+        if (!resp.ok) {
+          const err = await resp.json();
+          outputEl.textContent = `Error ${resp.status}: ${err.detail || JSON.stringify(err)}`;
+          outputEl.className = 'error-text';
+          resultCard.style.display = 'block';
+          statusEl.textContent = `${resp.status} · ${elapsed}s`;
+        } else {
+          const data = await resp.json();
+          outputEl.textContent = JSON.stringify(data, null, 2);
+          resultCard.style.display = 'block';
+          statusEl.textContent = `${data.sources?.length ?? 0} source(s) · ${elapsed}s`;
+        }
+      } catch (e) {
+        outputEl.textContent = `Network error: ${e.message}`;
+        outputEl.className = 'error-text';
+        resultCard.style.display = 'block';
+        statusEl.textContent = 'error';
+      }
+
+      btn.disabled = false;
+    }
+
+    document.getElementById('prompt').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) generate();
+    });
+  </script>
+</body>
+</html>
