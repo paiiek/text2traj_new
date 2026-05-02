@@ -35,6 +35,11 @@ distill = [
     "bitsandbytes>=0.43",
     "datasets>=2.20",
 ]
+api = [
+    "fastapi>=0.111",
+    "uvicorn[standard]>=0.29",
+    "starlette>=0.37",
+]
 
 [tool.setuptools.packages.find]
 include = ["claude_text2traj*", "train*"]
