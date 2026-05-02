@@ -1,0 +1,31 @@
+{
+  "total": 486,
+  "kept": 336,
+  "failed": 8,
+  "skipped_low_quality": 142,
+  "pass_rate": 0.6914,
+  "mean_score": 6.694,
+  "by_category": {
+    "kr_en": {
+      "n": 216,
+      "kept": 177,
+      "failed": 0,
+      "skipped_limit": 0,
+      "mean_score": 7.79
+    },
+    "long": {
+      "n": 270,
+      "kept": 159,
+      "failed": 8,
+      "skipped_limit": 0,
+      "mean_score": 5.791
+    }
+  },
+  "wall_clock_sec": 2255.69,
+  "factor": 14,
+  "limit": 0,
+  "limit_per_category": 0,
+  "threshold": 7.0,
+  "estimated_cost_usd": 4.0824,
+  "stopped_early": false
+}
