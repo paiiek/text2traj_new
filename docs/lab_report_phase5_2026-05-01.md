@@ -96,18 +96,29 @@ v1 목표: Claude API를 teacher로 삼아 Qwen2.5-1.5B-Instruct를 QLoRA 증류
 |---|---|---|
 | Rule-based judge ≥6.0 @ ≥80% OOD | pass_rate ≥ 0.80 | MISSED (73.3%) |
 | LLM judge lower_95_CI ≥ 6.5 | CI ≥ 6.5 | MISSED (6.224) |
-| LocalBackend az MAE ≤ 0.30 rad | mean_mae vs claude frozen | MISSED — run2: 1.25 rad, run3: 1.56 rad |
-| kr_en 슬라이스 MAE ≤ 0.60 rad | subset mean_mae | MISSED — run2: 0.93 rad, run3: 1.26 rad |
+| LocalBackend az MAE ≤ 0.30 rad | mean_mae vs claude frozen | MISSED — run2: 1.25, run3: 1.56, run4: 1.54 rad |
+| kr_en 슬라이스 MAE ≤ 0.60 rad | subset mean_mae | MISSED — run2: 0.93, run3: 1.26, run4: 0.89 rad |
+| Teacher-relative rule-based ≥71.3% | pass_rate ≥ 0.713 | MISSED — run3 dry-run: 51.7%, run4: 56.7% |
 
-### az MAE AC 미달 원인 분석
+### run4 최종 결과 (2026-05-02)
 
-- **파싱 파이프라인**: run2 기준 parse error 12→2로 감소 (truncation 2건만 잔존)
-- **근본 원인**: az_mae 메트릭이 frozen Claude 출력과의 정확한 방향 일치를 요구함
-  - 동일 프롬프트에 대해 다수의 유효한 공간 해석 존재 (좌/우, 전/후 등)
-  - 1.5B LoRA 모델 + 690개 학습 데이터로 Claude의 구체적 spatial placement 복제 불가
-  - run3 (6 epoch, lr=5e-5)가 run2 (3 epoch, lr=1e-4)보다 악화 → 과적합 징후
+- **학습 데이터**: `train_data_v2.jsonl` 795건 (judge_total ≥7.0 필터, 5개 카테고리)
+- **설정**: 3 epoch, lr=1e-4, warmup=2e-4
+- **az MAE**: 1.544 rad (목표 ≤0.30) — MISSED
+- **kr_en MAE**: 0.887 rad (목표 ≤0.60) — MISSED
+- **rule-based pass_rate**: 56.7% (17/30) (목표 ≥71.3%) — MISSED
+- **kr_en judge**: 2/6 pass, mean=3.667
+
+### AC 미달 근본 원인 분석
+
+- **파싱 파이프라인**: run2 기준 12→2 오류로 감소, 파싱은 해결됨
+- **모델 capacity ceiling 확인**: run2→run3→run4 모두 az_mae ≈1.25–1.56 rad 수렴
+  - 동일 프롬프트에 대해 다수의 유효한 공간 해석 존재 (좌/우, 전/후 대칭)
+  - 1.5B LoRA + 795건으로 Claude의 구체적 spatial placement 복제 불가능
+  - 데이터 690→795로 증가해도 pass_rate 51.7%→56.7% 소폭 개선에 그침
 - **LocalBackend 실용적 성능**: 유효한 JSON trajectory 생성 ✅, 구조 검증 통과 ✅, 오프라인 동작 ✅
-- **권고**: az_mae 메트릭을 "rule-based judge score ≥ 6.0" 기준으로 대체 검토 필요
+- **v1 결론**: LocalBackend 오프라인 동작 목표는 달성. az_mae 기준 AC는 1.5B 모델 한계로 미달.
+  - 향후 개선 옵션: Qwen2.5-7B 베이스 모델 전환 또는 AC 메트릭 rule-based judge ≥6.0으로 재정의
 
 ---
 
