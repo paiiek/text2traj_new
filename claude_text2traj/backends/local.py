@@ -57,6 +57,16 @@ def _build_chat_prompt(tokenizer: Any, messages: list[dict]) -> str:
 
 def _repair_json(fragment: str) -> Any | None:
     """Close unclosed brackets and ignore mismatched closers in model output."""
+    # Lenient pre-pass: strip non-ASCII garbage and stranded empty collections
+    # that sometimes appear in run6 outputs (e.g. `]方}}]`, `][]}]}`).
+    lenient = _strip_non_ascii_outside_strings(fragment)
+    lenient = _strip_stranded_empty_collections(lenient)
+    if lenient != fragment:
+        try:
+            return json.loads(lenient)
+        except json.JSONDecodeError:
+            fragment = lenient
+
     stack: list[str] = []
     in_str = False
     esc = False
@@ -225,6 +235,69 @@ def _remove_mismatched_closers(fragment: str) -> str:
         else:
             keep.append(ch)
     return "".join(keep)
+
+
+def _strip_non_ascii_outside_strings(fragment: str) -> str:
+    """Drop non-ASCII chars that appear outside JSON string literals.
+
+    Handles cases where the model leaks CJK/etc characters into the structural
+    parts of the JSON (e.g. run6 emitted `]方}}]` for a Korean prompt).
+    """
+    out = []
+    in_str = False
+    esc = False
+    for ch in fragment:
+        if esc:
+            out.append(ch); esc = False; continue
+        if ch == "\\" and in_str:
+            out.append(ch); esc = True; continue
+        if ch == '"':
+            out.append(ch); in_str = not in_str; continue
+        if in_str:
+            out.append(ch); continue
+        if ord(ch) > 127:
+            continue  # drop non-ASCII outside strings
+        out.append(ch)
+    return "".join(out)
+
+
+def _strip_stranded_empty_collections(fragment: str) -> str:
+    """Remove empty ``[]`` or ``{}`` directly preceded by ``]`` or ``}``.
+
+    The model under run6 occasionally emits a stranded empty array or object
+    after closing the keyframes array (``] []}]}`` instead of ``]}]}``),
+    which is structurally valid token-level but produces invalid JSON because
+    the empty collection appears at a position where a key or close is required.
+    """
+    out: list[str] = []
+    in_str = False
+    esc = False
+    i = 0
+    while i < len(fragment):
+        ch = fragment[i]
+        if esc:
+            out.append(ch); esc = False; i += 1; continue
+        if ch == "\\" and in_str:
+            out.append(ch); esc = True; i += 1; continue
+        if ch == '"':
+            out.append(ch); in_str = not in_str; i += 1; continue
+        if in_str:
+            out.append(ch); i += 1; continue
+        if ch in ("[", "{"):
+            j = i + 1
+            while j < len(fragment) and fragment[j] in " \t\n\r":
+                j += 1
+            close = "]" if ch == "[" else "}"
+            if j < len(fragment) and fragment[j] == close:
+                k = len(out) - 1
+                while k >= 0 and out[k] in " \t\n\r":
+                    k -= 1
+                prev = out[k] if k >= 0 else ""
+                if prev in ("]", "}"):
+                    i = j + 1
+                    continue
+        out.append(ch); i += 1
+    return "".join(out)
 
 
 _NUM = r"-?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?f?"
