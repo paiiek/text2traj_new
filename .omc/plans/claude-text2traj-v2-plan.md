@@ -437,6 +437,14 @@
 
 - 2026-05-02 — Initial v2 plan drafted post deep-interview (ambiguity 15.25 %). Option A chosen via RALPLAN-DR. Scope freeze: HTTP API + Web UI included; VST / Reaper OSC v3.
 - 2026-05-02 — **r4**. Phase 1 deviation logged: actual `train_data_v3.jsonl` reached 1488 records (target 3000+), partial-set bar (kr_en≥500, edge≥300, poetic≥350) all missed. User explicitly approved proceeding to Phase 2 with Phase 0.5 tripwire as safety net (run5 was 795→72.4%, +87% data is single-variable delta). On tripwire MISS or AC-1 MISS, escalate via Option C (DPO) or seed expansion + Phase 1 redo.
+- 2026-05-04 — **r5**. Phase 3 + Phase 3.5 closed; AC-1 MISSED both passes; escalation surfaced.
+  - Phase 3 baseline (greedy n=1024, lenient OFF): rule_pass=0.645 (20/31), kr_en=4/6, llm_lci=5.235. AC-1 MISS.
+  - Phase 3.5 sweep #1 (sample t=0.3 n=1024): regression to 3/11 — killed early; sampling not the right knob for this adapter.
+  - Phase 3.5 sweep #2 (greedy n=1536, lenient OFF): rule_pass=0.677 (21/31, +1 from edge-05 long-output recovery).
+  - Phase 3.5 sweep #3 (greedy n=1536 + repair-policy lenient, commit `8272d13`): **rule_pass=0.774 (24/31), kr_en=5/6, llm_lci=5.472**. Recovered all 4 ERROR prompts via `_strip_non_ascii_outside_strings` + `_strip_stranded_empty_collections`. AC-1 MISS — off by 6.5pp on rule, 1.03 on llm_lci.
+  - Bottleneck: metaphor 5/8 (LLM=0–2 on the 3 fails — fundamental coherence gap, not parse).
+  - Per plan §6 Phase 3 branch logic: STOP Phase 3.5; surface Option C (DPO smoke on run5 outputs) escalation. Do not proceed to Phase 4b/5/6 on sub-AC adapter.
+  - Closure doc: `docs/v2_phase3_5_decoding_repair_sweep.md`.
 - 2026-05-02 — **r2**. Architect + Critic findings applied:
   - **Critical #1**: Phase 3 now creates new `eval/run_phase6.py` (not reuse `run_phase5c.py`) which emits `rule_based_pass_rate`, `llm_judge.lower_95_ci`, `kr_en_pass` in `eval/results_phase6_run6.json`. Schema documented inline.
   - **Critical #2**: AC-1 LLM gate changed from `mean >= 7.0` (non-discriminator vs run5's 7.276) to `lower_95_CI >= 6.5` (Phase 5a precedent). Field name `llm_judge.lower_95_ci`.
