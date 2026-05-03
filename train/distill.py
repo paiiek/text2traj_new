@@ -21,8 +21,12 @@ def build_model_and_tokenizer(
     lora_r: int = 16,
     lora_alpha: int = 32,
     device_map: str = "auto",
+    resume_adapter: str | Path | None = None,
 ) -> tuple[Any, Any]:
     """Load 4-bit quantized base model and inject LoRA adapters.
+
+    If ``resume_adapter`` is set, the LoRA weights are loaded from that path
+    (trainable mode) instead of being initialised from scratch.
 
     Returns (model, tokenizer).
     """
@@ -55,15 +59,22 @@ def build_model_and_tokenizer(
     )
     model.config.use_cache = False
 
-    lora_config = LoraConfig(
-        r=lora_r,
-        lora_alpha=lora_alpha,
-        target_modules=["q_proj", "v_proj"],
-        lora_dropout=0.05,
-        bias="none",
-        task_type=TaskType.CAUSAL_LM,
-    )
-    model = get_peft_model(model, lora_config)
+    if resume_adapter:
+        from peft import PeftModel  # type: ignore[import]
+        model = PeftModel.from_pretrained(
+            model, str(resume_adapter), is_trainable=True
+        )
+        print(f"[distill] resumed LoRA from {resume_adapter}")
+    else:
+        lora_config = LoraConfig(
+            r=lora_r,
+            lora_alpha=lora_alpha,
+            target_modules=["q_proj", "v_proj"],
+            lora_dropout=0.05,
+            bias="none",
+            task_type=TaskType.CAUSAL_LM,
+        )
+        model = get_peft_model(model, lora_config)
     model.gradient_checkpointing_enable()
     model.print_trainable_parameters()
 
@@ -86,6 +97,11 @@ def train(
     save_steps: int = 100,
     limit: int | None = None,
     seed: int = 42,
+    resume_adapter: str | Path | None = None,
+    start_epoch: int = 1,
+    resume_step: int = 0,
+    wandb_project: str | None = None,
+    wandb_run_name: str | None = None,
 ) -> Path:
     """Full QLoRA training loop.
 
@@ -111,8 +127,43 @@ def train(
 
     # 2. Build model + tokenizer
     model, tokenizer = build_model_and_tokenizer(
-        model_id, lora_r=lora_r, lora_alpha=lora_alpha
+        model_id,
+        lora_r=lora_r,
+        lora_alpha=lora_alpha,
+        resume_adapter=resume_adapter,
     )
+
+    # 2b. Optional W&B init (NOOP if wandb_project is None or wandb missing).
+    wandb_run = None
+    if wandb_project:
+        try:
+            import wandb  # type: ignore[import]
+            wandb_run = wandb.init(
+                project=wandb_project,
+                name=wandb_run_name,
+                config={
+                    "model_id": model_id,
+                    "data_path": str(data_path),
+                    "n_records": len(records),
+                    "lora_r": lora_r,
+                    "lora_alpha": lora_alpha,
+                    "max_length": max_length,
+                    "batch_size": batch_size,
+                    "grad_accum": grad_accum,
+                    "lr_warmup": lr_warmup,
+                    "lr_main": lr_main,
+                    "epochs": epochs,
+                    "save_steps": save_steps,
+                    "seed": seed,
+                    "resume_adapter": str(resume_adapter) if resume_adapter else None,
+                    "start_epoch": start_epoch,
+                    "resume_step": resume_step,
+                },
+            )
+            print(f"[distill] wandb run: {wandb_run.url}")
+        except Exception as e:  # noqa: BLE001
+            print(f"[distill] wandb init failed ({e!r}); continuing without wandb")
+            wandb_run = None
 
     # 3. Dataset + DataLoader
     dataset = DistillDataset(records, tokenizer, max_length=max_length)
@@ -126,9 +177,9 @@ def train(
     # 4. Optimizer — single param group; we swap lr per epoch
     optimizer = torch.optim.AdamW(model.parameters(), lr=lr_warmup)
 
-    global_step = 0
+    global_step = int(resume_step)
 
-    for epoch in range(1, epochs + 1):
+    for epoch in range(start_epoch, epochs + 1):
         # Adjust LR: warmup lr for epoch 1, main lr after
         lr = lr_warmup if epoch == 1 else lr_main
         for pg in optimizer.param_groups:
@@ -158,7 +209,14 @@ def train(
                 optimizer.step()
                 optimizer.zero_grad()
                 global_step += 1
+                step_loss = float(accum_loss.item()) * grad_accum
                 accum_loss = torch.tensor(0.0)
+
+                if wandb_run is not None:
+                    wandb_run.log(
+                        {"train/loss": step_loss, "train/lr": lr, "epoch": epoch},
+                        step=global_step,
+                    )
 
                 if global_step % save_steps == 0:
                     ckpt_dir = output_dir / f"step{global_step}"
@@ -166,11 +224,19 @@ def train(
                     print(f"[distill] saved checkpoint → {ckpt_dir}")
 
         print(f"[distill] epoch {epoch}/{epochs} done  lr={lr}")
+        if wandb_run is not None:
+            wandb_run.log({"epoch_done": epoch, "epoch_lr": lr}, step=global_step)
 
     # 5. Final save
     final_dir = output_dir / f"final_epoch{epochs}"
     model.save_pretrained(str(final_dir))
     print(f"[distill] final adapter saved → {final_dir}")
+
+    if wandb_run is not None:
+        wandb_run.summary["final_adapter"] = str(final_dir)
+        wandb_run.summary["final_global_step"] = global_step
+        wandb_run.finish()
+
     return final_dir
 
 
@@ -194,6 +260,16 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--save-steps", type=int, default=100)
     p.add_argument("--limit", type=int, default=None)
     p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--resume-adapter", default=None,
+                   help="Path to existing LoRA adapter; resumes weights instead of init.")
+    p.add_argument("--start-epoch", type=int, default=1,
+                   help="Skip epochs < start-epoch (for resume).")
+    p.add_argument("--resume-step", type=int, default=0,
+                   help="Initial global_step value (for unique checkpoint dirs).")
+    p.add_argument("--wandb-project", default=None,
+                   help="If set, log training to this W&B project.")
+    p.add_argument("--wandb-run-name", default=None,
+                   help="W&B run name (default: auto).")
     return p
 
 
@@ -214,4 +290,9 @@ if __name__ == "__main__":
         save_steps=args.save_steps,
         limit=args.limit,
         seed=args.seed,
+        resume_adapter=args.resume_adapter,
+        start_epoch=args.start_epoch,
+        resume_step=args.resume_step,
+        wandb_project=args.wandb_project,
+        wandb_run_name=args.wandb_run_name,
     )

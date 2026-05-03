@@ -17,9 +17,14 @@ eval/results_phase5c.summary.md
 .claude/
 tests/cassettes/
 .env
+.env.*
 dist/
 *.egg-info/
 build/
+
+# wandb runtime
+wandb/
+.wandb/
 
 # OMC ephemeral session/replay state. Plans/specs/prd under .omc/ are kept;
 # per-session runtime files are not.

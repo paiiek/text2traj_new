@@ -188,9 +188,15 @@ def main(argv: list[str] | None = None) -> int:
 
             # Rule-based judge
             jr = rule_based_judge(prompt_meta, local_out)
-            rec["rule_score"] = round(jr.score, 3)
-            rec["rule_pass"] = jr.score >= _RULE_PASS_THRESHOLD
-            rec["rule_details"] = jr.details if hasattr(jr, "details") else {}
+            rec["rule_score"] = round(jr.total, 3)
+            rec["rule_pass"] = jr.total >= _RULE_PASS_THRESHOLD
+            rec["rule_breakdown"] = {
+                "structural_validity": round(jr.structural_validity, 3),
+                "count_in_band": round(jr.count_in_band, 3),
+                "direction_coherence": round(jr.direction_coherence, 3),
+                "dynamic_range": round(jr.dynamic_range, 3),
+                "envelope_coherence": round(jr.envelope_coherence, 3),
+            }
 
             # az MAE vs frozen claude (report-only)
             ref_entry = ref_by_id.get(eid, {})
@@ -205,7 +211,7 @@ def main(argv: list[str] | None = None) -> int:
                 rec["az_mae"] = None
 
             print(
-                f"  [{i+1:2d}/{len(prompts)}] {eid:18s} score={jr.score:.1f} "
+                f"  [{i+1:2d}/{len(prompts)}] {eid:18s} score={jr.total:.1f} "
                 f"{'PASS' if rec['rule_pass'] else 'fail'}  ({dt:.1f}s)",
                 file=sys.stderr,
             )
