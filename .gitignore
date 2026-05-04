@@ -26,6 +26,10 @@ build/
 wandb/
 .wandb/
 
+# training pipeline runtime
+eval/logs/
+train/adapters/
+
 # OMC ephemeral session/replay state. Plans/specs/prd under .omc/ are kept;
 # per-session runtime files are not.
 .omc/state/

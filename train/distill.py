@@ -211,6 +211,10 @@ def train(
                 global_step += 1
                 step_loss = float(accum_loss.item()) * grad_accum
                 accum_loss = torch.tensor(0.0)
+                print(
+                    f"[distill] step={global_step} epoch={epoch} loss={step_loss:.4f}",
+                    flush=True,
+                )
 
                 if wandb_run is not None:
                     wandb_run.log(
