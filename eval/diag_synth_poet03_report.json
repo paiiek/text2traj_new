@@ -1,0 +1,30 @@
+{
+  "seed_id": "ood-poet-03",
+  "seed_text": "the cicadas weaving a curtain of sound around the porch",
+  "expected_mode": "static",
+  "min_keyframes": 1,
+  "max_keyframes": 1,
+  "n_attempts": 30,
+  "n_errors": 0,
+  "n_strict_pass": 1,
+  "strict_pass_rate": 0.0333,
+  "judge_total": {
+    "n": 30,
+    "mean": 2.735,
+    "min": 2.0,
+    "max": 9.875
+  },
+  "count_in_band": {
+    "n": 30,
+    "mean": 0.539,
+    "all_full_credit": false
+  },
+  "n_keyframes_distribution": {
+    "2": 14,
+    "3": 15,
+    "1": 1
+  },
+  "wall_clock_sec": 209.13,
+  "estimated_cost_usd": 0.252,
+  "decision": "FAIL — synthesizer has fundamental defect, go to A (run7 on v4)"
+}
