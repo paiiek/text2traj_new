@@ -445,6 +445,19 @@
   - Bottleneck: metaphor 5/8 (LLM=0–2 on the 3 fails — fundamental coherence gap, not parse).
   - Per plan §6 Phase 3 branch logic: STOP Phase 3.5; surface Option C (DPO smoke on run5 outputs) escalation. Do not proceed to Phase 4b/5/6 on sub-AC adapter.
   - Closure doc: `docs/v2_phase3_5_decoding_repair_sweep.md`.
+- 2026-05-04 — **r6**. Phase 4 §1 (data hygiene) closed; root cause re-diagnosed; targeted strict-filter applied.
+  - Re-diagnostic finding: `eval/run_synth.py:107` reads `tests/fixtures/ood_prompts.json` directly as the synthesis seed pool. **25 of 31 OOD prompts are also training seeds.** Held-out (6) pass-rate 4/6 (66.7%); contaminated (25) pass-rate 20/25 (80.0%). The "OOD eval" is not OOD — it measures memorization quality on 25 in-distribution prompts.
+  - Per-RC breakdown of 5 contaminated-fail prompts:
+    - meta-07: 68 labels avg `count_in_band=1.51/2.0` — labels themselves violate `min_keyframes=3` spec. Model learned the violation. **(RC1: label-spec mismatch)**
+    - meta-08: 66 labels avg `count_in_band=1.82` and `az_range std=2.23` — labels disagree on direction; model collapses to static center. **(RC2: label disagreement)**
+    - kren-01: model produces `az: -π → +π` (judge correctly flags wrap confusion, structural_validity=0). LLM judge=9.0. Labels are spec-clean (avg 4.3 kf). **(RC3: model wrap drift)**
+    - poet-03: 11 labels (all 1-keyframe static, spec-correct), model overgeneralizes to multi-keyframe. **(RC4: undertraining on rare static class)**
+    - edge-03: 21 labels with `az_range std=1.88`, high disagreement. **(RC2)**
+  - Step 1 fix (commit `c043b11`): `eval/dedup_train_data.py` strict per-criterion filter — drop labels with `structural_validity<2.0` OR `count_in_band<2.0`, plus per-seed top-K cap (50). `train_data_v3.jsonl` (1488) → `train_data_v4.jsonl` (1008). meta-07: 68→29, meta-08: 66→27, edge-03: 21→16. judge_total≥7.0 was the leaky gate (sum of 5 criteria); per-criterion gate now closes it.
+  - Step 2 finding: edge synth Phase 1 fail-rate (91/120 = 76%) was **API credit exhaustion**, not a code bug. Synthesizer is healthy.
+  - Step 3 (live API re-synthesis) deferred — run7 results will determine targeted top-up needs.
+  - Step 4 (run7 GPU train) **blocked**: GPU0/1 each have only ~4.5 GB free (other tenant: esshin's ML jobs running on cuda:0/1 since 2026-05-04 13:56). Need ~9 GB free. Held pending GPU release or user override.
+  - Tests: 288 passed, 1 skipped throughout.
 - 2026-05-02 — **r2**. Architect + Critic findings applied:
   - **Critical #1**: Phase 3 now creates new `eval/run_phase6.py` (not reuse `run_phase5c.py`) which emits `rule_based_pass_rate`, `llm_judge.lower_95_ci`, `kr_en_pass` in `eval/results_phase6_run6.json`. Schema documented inline.
   - **Critical #2**: AC-1 LLM gate changed from `mean >= 7.0` (non-discriminator vs run5's 7.276) to `lower_95_CI >= 6.5` (Phase 5a precedent). Field name `llm_judge.lower_95_ci`.
