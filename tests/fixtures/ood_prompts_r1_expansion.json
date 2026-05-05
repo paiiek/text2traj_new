@@ -1,0 +1,25 @@
+[
+  {"id": "ood-r1exp-poet-01", "category": "poetic",  "text": "moonlight pooling silently on the windowsill",                                              "expected_mode": "static",     "direction": "none",         "min_keyframes": 1, "max_keyframes": 1},
+  {"id": "ood-r1exp-poet-02", "category": "poetic",  "text": "the breath of an old house settling around midnight",                                       "expected_mode": "static",     "direction": "none",         "min_keyframes": 1, "max_keyframes": 1},
+  {"id": "ood-r1exp-poet-03", "category": "poetic",  "text": "rain pattering steadily against the only window in the attic",                              "expected_mode": "static",     "direction": "none",         "min_keyframes": 1, "max_keyframes": 1},
+  {"id": "ood-r1exp-poet-04", "category": "poetic",  "text": "the hush after a chord ends, hanging just over the piano",                                  "expected_mode": "static",     "direction": "none",         "min_keyframes": 1, "max_keyframes": 1},
+  {"id": "ood-r1exp-poet-05", "category": "poetic",  "text": "fog drifting slowly past the lamppost from the river",                                       "expected_mode": "trajectory", "direction": "lateral",      "min_keyframes": 4, "max_keyframes": 10},
+  {"id": "ood-r1exp-poet-06", "category": "poetic",  "text": "wind walking along the rooftop, making the antenna hum from end to end",                    "expected_mode": "trajectory", "direction": "lateral",      "min_keyframes": 3, "max_keyframes": 8},
+
+  {"id": "ood-r1exp-meta-01", "category": "metaphor","text": "loneliness moving from the kitchen to the empty bedroom upstairs",                          "expected_mode": "trajectory", "direction": "lateral",      "min_keyframes": 3, "max_keyframes": 8},
+  {"id": "ood-r1exp-meta-02", "category": "metaphor","text": "an old fear creeping closer until it sits beside me on the right",                          "expected_mode": "trajectory", "direction": "approaching",  "min_keyframes": 3, "max_keyframes": 8},
+  {"id": "ood-r1exp-meta-03", "category": "metaphor","text": "hope receding like a tide that won't come back tonight",                                    "expected_mode": "trajectory", "direction": "receding",     "min_keyframes": 2, "max_keyframes": 6},
+  {"id": "ood-r1exp-meta-04", "category": "metaphor","text": "anger arriving from somewhere on my right and refusing to leave",                            "expected_mode": "trajectory", "direction": "approaching",  "min_keyframes": 3, "max_keyframes": 8},
+  {"id": "ood-r1exp-meta-05", "category": "metaphor","text": "patience drifting somewhere overhead like a lazy gull tracing wide circles",                "expected_mode": "trajectory", "direction": "lateral",      "min_keyframes": 4, "max_keyframes": 10},
+  {"id": "ood-r1exp-meta-06", "category": "metaphor","text": "doubt rising up from the floorboards beneath the front door",                                "expected_mode": "trajectory", "direction": "approaching",  "min_keyframes": 2, "max_keyframes": 6},
+
+  {"id": "ood-r1exp-kren-01", "category": "kr_en",   "text": "비가 right side에서 시작해서 점점 머리 위로 와서 쏟아진다",                                                      "expected_mode": "trajectory", "direction": "approaching",  "min_keyframes": 3, "max_keyframes": 8},
+  {"id": "ood-r1exp-kren-02", "category": "kr_en",   "text": "기차가 멀리서 approaches, 옆을 빠르게 통과하고 사라진다",                                                       "expected_mode": "trajectory", "direction": "approaching",  "min_keyframes": 3, "max_keyframes": 8},
+  {"id": "ood-r1exp-kren-03", "category": "kr_en",   "text": "왼쪽 위에서 helicopter가 천천히 내려와 정면 가까이에 머문다",                                                  "expected_mode": "trajectory", "direction": "approaching",  "min_keyframes": 3, "max_keyframes": 8},
+  {"id": "ood-r1exp-kren-04", "category": "kr_en",   "text": "노래 한 곡이 정면에서 잠시 머물다가 점점 fade out 한다",                                                       "expected_mode": "trajectory", "direction": "receding",     "min_keyframes": 2, "max_keyframes": 6},
+
+  {"id": "ood-r1exp-edge-01", "category": "edge",    "text": "broadband static, all directions, completely uniform",                                       "expected_mode": "static",     "direction": "none",         "min_keyframes": 1, "max_keyframes": 1},
+  {"id": "ood-r1exp-edge-02", "category": "edge",    "text": "the same single beep repeating from a place that keeps shifting slightly to the right",     "expected_mode": "trajectory", "direction": "lateral",      "min_keyframes": 3, "max_keyframes": 8},
+  {"id": "ood-r1exp-edge-03", "category": "edge",    "text": "a hum that has been here since before I started listening and remains exactly where it is", "expected_mode": "static",     "direction": "none",         "min_keyframes": 1, "max_keyframes": 1},
+  {"id": "ood-r1exp-edge-04", "category": "edge",    "text": "a footstep behind me that comes once and never repeats",                                     "expected_mode": "static",     "direction": "none",         "min_keyframes": 1, "max_keyframes": 1}
+]

@@ -1,0 +1,41 @@
+{
+  "method": "R1prime n=28 = original R1(8) + R1 expansion (20 hand-authored held-out)",
+  "rows": [
+    {
+      "adapter": "run6",
+      "r1_pass": 5,
+      "r1_n": 8,
+      "r1exp_pass": 11,
+      "r1exp_n": 20,
+      "r1prime_pass": 16,
+      "r1prime_n": 28,
+      "wilson_lo": 0.3907,
+      "wilson_hi": 0.7349,
+      "ac1prime_passes": false
+    },
+    {
+      "adapter": "run7-A",
+      "r1_pass": 5,
+      "r1_n": 8,
+      "r1exp_pass": 11,
+      "r1exp_n": 20,
+      "r1prime_pass": 16,
+      "r1prime_n": 28,
+      "wilson_lo": 0.3907,
+      "wilson_hi": 0.7349,
+      "ac1prime_passes": false
+    },
+    {
+      "adapter": "run7-D",
+      "r1_pass": 6,
+      "r1_n": 8,
+      "r1exp_pass": 10,
+      "r1exp_n": 20,
+      "r1prime_pass": 16,
+      "r1prime_n": 28,
+      "wilson_lo": 0.3907,
+      "wilson_hi": 0.7349,
+      "ac1prime_passes": false
+    }
+  ]
+}

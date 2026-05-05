@@ -131,17 +131,20 @@ def main(argv: list[str] | None = None) -> int:
                     help="Output JSON path.")
     ap.add_argument("--summary-out", type=pathlib.Path, default=SUMMARY_PATH,
                     help="Output markdown summary path.")
+    ap.add_argument("--fixture-path", type=pathlib.Path, default=OOD_FIXTURE,
+                    help="Override OOD fixture path (e.g. R1' expansion file).")
     args = ap.parse_args(argv)
 
     sys.path.insert(0, str(REPO_ROOT))
     from eval.judge import rule_based_judge
     from claude_text2traj.backends.local import LocalBackend
 
-    if not OOD_FIXTURE.exists():
-        print(f"ERROR: OOD fixture not found: {OOD_FIXTURE}", file=sys.stderr)
+    fixture_path = args.fixture_path
+    if not fixture_path.exists():
+        print(f"ERROR: OOD fixture not found: {fixture_path}", file=sys.stderr)
         return 2
 
-    fixture: list[dict] = json.loads(OOD_FIXTURE.read_text())
+    fixture: list[dict] = json.loads(fixture_path.read_text())
     fixture_by_id = {p["id"]: p for p in fixture}
 
     # Load frozen reference for az MAE (report-only)

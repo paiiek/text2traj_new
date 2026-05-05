@@ -481,6 +481,15 @@
   - **Step 1b (R1 power analysis, `docs/v2_ac1_redefinition_draft.md`)**: current R1 (n=8) Wilson CI [0.41, 0.93] is statistically silent. To distinguish 0.65 vs 0.85 at Wilson lower ≥ 0.65, **n=28 minimum** required. Proposed R1' (n=28) = current R1(8) + 20 new held-out (6 poet + 6 meta + 4 kr_en + 4 edge). AC-1' gate: `rule_pass ≥ 24/28 (= 0.857) AND Wilson lower ≥ 0.65`. Cost ~$3 synth, ~2h.
   - **Step 1 gate routing recommendation**: Step 4 (E3 + held-out expansion) — judge_v2 (Step 2) yields no AC movement at 0 defects; dominant model bug (single-kf collapse, 3/5 fails) not addressed by E1 or E4. **User signoff required at this gate** (ralplan: "do not auto-fall-through"). Step 3 (E1 GPU lever) remains user-veto alternative.
   - Tests: 278 passed / 2 skipped / 0 failed.
+- 2026-05-06 — **r10**. Phase 4 §5 Step 4 (E3) executed. **AC-1' MISSED on all 3 adapters.**
+  - User selected Option A (Step 4 E3) at Step 1 gate. R1' (n=28) = R1(8) + 20 hand-authored held-out prompts (`tests/fixtures/ood_prompts_r1_expansion.json`); split poet 6 + meta 6 + kr_en 4 + edge 4. `eval/run_phase6.py` extended with `--fixture-path`. Eval pipeline `eval/run_r1prime.sh` runs each adapter offline.
+  - **All three adapters score 16/28 = 0.571** on R1' (Wilson 95% CI [0.391, 0.735]). AC-1' gate (≥24/28 ∧ Wilson lower ≥0.65) FAILS decisively for all.
+  - Contamination gap on the original 31-prompt eval = **17 pp** (run7-D dropped from 0.742 to 0.571). Confirms Step 1b draft thesis: original AC-1 was measuring memorization more than generalization.
+  - **Data-side levers exhausted**: run6 → run7-A → run7-D varied data composition across ~2 GPU-days yet identical R1' result. Strong evidence that E1 (Step 3, ~5h GPU) will not move the held-out ceiling. Dominant failure mode confirmed: single-keyframe collapse on multi-kf trajectory specs (4 of 9 distinct R1' fails, consistent across all 3 adapters).
+  - Per-prompt highlights: v4 strict caused new held-out regressions (poet-04, meta-01); model refusal observed on r1exp-meta-03 ("hope receding like a tide") for run7-A/D; r1exp-kren-01 (kr_en approach prompt) failed identically across all 3.
+  - Closure doc: `docs/v2_ac1_redefinition_final.md`. Aggregate JSON: `eval/results_phase6_r1prime_summary.json`.
+  - **User decision required** at this gate. Recommended **Option E (hybrid)**: (1) ship R1' as canonical eval, (2) Step 5 (E2 DPO smoke, ~3h GPU + 200-400 LOC) as last-mile, (3) plan v3 around 7B backbone. Alternatives surfaced: A=DPO-only, B=Step 3 E1 (predicted not to move), C=7B promotion, D=accept lower bar.
+  - Tests: 288 passed / 1 skipped / 0 failed.
 - 2026-05-02 — **r2**. Architect + Critic findings applied:
   - **Critical #1**: Phase 3 now creates new `eval/run_phase6.py` (not reuse `run_phase5c.py`) which emits `rule_based_pass_rate`, `llm_judge.lower_95_ci`, `kr_en_pass` in `eval/results_phase6_run6.json`. Schema documented inline.
   - **Critical #2**: AC-1 LLM gate changed from `mean >= 7.0` (non-discriminator vs run5's 7.276) to `lower_95_CI >= 6.5` (Phase 5a precedent). Field name `llm_judge.lower_95_ci`.
