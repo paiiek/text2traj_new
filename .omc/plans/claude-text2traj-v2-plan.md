@@ -466,6 +466,21 @@
   - Persistent failure cluster (5 prompts, all three runs): meta-05 (held-out), meta-07 (RC1), poet-03 (RC4), kren-01 (RC3 wrap collapse), edge-03 (RC2). Rule-judge audit warranted on at least kren-01 (LLM=9.0 vs rule=0 at run6 — possible wrap-margin overstrict).
   - Closure doc: `docs/v2_phase4_section4_run7-D_closure.md`.
   - Per plan §6 escalation logic: AC-1 MISS after data-only deltas (v3 → v4 → v5) — surface ralplan over E1 (kr_en restoration v6), E2 (DPO smoke, ADR-armed escape valve), E3 (AC-1 redefinition on R1 held-out), E4 (rule-judge audit). Recommended: E4 first, then E1 or E2 conditional on E4 outcome.
+- 2026-05-05 — **r8**. RALPLAN-DR consensus complete (Planner → Architect → Critic → orchestrator); plan synthesized with statistical-honesty corrections.
+  - Critic ITERATE: 5 of 7 fixes validated, 2 invalidated by direct evidence (kren-01 run6_lenient has rule=0/LLM=9.0 disagreement; count_in_band stacking false because spec is min_kf=2 not min_kf=4 — Critic looked at wrong prompt). Invalidation traces in `docs/v2_phase4_section5_ralplan.md` §"Critic verdicts invalidated".
+  - Direct re-judge probe on 5 persistent fails revealed **3 distinct failure modes (not 5 RCs)**:
+    - A. Single-keyframe collapse (meta-05, meta-07, edge-03 — 3/5): model outputs 1 kf regardless of spec min.
+    - B. Multi-keyframe overshoot on static spec (poet-03 — 1/5): spec=1 kf, output=3.
+    - C. Wrap-jump structural fail (kren-01 — 1/5): output `-π → +π` is genuinely degenerate per `binaural.py:23` convention; rule judge correct.
+  - Strategic implication: dominant mode A is unlikely curable by per-seed cap raise (E1) or rule-judge changes (E4). Shifts weight toward E3 (R1 redefinition + held-out expansion) earlier in the sequence.
+  - Final consensus sequence: Step 1 (E4-dry + E3-draft parallel, ~1.5h offline, $0) → Step 2 (judge_v2 + retro-recompute, conditional) → Step 3 (E1 `--per-seed-cap 0` global, conditional, ~5h GPU) → Step 4 (E3 + held-out expansion, conditional, ~$3 synth) → Step 5 (E2 DPO infra-only, conditional). Statistical gate throughout: Wilson lower 95% CI ≥ 0.65 on rule_pass.
+  - r6 ADR Option C re-armed as conditional infra-only smoke under Step 5; not as AC closer on n=97 prefs.
+  - Plan doc: `docs/v2_phase4_section5_ralplan.md`. Step 1a/1b cleared for autonomous offline execution per project memory directive.
+- 2026-05-06 — **r9**. Phase 4 §5 Step 1 (E4-dry + E3-draft) executed offline.
+  - **Step 1a (judge audit, `docs/v2_phase4_section5_judge_audit.md`)**: re-judged 5 persistent fails on run7-D — **0 reproducible rule-judge defects**. Verdicts: meta-05/meta-07/edge-03 = pure model-fail (single-keyframe collapse); poet-03 = label-question (rule strictly correct under spec; LLM accepts metaphorical "weaving"); kren-01 = model+LLM-judge bug (rule wrap-gate correct per `binaural.py:23` convention). All `judge_v2_proposed_change=NO_CHANGE`.
+  - **Step 1b (R1 power analysis, `docs/v2_ac1_redefinition_draft.md`)**: current R1 (n=8) Wilson CI [0.41, 0.93] is statistically silent. To distinguish 0.65 vs 0.85 at Wilson lower ≥ 0.65, **n=28 minimum** required. Proposed R1' (n=28) = current R1(8) + 20 new held-out (6 poet + 6 meta + 4 kr_en + 4 edge). AC-1' gate: `rule_pass ≥ 24/28 (= 0.857) AND Wilson lower ≥ 0.65`. Cost ~$3 synth, ~2h.
+  - **Step 1 gate routing recommendation**: Step 4 (E3 + held-out expansion) — judge_v2 (Step 2) yields no AC movement at 0 defects; dominant model bug (single-kf collapse, 3/5 fails) not addressed by E1 or E4. **User signoff required at this gate** (ralplan: "do not auto-fall-through"). Step 3 (E1 GPU lever) remains user-veto alternative.
+  - Tests: 278 passed / 2 skipped / 0 failed.
 - 2026-05-02 — **r2**. Architect + Critic findings applied:
   - **Critical #1**: Phase 3 now creates new `eval/run_phase6.py` (not reuse `run_phase5c.py`) which emits `rule_based_pass_rate`, `llm_judge.lower_95_ci`, `kr_en_pass` in `eval/results_phase6_run6.json`. Schema documented inline.
   - **Critical #2**: AC-1 LLM gate changed from `mean >= 7.0` (non-discriminator vs run5's 7.276) to `lower_95_CI >= 6.5` (Phase 5a precedent). Field name `llm_judge.lower_95_ci`.
