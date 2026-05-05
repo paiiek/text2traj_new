@@ -458,6 +458,14 @@
   - Step 3 (live API re-synthesis) deferred — run7 results will determine targeted top-up needs.
   - Step 4 (run7 GPU train) **blocked**: GPU0/1 each have only ~4.5 GB free (other tenant: esshin's ML jobs running on cuda:0/1 since 2026-05-04 13:56). Need ~9 GB free. Held pending GPU release or user override.
   - Tests: 288 passed, 1 skipped throughout.
+- 2026-05-05 — **r7**. Phase 4 §4 closed; run7-A (v4 strict, 1008 records) and run7-D (v5 strict + 90 manual seeds, 1098 records) both ran. AC-1 MISSED on both; held-out (R1) gate first PASS on run7-D.
+  - run7-A: rule_pass=0.742 (23/31), kr_en=3/6, llm_lci=4.484, held_out=5/8.
+  - run7-D: rule_pass=0.742 (23/31), kr_en=3/6, llm_lci=4.413, **held_out=6/8 (PASS)**. Recovers edge-04 (held-out: 3→10) and long-02 (held-out: 7→9) vs run7-A; introduces long-04 regression (9→5).
+  - Strict filter (v4) had **mixed sign**: lifted meta-08 (4→9, RC1 fix confirmed) but caused kr_en collapse — kren-04 (10→3), kren-05 (9→6), kren-06 (9→3) — because per-seed cap=50 cut clean kr_en data from 358→250 records. Net rule_pass tied with run6 at 0.742 vs 0.774; lost 3.2pp.
+  - Manual-seed top-up (v5: poet-03 +30, meta-07 +30, meta-08 +30) showed **no movement on targeted prompts**: meta-07 stuck at 2 (RC1 unfixed by data alone), poet-03 stuck at 2 (41 records still under-supplied for static/multi-keyframe distinction). Only redundant on meta-08 which v4 strict already fixed.
+  - Persistent failure cluster (5 prompts, all three runs): meta-05 (held-out), meta-07 (RC1), poet-03 (RC4), kren-01 (RC3 wrap collapse), edge-03 (RC2). Rule-judge audit warranted on at least kren-01 (LLM=9.0 vs rule=0 at run6 — possible wrap-margin overstrict).
+  - Closure doc: `docs/v2_phase4_section4_run7-D_closure.md`.
+  - Per plan §6 escalation logic: AC-1 MISS after data-only deltas (v3 → v4 → v5) — surface ralplan over E1 (kr_en restoration v6), E2 (DPO smoke, ADR-armed escape valve), E3 (AC-1 redefinition on R1 held-out), E4 (rule-judge audit). Recommended: E4 first, then E1 or E2 conditional on E4 outcome.
 - 2026-05-02 — **r2**. Architect + Critic findings applied:
   - **Critical #1**: Phase 3 now creates new `eval/run_phase6.py` (not reuse `run_phase5c.py`) which emits `rule_based_pass_rate`, `llm_judge.lower_95_ci`, `kr_en_pass` in `eval/results_phase6_run6.json`. Schema documented inline.
   - **Critical #2**: AC-1 LLM gate changed from `mean >= 7.0` (non-discriminator vs run5's 7.276) to `lower_95_CI >= 6.5` (Phase 5a precedent). Field name `llm_judge.lower_95_ci`.

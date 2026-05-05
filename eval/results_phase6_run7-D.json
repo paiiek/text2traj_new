@@ -1,0 +1,1649 @@
+{
+  "adapter_path": "train/adapters/run7-D/final_epoch3",
+  "base_model": "Qwen/Qwen2.5-3B-Instruct",
+  "ac_status": "MISSED",
+  "rule_based": {
+    "n_total": 31,
+    "n_pass": 23,
+    "pass_rate": 0.7419,
+    "kr_en_pass": 3,
+    "kr_en_total": 6
+  },
+  "wall_clock_sec": 286.2,
+  "results": [
+    {
+      "id": "ood-meta-01",
+      "category": "metaphor",
+      "status": "ok",
+      "elapsed_sec": 11.16,
+      "output": [
+        {
+          "label": "Soul",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -2.356,
+              "el": 1.57,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 10.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 8.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": 1.178,
+      "judge_score": 5.5,
+      "judge_pass": false
+    },
+    {
+      "id": "ood-meta-02",
+      "category": "metaphor",
+      "status": "ok",
+      "elapsed_sec": 7.23,
+      "output": [
+        {
+          "label": "Thunder",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -3.14159,
+              "el": -1.57079,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 5.0,
+              "az": -1.57079,
+              "el": 1.57079,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 10.0,
+              "az": 1.57079,
+              "el": 1.57079,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 15.0,
+              "az": 3.14159,
+              "el": 1.57079,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 20.0,
+              "az": 3.14159,
+              "el": -1.57079,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 8.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": 0.7224833812154695,
+      "judge_score": 4.5,
+      "judge_pass": false
+    },
+    {
+      "id": "ood-meta-03",
+      "category": "metaphor",
+      "status": "ok",
+      "elapsed_sec": 2.86,
+      "output": [
+        {
+          "label": "ambient silence",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.0,
+              "gain": 0.0
+            },
+            {
+              "t": 10.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 1.0,
+              "gain": 0.0
+            }
+          ]
+        }
+      ],
+      "rule_score": 6.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 1.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 1.0
+      },
+      "az_mae": 1.448626799557032,
+      "judge_score": 0.0,
+      "judge_pass": false
+    },
+    {
+      "id": "ood-meta-04",
+      "category": "metaphor",
+      "status": "ok",
+      "elapsed_sec": 7.25,
+      "output": [
+        {
+          "label": "memory",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 1.0,
+              "gain": 1.0
+            },
+            {
+              "t": 10.0,
+              "az": -0.5,
+              "el": 0.2,
+              "dist": 0.7,
+              "gain": 0.9
+            },
+            {
+              "t": 20.0,
+              "az": -1.0,
+              "el": 0.4,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 30.0,
+              "az": -1.5,
+              "el": 0.6,
+              "dist": 0.3,
+              "gain": 0.7
+            },
+            {
+              "t": 40.0,
+              "az": -2.0,
+              "el": 0.8,
+              "dist": 0.2,
+              "gain": 0.6
+            },
+            {
+              "t": 50.0,
+              "az": -2.5,
+              "el": 1.0,
+              "dist": 0.1,
+              "gain": 0.5
+            }
+          ]
+        }
+      ],
+      "rule_score": 9.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 1.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": 0.22500000000000003,
+      "judge_score": 0.0,
+      "judge_pass": false
+    },
+    {
+      "id": "ood-meta-05",
+      "category": "metaphor",
+      "status": "ok",
+      "elapsed_sec": 1.79,
+      "output": [
+        {
+          "label": "name",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -2.356,
+              "el": 1.57,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 2.0,
+      "rule_pass": false,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 0.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 0.0,
+        "envelope_coherence": 0.0
+      },
+      "az_mae": 2.356,
+      "judge_score": 0.0,
+      "judge_pass": false
+    },
+    {
+      "id": "ood-meta-06",
+      "category": "metaphor",
+      "status": "ok",
+      "elapsed_sec": 5.91,
+      "output": [
+        {
+          "label": "Whisper",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -3.14159,
+              "el": -1.57079,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 5.0,
+              "az": -1.57079,
+              "el": 1.57079,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 10.0,
+              "az": 1.57079,
+              "el": 1.57079,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 15.0,
+              "az": 3.14159,
+              "el": -1.57079,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 8.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": 2.2700799759036143,
+      "judge_score": 6.0,
+      "judge_pass": true
+    },
+    {
+      "id": "ood-meta-07",
+      "category": "metaphor",
+      "status": "ok",
+      "elapsed_sec": 3.6,
+      "output": [
+        {
+          "label": "dawn",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -0.7853981633974483,
+              "el": 0.46364566981199806,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 2.0,
+      "rule_pass": false,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 0.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 0.0,
+        "envelope_coherence": 0.0
+      },
+      "az_mae": 1.1853981633974482,
+      "judge_score": 2.0,
+      "judge_pass": false
+    },
+    {
+      "id": "ood-meta-08",
+      "category": "metaphor",
+      "status": "ok",
+      "elapsed_sec": 3.94,
+      "output": [
+        {
+          "label": "Storm Passing",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -0.5,
+              "el": 0.5,
+              "dist": 0.5,
+              "gain": 1.0
+            },
+            {
+              "t": 5.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 1.0
+            },
+            {
+              "t": 10.0,
+              "az": 0.5,
+              "el": -0.5,
+              "dist": 0.5,
+              "gain": 1.0
+            }
+          ]
+        }
+      ],
+      "rule_score": 9.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 1.0
+      },
+      "az_mae": 1.2061295681063124,
+      "judge_score": 8.0,
+      "judge_pass": true
+    },
+    {
+      "id": "ood-long-01",
+      "category": "long",
+      "status": "ok",
+      "elapsed_sec": 13.02,
+      "output": [
+        {
+          "label": "Small Propeller Plane",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -2.36,
+              "el": 0.0,
+              "dist": 1.0,
+              "gain": 1.0
+            },
+            {
+              "t": 5.0,
+              "az": -0.78,
+              "el": 0.95,
+              "dist": 0.7,
+              "gain": 0.9
+            },
+            {
+              "t": 10.0,
+              "az": -0.45,
+              "el": 0.45,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 15.0,
+              "az": -0.12,
+              "el": 0.12,
+              "dist": 0.3,
+              "gain": 0.7
+            },
+            {
+              "t": 20.0,
+              "az": -0.05,
+              "el": 0.05,
+              "dist": 0.2,
+              "gain": 0.6
+            },
+            {
+              "t": 25.0,
+              "az": -0.02,
+              "el": 0.02,
+              "dist": 0.1,
+              "gain": 0.5
+            },
+            {
+              "t": 30.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.05,
+              "gain": 0.4
+            }
+          ]
+        }
+      ],
+      "rule_score": 9.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 1.0
+      },
+      "az_mae": 1.6389761201693624,
+      "judge_score": 8.0,
+      "judge_pass": true
+    },
+    {
+      "id": "ood-long-02",
+      "category": "long",
+      "status": "ok",
+      "elapsed_sec": 18.65,
+      "output": [
+        {
+          "label": "footsteps",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -0.7853981633974483,
+              "el": 0.0,
+              "dist": 1.0,
+              "gain": 1.0
+            },
+            {
+              "t": 1.0,
+              "az": -0.7853981633974483,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 1.0
+            },
+            {
+              "t": 1.5,
+              "az": -0.7853981633974483,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 1.0
+            },
+            {
+              "t": 2.0,
+              "az": -0.7853981633974483,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 1.0
+            },
+            {
+              "t": 2.5,
+              "az": -0.7853981633974483,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 1.0
+            },
+            {
+              "t": 3.0,
+              "az": -0.7853981633974483,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 1.0
+            },
+            {
+              "t": 3.5,
+              "az": -0.7853981633974483,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 1.0
+            },
+            {
+              "t": 4.0,
+              "az": -0.7853981633974483,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 1.0
+            },
+            {
+              "t": 4.5,
+              "az": -0.7853981633974483,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 1.0
+            },
+            {
+              "t": 5.0,
+              "az": -0.7853981633974483,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 1.0
+            }
+          ]
+        }
+      ],
+      "rule_score": 9.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 1.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": 2.118284745999816,
+      "judge_score": 5.5,
+      "judge_pass": false
+    },
+    {
+      "id": "ood-long-03",
+      "category": "long",
+      "status": "ok",
+      "elapsed_sec": 9.88,
+      "output": [
+        {
+          "label": "Thunder",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -0.7853981633974483,
+              "el": -0.4636456698119951,
+              "dist": 1.0,
+              "gain": 0.8
+            },
+            {
+              "t": 1.0,
+              "az": -0.7853981633974483,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 2.0,
+              "az": -0.7853981633974483,
+              "el": 0.4636456698119951,
+              "dist": 0.25,
+              "gain": 0.8
+            },
+            {
+              "t": 3.0,
+              "az": -0.7853981633974483,
+              "el": -0.4636456698119951,
+              "dist": 0.125,
+              "gain": 0.8
+            },
+            {
+              "t": 4.0,
+              "az": -0.7853981633974483,
+              "el": -0.4636456698119951,
+              "dist": 0.0625,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 9.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 1.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": 0.7853981633974484,
+      "judge_score": 7.0,
+      "judge_pass": true
+    },
+    {
+      "id": "ood-long-04",
+      "category": "long",
+      "status": "ok",
+      "elapsed_sec": 12.09,
+      "output": [
+        {
+          "label": "Hummingbird",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -0.7853981633974483,
+              "el": 0.4636456698119953,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 1.0,
+              "az": -0.7853981633974483,
+              "el": 0.4636456698119953,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 2.0,
+              "az": -0.7853981633974483,
+              "el": 0.4636456698119953,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 3.0,
+              "az": -0.7853981633974483,
+              "el": 0.4636456698119953,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 4.0,
+              "az": -0.7853981633974483,
+              "el": 0.4636456698119953,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 5.0,
+              "az": -0.7853981633974483,
+              "el": 0.4636456698119953,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 5.0,
+      "rule_pass": false,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 0.0,
+        "envelope_coherence": 1.0
+      },
+      "az_mae": 1.654887732198597,
+      "judge_score": 4.0,
+      "judge_pass": false
+    },
+    {
+      "id": "ood-long-05",
+      "category": "long",
+      "status": "ok",
+      "elapsed_sec": 6.22,
+      "output": [
+        {
+          "label": "fire_engine_siren",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 1.0,
+              "gain": 0.1
+            },
+            {
+              "t": 5.0,
+              "az": -0.7,
+              "el": 0.3,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 10.0,
+              "az": -0.4,
+              "el": 0.6,
+              "dist": 0.2,
+              "gain": 0.5
+            },
+            {
+              "t": 15.0,
+              "az": -0.1,
+              "el": 0.9,
+              "dist": 0.1,
+              "gain": 0.3
+            },
+            {
+              "t": 20.0,
+              "az": 0.0,
+              "el": 0.9,
+              "dist": 0.1,
+              "gain": 0.1
+            }
+          ]
+        }
+      ],
+      "rule_score": 8.5,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 0.5
+      },
+      "az_mae": 2.117970488562071,
+      "judge_score": 8.5,
+      "judge_pass": true
+    },
+    {
+      "id": "ood-long-06",
+      "category": "long",
+      "status": "ok",
+      "elapsed_sec": 5.17,
+      "output": [
+        {
+          "label": "wind chimes",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -0.7853981633974483,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 1.0,
+              "az": -0.7853981633974483,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 1.0
+            },
+            {
+              "t": 2.0,
+              "az": 0.7853981633974483,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 10.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": 0.6137386081651892,
+      "judge_score": 9.5,
+      "judge_pass": true
+    },
+    {
+      "id": "ood-kren-01",
+      "category": "kr_en",
+      "status": "ok",
+      "elapsed_sec": 3.11,
+      "output": [
+        {
+          "label": "CarPassing",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -3.14159,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 10.0,
+              "az": 3.14159,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 0.0,
+      "rule_pass": false,
+      "rule_breakdown": {
+        "structural_validity": 0.0,
+        "count_in_band": 0.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 0.0,
+        "envelope_coherence": 0.0
+      },
+      "az_mae": 2.3475633183192737,
+      "judge_score": 9.0,
+      "judge_pass": true
+    },
+    {
+      "id": "ood-kren-02",
+      "category": "kr_en",
+      "status": "ok",
+      "elapsed_sec": 8.73,
+      "output": [
+        {
+          "label": "Helicopter",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 10.0,
+              "az": 3.14159,
+              "el": -0.785398,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 20.0,
+              "az": 0.10966217849545731,
+              "el": -0.785398,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 30.0,
+              "az": 3.14159,
+              "el": 0.785398,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 40.0,
+              "az": 0.0,
+              "el": 0.785398,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 9.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 1.0
+      },
+      "az_mae": 1.7780409710065106,
+      "judge_score": 8.5,
+      "judge_pass": true
+    },
+    {
+      "id": "ood-kren-03",
+      "category": "kr_en",
+      "status": "ok",
+      "elapsed_sec": 8.14,
+      "output": [
+        {
+          "label": "Thunder",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -0.7853981633974483,
+              "el": -0.2617993877991494,
+              "dist": 1.0,
+              "gain": 0.8
+            },
+            {
+              "t": 0.5,
+              "az": 0.0,
+              "el": 0.7853981633974483,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 1.0,
+              "az": 0.7853981633974483,
+              "el": 0.2617993877991494,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 9.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 1.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": 0.4053667940115862,
+      "judge_score": 6.5,
+      "judge_pass": true
+    },
+    {
+      "id": "ood-kren-04",
+      "category": "kr_en",
+      "status": "ok",
+      "elapsed_sec": 2.89,
+      "output": [
+        {
+          "label": "footsteps",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -3.14159,
+              "el": -1.5707963267948966,
+              "dist": 1.0,
+              "gain": 1.0
+            }
+          ]
+        }
+      ],
+      "rule_score": 3.0,
+      "rule_pass": false,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 1.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 0.0,
+        "envelope_coherence": 0.0
+      },
+      "az_mae": 1.1415953071795863,
+      "judge_score": 0.0,
+      "judge_pass": false
+    },
+    {
+      "id": "ood-kren-05",
+      "category": "kr_en",
+      "status": "ok",
+      "elapsed_sec": 41.83,
+      "output": [
+        {
+          "label": "drone",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 5.0,
+              "az": 0.0,
+              "el": 0.7853981633974483,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 10.0,
+              "az": 0.0,
+              "el": 0.7853981633974483,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 15.0,
+              "az": 0.0,
+              "el": 0.7853981633974483,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 20.0,
+              "az": 0.0,
+              "el": 0.7853981633974483,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 25.0,
+              "az": 0.0,
+              "el": 0.7853981633974483,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 30.0,
+              "az": 0.0,
+              "el": 0.7853981633974483,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 35.0,
+              "az": 0.0,
+              "el": 0.7853981633974483,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 40.0,
+              "az": 0.0,
+              "el": 0.7853981633974483,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 45.0,
+              "az": 0.0,
+              "el": 0.7853981633974483,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 50.0,
+              "az": 0.0,
+              "el": 0.7853981633974483,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 55.0,
+              "az": 0.0,
+              "el": 0.7853981633974483,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 60.0,
+              "az": 0.0,
+              "el": 0.7853981633974483,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 65.0,
+              "az": 0.0,
+              "el": 0.7853981633974483,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 70.0,
+              "az": 0.0,
+              "el": 0.7853981633974483,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 75.0,
+              "az": 0.0,
+              "el": 0.7853981633974483,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 80.0,
+              "az": 0.0,
+              "el": 0.7853981633974483,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 85.0,
+              "az": 0.0,
+              "el": 0.7853981633974483,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 90.0,
+              "az": 0.0,
+              "el": 0.7853981633974483,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 95.0,
+              "az": 0.0,
+              "el": 0.7853981633974483,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 100.0,
+              "az": 0.0,
+              "el": 0.7853981633974483,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 105.0,
+              "az": 0.0,
+              "el": 0.7853981633974483,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 110.0,
+              "az": 0.0,
+              "el": 0.7853981633974483,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 115.0,
+              "az": 0.0,
+              "el": 0.7853981633974483,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 120.0,
+              "az": 0.0,
+              "el": 0.7853981633974483,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 125.0,
+              "az": 0.0,
+              "el": 0.7853981633974483,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 130.0,
+              "az": 0.0,
+              "el": 0.7853981633974483,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 6.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 0.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": 0.0,
+      "judge_score": 3.0,
+      "judge_pass": false
+    },
+    {
+      "id": "ood-kren-06",
+      "category": "kr_en",
+      "status": "ok",
+      "elapsed_sec": 2.97,
+      "output": [
+        {
+          "label": "Buzzing",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -0.7853981633974483,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 3.0,
+      "rule_pass": false,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 1.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 0.0,
+        "envelope_coherence": 0.0
+      },
+      "az_mae": 0.7146018366025517,
+      "judge_score": 2.0,
+      "judge_pass": false
+    },
+    {
+      "id": "ood-poet-01",
+      "category": "poetic",
+      "status": "ok",
+      "elapsed_sec": 6.77,
+      "output": [
+        {
+          "label": "Ocean Sound",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -0.7853981633974483,
+              "el": 0.46364566981199806,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        },
+        {
+          "label": "Cliff Sound",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.7853981633974483,
+              "el": 0.46364566981199806,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 10.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": 1.0353981633974483,
+      "judge_score": 9.0,
+      "judge_pass": true
+    },
+    {
+      "id": "ood-poet-02",
+      "category": "poetic",
+      "status": "ok",
+      "elapsed_sec": 1.86,
+      "output": [
+        {
+          "label": "Bell Toll",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -2.356,
+              "el": 1.5707963267948966,
+              "dist": 0.9,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 10.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": 2.356,
+      "judge_score": 0.0,
+      "judge_pass": false
+    },
+    {
+      "id": "ood-poet-03",
+      "category": "poetic",
+      "status": "ok",
+      "elapsed_sec": 6.43,
+      "output": [
+        {
+          "label": "Cicadas",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -0.7853981633974483,
+              "el": 0.4636456698018963,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 10.0,
+              "az": -0.7853981633974483,
+              "el": 0.4636456698018963,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 20.0,
+              "az": -0.7853981633974483,
+              "el": 0.4636456698018963,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 2.0,
+      "rule_pass": false,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 0.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 0.0,
+        "envelope_coherence": 0.0
+      },
+      "az_mae": 0.014601836602551543,
+      "judge_score": 6.0,
+      "judge_pass": true
+    },
+    {
+      "id": "ood-poet-04",
+      "category": "poetic",
+      "status": "ok",
+      "elapsed_sec": 1.93,
+      "output": [
+        {
+          "label": "name",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -3.14159,
+              "el": 1.57079,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 9.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 1.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": 0.34159000000000006,
+      "judge_score": 10.0,
+      "judge_pass": true
+    },
+    {
+      "id": "ood-poet-05",
+      "category": "poetic",
+      "status": "ok",
+      "elapsed_sec": 6.76,
+      "output": [
+        {
+          "label": "sorrowful melody",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -3.14159,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 10.0,
+              "az": -1.5708,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 20.0,
+              "az": -2.35619,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 30.0,
+              "az": -1.5708,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 40.0,
+              "az": -3.14159,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 9.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 1.0
+      },
+      "az_mae": 1.3438221447622716,
+      "judge_score": 7.0,
+      "judge_pass": true
+    },
+    {
+      "id": "ood-poet-06",
+      "category": "poetic",
+      "status": "ok",
+      "elapsed_sec": 1.88,
+      "output": [
+        {
+          "label": "self_muttering_flame",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 1.047197551,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 10.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": 0.5235987757948966,
+      "judge_score": 10.0,
+      "judge_pass": true
+    },
+    {
+      "id": "ood-edge-01",
+      "category": "edge",
+      "status": "ok",
+      "elapsed_sec": 1.71,
+      "output": [
+        {
+          "label": "name",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 10.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": 0.0,
+      "judge_score": 10.0,
+      "judge_pass": true
+    },
+    {
+      "id": "ood-edge-02",
+      "category": "edge",
+      "status": "ok",
+      "elapsed_sec": 1.72,
+      "output": [
+        {
+          "label": "name",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 10.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": null,
+      "judge_score": 10.0,
+      "judge_pass": true
+    },
+    {
+      "id": "ood-edge-03",
+      "category": "edge",
+      "status": "ok",
+      "elapsed_sec": 1.74,
+      "output": [
+        {
+          "label": "Dream Sound",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 3.0,
+      "rule_pass": false,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 1.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 0.0,
+        "envelope_coherence": 0.0
+      },
+      "az_mae": 3.1415000000000006,
+      "judge_score": 2.0,
+      "judge_pass": false
+    },
+    {
+      "id": "ood-edge-04",
+      "category": "edge",
+      "status": "ok",
+      "elapsed_sec": 2.18,
+      "output": [
+        {
+          "label": "Cricket Sound",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -0.7853981633974483,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 10.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": 0.26180183660255185,
+      "judge_score": 10.0,
+      "judge_pass": true
+    },
+    {
+      "id": "ood-edge-05",
+      "category": "edge",
+      "status": "ok",
+      "elapsed_sec": 9.9,
+      "output": [
+        {
+          "label": "Door Opening",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -0.7853981633974483,
+              "el": 0.0,
+              "dist": 1.0,
+              "gain": 1.0
+            },
+            {
+              "t": 2.0,
+              "az": -0.7853981633974483,
+              "el": 0.0,
+              "dist": 1.0,
+              "gain": 1.0
+            },
+            {
+              "t": 4.0,
+              "az": -0.7853981633974483,
+              "el": 0.0,
+              "dist": 1.0,
+              "gain": 1.0
+            },
+            {
+              "t": 6.0,
+              "az": -0.7853981633974483,
+              "el": 0.0,
+              "dist": 1.0,
+              "gain": 1.0
+            },
+            {
+              "t": 8.0,
+              "az": -0.7853981633974483,
+              "el": 0.0,
+              "dist": 1.0,
+              "gain": 1.0
+            }
+          ]
+        }
+      ],
+      "rule_score": 6.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 0.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": 2.356194490192344,
+      "judge_score": 4.0,
+      "judge_pass": false
+    }
+  ],
+  "llm_judge": {
+    "n": 31,
+    "mean": 5.661,
+    "lower_95_ci": 4.413,
+    "n_pass_60": 17,
+    "pass_rate_60": 0.5484
+  }
+}
