@@ -1,0 +1,45 @@
+[
+  {"id": "mkf-lat-en-01", "category": "trajectory", "text": "a marching band passing in front of the reviewing stand from west to east", "expected_mode": "trajectory", "direction": "lateral", "min_keyframes": 4, "max_keyframes": 8},
+  {"id": "mkf-lat-en-02", "category": "trajectory", "text": "a paper airplane gliding from one side of the auditorium to the other", "expected_mode": "trajectory", "direction": "lateral", "min_keyframes": 3, "max_keyframes": 6},
+  {"id": "mkf-lat-en-03", "category": "trajectory", "text": "a procession of monks chanting as they walk past the cloister", "expected_mode": "trajectory", "direction": "lateral", "min_keyframes": 4, "max_keyframes": 9},
+  {"id": "mkf-lat-en-04", "category": "trajectory", "text": "a low-flying drone tracing a horizontal arc above the rooftops", "expected_mode": "trajectory", "direction": "lateral", "min_keyframes": 4, "max_keyframes": 10},
+  {"id": "mkf-lat-en-05", "category": "trajectory", "text": "a relay sprinter rushing past the grandstand into the next exchange zone", "expected_mode": "trajectory", "direction": "lateral", "min_keyframes": 3, "max_keyframes": 7},
+  {"id": "mkf-lat-en-06", "category": "trajectory", "text": "a horse-drawn carriage clattering across the cobblestones in front of the gate", "expected_mode": "trajectory", "direction": "lateral", "min_keyframes": 4, "max_keyframes": 8},
+  {"id": "mkf-lat-en-07", "category": "trajectory", "text": "a kayak gliding past my dock from the upstream bend to the downstream willow", "expected_mode": "trajectory", "direction": "lateral", "min_keyframes": 3, "max_keyframes": 7},
+  {"id": "mkf-lat-en-08", "category": "trajectory", "text": "a fox darting through the snow at the edge of the field, left to right", "expected_mode": "trajectory", "direction": "lateral", "min_keyframes": 3, "max_keyframes": 7},
+  {"id": "mkf-lat-en-09", "category": "trajectory", "text": "a cyclist coasting past the bus stop, bell ringing once near the middle", "expected_mode": "trajectory", "direction": "lateral", "min_keyframes": 4, "max_keyframes": 8},
+  {"id": "mkf-lat-en-10", "category": "trajectory", "text": "a gondola sliding silently across the canal under the stone bridge", "expected_mode": "trajectory", "direction": "lateral", "min_keyframes": 3, "max_keyframes": 6},
+
+  {"id": "mkf-app-en-01", "category": "trajectory", "text": "a freight elevator climbing the shaft toward my floor and stopping with a chime", "expected_mode": "trajectory", "direction": "approaching", "min_keyframes": 3, "max_keyframes": 7},
+  {"id": "mkf-app-en-02", "category": "trajectory", "text": "a delivery scooter weaving through traffic toward my address", "expected_mode": "trajectory", "direction": "approaching", "min_keyframes": 3, "max_keyframes": 8},
+  {"id": "mkf-app-en-03", "category": "trajectory", "text": "an ambulance siren growing louder as it rounds the far corner and approaches the curb", "expected_mode": "trajectory", "direction": "approaching", "min_keyframes": 3, "max_keyframes": 8},
+  {"id": "mkf-app-en-04", "category": "trajectory", "text": "a pizza moped pulling up the long driveway from the gate", "expected_mode": "trajectory", "direction": "approaching", "min_keyframes": 3, "max_keyframes": 6},
+  {"id": "mkf-app-en-05", "category": "trajectory", "text": "an excited puppy bounding across the yard from the fence line straight to my feet", "expected_mode": "trajectory", "direction": "approaching", "min_keyframes": 4, "max_keyframes": 8},
+  {"id": "mkf-app-en-06", "category": "trajectory", "text": "a coastal patrol boat returning from the horizon and docking at the pier", "expected_mode": "trajectory", "direction": "approaching", "min_keyframes": 3, "max_keyframes": 7},
+  {"id": "mkf-app-en-07", "category": "trajectory", "text": "an avalanche rumble starting on the ridge and rolling down toward the chalet", "expected_mode": "trajectory", "direction": "approaching", "min_keyframes": 3, "max_keyframes": 6},
+  {"id": "mkf-app-en-08", "category": "trajectory", "text": "a quiet conversation at the bar moving table by table closer to where I am sitting", "expected_mode": "trajectory", "direction": "approaching", "min_keyframes": 4, "max_keyframes": 8},
+  {"id": "mkf-app-en-09", "category": "trajectory", "text": "a freight forklift beeping in reverse as it approaches the loading bay where I am waiting", "expected_mode": "trajectory", "direction": "approaching", "min_keyframes": 3, "max_keyframes": 7},
+  {"id": "mkf-app-en-10", "category": "trajectory", "text": "a fishing boat crossing from the breakwater into the inner harbor straight toward my pier", "expected_mode": "trajectory", "direction": "approaching", "min_keyframes": 3, "max_keyframes": 7},
+
+  {"id": "mkf-rec-en-01", "category": "trajectory", "text": "a marching band turning the corner and continuing down the avenue away from me", "expected_mode": "trajectory", "direction": "receding", "min_keyframes": 3, "max_keyframes": 6},
+  {"id": "mkf-rec-en-02", "category": "trajectory", "text": "a tractor heading out across the field toward the windbreak at the far fence", "expected_mode": "trajectory", "direction": "receding", "min_keyframes": 2, "max_keyframes": 6},
+  {"id": "mkf-rec-en-03", "category": "trajectory", "text": "a hot rod tearing out of the parking lot and disappearing down the highway", "expected_mode": "trajectory", "direction": "receding", "min_keyframes": 3, "max_keyframes": 6},
+  {"id": "mkf-rec-en-04", "category": "trajectory", "text": "a courier on a bicycle pedaling away from the office down the bike lane", "expected_mode": "trajectory", "direction": "receding", "min_keyframes": 2, "max_keyframes": 6},
+  {"id": "mkf-rec-en-05", "category": "trajectory", "text": "the click of high heels fading down the marble corridor away from the lobby", "expected_mode": "trajectory", "direction": "receding", "min_keyframes": 3, "max_keyframes": 6},
+  {"id": "mkf-rec-en-06", "category": "trajectory", "text": "a small propeller plane lifting off and climbing out over the hills behind the strip", "expected_mode": "trajectory", "direction": "receding", "min_keyframes": 3, "max_keyframes": 7},
+  {"id": "mkf-rec-en-07", "category": "trajectory", "text": "a flock of pigeons clattering up off the plaza and out over the rooftops to the east", "expected_mode": "trajectory", "direction": "receding", "min_keyframes": 3, "max_keyframes": 6},
+
+  {"id": "mkf-lat-kr-01", "category": "kr_en", "text": "퍼레이드 마칭 밴드가 광장의 왼쪽 입구에서 오른쪽 출구로 천천히 지나간다", "expected_mode": "trajectory", "direction": "lateral", "min_keyframes": 4, "max_keyframes": 9},
+  {"id": "mkf-lat-kr-02", "category": "kr_en", "text": "drone 한 대가 옥상 위를 horizontal 호를 그리며 지나간다", "expected_mode": "trajectory", "direction": "lateral", "min_keyframes": 3, "max_keyframes": 7},
+  {"id": "mkf-lat-kr-03", "category": "kr_en", "text": "오토바이 한 대가 골목 입구에서 끝까지 빠르게 옆으로 통과한다", "expected_mode": "trajectory", "direction": "lateral", "min_keyframes": 3, "max_keyframes": 6},
+  {"id": "mkf-lat-kr-04", "category": "kr_en", "text": "a marching parade가 광장 한쪽에서 다른 쪽으로 행진하며 지나간다", "expected_mode": "trajectory", "direction": "lateral", "min_keyframes": 4, "max_keyframes": 9},
+
+  {"id": "mkf-app-kr-01", "category": "kr_en", "text": "엘리베이터가 위층에서 천천히 내려와 내가 있는 층에 도착한다", "expected_mode": "trajectory", "direction": "approaching", "min_keyframes": 3, "max_keyframes": 7},
+  {"id": "mkf-app-kr-02", "category": "kr_en", "text": "택배 scooter 한 대가 골목 끝에서 우리 집 문 앞까지 다가온다", "expected_mode": "trajectory", "direction": "approaching", "min_keyframes": 3, "max_keyframes": 7},
+  {"id": "mkf-app-kr-03", "category": "kr_en", "text": "ambulance siren 소리가 멀리서 점점 가까워져 정문 앞까지 온다", "expected_mode": "trajectory", "direction": "approaching", "min_keyframes": 3, "max_keyframes": 8},
+  {"id": "mkf-app-kr-04", "category": "kr_en", "text": "강아지가 마당 끝에서 내 발 앞까지 신나게 달려온다", "expected_mode": "trajectory", "direction": "approaching", "min_keyframes": 4, "max_keyframes": 8},
+
+  {"id": "mkf-rec-kr-01", "category": "kr_en", "text": "트랙터가 들판 가장자리 방풍림 쪽으로 멀어지며 사라진다", "expected_mode": "trajectory", "direction": "receding", "min_keyframes": 2, "max_keyframes": 6},
+  {"id": "mkf-rec-kr-02", "category": "kr_en", "text": "courier 자전거가 사무실 앞에서 출발해 자전거도로를 따라 멀어진다", "expected_mode": "trajectory", "direction": "receding", "min_keyframes": 2, "max_keyframes": 6},
+  {"id": "mkf-rec-kr-03", "category": "kr_en", "text": "구두 소리가 대리석 복도를 따라 점점 멀어지며 잦아든다", "expected_mode": "trajectory", "direction": "receding", "min_keyframes": 3, "max_keyframes": 6}
+]

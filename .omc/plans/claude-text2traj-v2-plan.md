@@ -490,6 +490,28 @@
   - Closure doc: `docs/v2_ac1_redefinition_final.md`. Aggregate JSON: `eval/results_phase6_r1prime_summary.json`.
   - **User decision required** at this gate. Recommended **Option E (hybrid)**: (1) ship R1' as canonical eval, (2) Step 5 (E2 DPO smoke, ~3h GPU + 200-400 LOC) as last-mile, (3) plan v3 around 7B backbone. Alternatives surfaced: A=DPO-only, B=Step 3 E1 (predicted not to move), C=7B promotion, D=accept lower bar.
   - Tests: 288 passed / 1 skipped / 0 failed.
+- 2026-05-06 — **r11**. Architect + Critic synthesis at Phase 4 §5 closure gate. Option E **rejected**, replaced with **Option E' (revised hybrid)**.
+  - **Three load-bearing claims in Option E failed adversarial review**:
+    1. **"97 cached preference pairs" do not exist as pairs.** `eval/cache_llm_judge.jsonl` is 97 LLM-judge *score* entries (single-output rationales, hash-keyed) — zero `chosen`/`rejected` tuples. No DPO infra exists in repo (`find ... -iname '*pref*' -o -iname '*dpo*'` empty). Step 5/E2 200-400 LOC estimate excludes pair construction; cost is fictional.
+    2. **"v3 around 7B" reverses Phase 0 evidence.** `docs/v2_phase0_gpu_probe.md:7-29` recorded 7B 4-bit nf4 OOM at peak 10.71/10.75 GiB on RTX 2080 Ti for *load-only*. Plan §0 already DEFERRED 7B; Option E re-armed it without new hardware probe.
+    3. **"Data-side levers exhausted" hides per-prompt v4-strict regressions.** Per-prompt table (`docs/v2_ac1_redefinition_final.md:62-78`) shows v4 strict caused NEW held-out fails: poet-04 (run6 10 ✅ → run7-A/D 2 ❌), meta-01 (7 ✅ → 3 ❌), meta-03 (run7-A/D refusal ERR vs run6 9 ✅). v4 strict is *negative causal channel*, not neutral. Aggregate-level "all 16/28" is a wash, not a flatline.
+  - **Mechanistic gap unfilled**: dominant fail mode is single-keyframe collapse on multi-kf trajectory specs (4/9 distinct R1exp fails: poet-05, meta-05, meta-06, kren-01). Existing manual_seeds (90 records, poet-03/meta-07/meta-08) targeted *static-spec label noise*, **not** multi-kf trajectory collapse. This lever has never been pulled.
+  - **Option E' (adopted)**:
+    1. **Step 1 (offline + ~3-5h GPU)** — Author ~150 hand-curated multi-kf trajectory seeds via deterministic generator (`eval/multi_kf_seed_pack.py`, mirroring `manual_seeds.py` pattern). Synthesize `train_data_v6.jsonl` = v5 ∪ pack. Train run9. Eval R1'. **Acceptance gate (prompt-level, not aggregate)**: ≥3 recovery from {poet-04, meta-01, meta-03, poet-05, meta-05, meta-06, kren-01}.
+    2. **Step 2 (conditional, ~5h GPU)** — If Step 1 fails the gate: run E1 falsification (run8 with `--per-seed-cap 0` global, no kr_en carve-out). Falsification gate: prompt-level recovery of {poet-04, meta-01, meta-03}.
+    3. **Step 3 (drop)** — E2 DPO removed from immediate scope. Re-enter only after a separate ADR scopes (a) alt-output generation, (b) rule-judge-grounded pair construction, (c) DPO training infra.
+    4. **Step 4 (defer)** — v3-7B commitment removed. Replaced by future `docs/v3_backbone_adr.md` surveying multi-GPU offload re-probe + ≤4B alternatives (Qwen2.5-MoE, Llama-3.2-3B, Phi-3-mini, etc.) — decoupled from v2 closure.
+    5. **Step 5 (audit)** — Before locking R1' as canonical, solicit a third-party blind n=10 slice. Self-eval bias control (R1' was author-authored).
+  - Synthesis source: architect memo + critic adversarial memo (parallel agents, READ-ONLY). Both independently flagged the 97-prefs and 7B issues without prompting.
+  - Step 1 (offline portion) cleared for autonomous execution. Step 1 GPU portion (run9 SFT) proceeds with user pre-approval logged at this entry. Step 2 GPU portion gated on Step 1 fail.
+- 2026-05-06 — **r11 Step 1 closure: FAIL.** Closure doc: `docs/v2_phase4_section5_step1_run9_closure.md`.
+  - run9 SFT completed cleanly: `train/adapters/run9/final_epoch3` (468 steps, 3 ep, lr=1e-4, final train/loss 1.63, no divergence).
+  - R1' eval (n=20): pass_rate **0.700** (best to date by +15 pp over run6/run7-A's 0.550 and +20 pp over run7-D's 0.500). kr_en still 3/4. Aggregate AC-1 still MISS (≥0.8).
+  - **7-prompt gate: 2/7 (≥3 required) → FAIL.** Recovered: meta-01 (3 → 7), meta-03 (err → 9). NOT recovered: poet-04, poet-05, meta-05, meta-06, kren-01.
+  - Failure mode: meta-05/06/kren-01 still emit `kf_count=1` (single-keyframe collapse persists despite multi-kf seed pack). The 152 seeds transferred to the v4-strict negative-regression cases (meta-01/03) but did not move the model's single-vs-multi-kf decoding decision on the original collapse prompts. poet-04 emits 5 keyframes (kf-count correct) but direction/magnitude wrong — out of multi-kf lever scope.
+  - Half-validation of r11 Critic memo: v4 strict *was* a negative causal channel (meta-01/03 recovery proves it) and the multi-kf lever is real (aggregate +20 pp). But the *specific* seeds authored did not generalize to the genuine collapse prompts.
+  - Per Option E' branch policy: **Step 2 (E1 falsification, ~5h GPU) surfaced for user signoff. Auto-launch disallowed.** Recommended: Option A (run Step 2). Alternatives B/C/D documented in closure doc §4.2.
+  - Tests: pytest -q rerun this commit.
 - 2026-05-02 — **r2**. Architect + Critic findings applied:
   - **Critical #1**: Phase 3 now creates new `eval/run_phase6.py` (not reuse `run_phase5c.py`) which emits `rule_based_pass_rate`, `llm_judge.lower_95_ci`, `kr_en_pass` in `eval/results_phase6_run6.json`. Schema documented inline.
   - **Critical #2**: AC-1 LLM gate changed from `mean >= 7.0` (non-discriminator vs run5's 7.276) to `lower_95_CI >= 6.5` (Phase 5a precedent). Field name `llm_judge.lower_95_ci`.
