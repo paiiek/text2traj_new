@@ -1,0 +1,276 @@
+{
+  "in_path": "eval/train_data_v3.jsonl",
+  "out_path": "eval/train_data_v7_dedup.jsonl",
+  "per_seed_cap": 0,
+  "no_kren_carveout": true,
+  "n_total_input": 1488,
+  "n_invalid_seed": 0,
+  "n_strict_pass_total": 1319,
+  "n_kept_after_cap": 1319,
+  "n_capped_total": 0,
+  "drop_reasons_aggregate": {
+    "struct=1.5": 9,
+    "count_in_band=1.75": 21,
+    "count_in_band=1.8": 8,
+    "count_in_band=1.3333333333333333": 4,
+    "count_in_band=1.8333333333333333": 2,
+    "count_in_band=1.4": 1,
+    "count_in_band=1.2": 3,
+    "struct=1.6666666666666667": 3,
+    "struct=1.6": 2,
+    "count_in_band=1.0": 32,
+    "struct=1.7142857142857142": 3,
+    "count_in_band=1.8571428571428572": 1,
+    "struct=1.75": 2,
+    "count_in_band=1.125": 1,
+    "count_in_band=1.5714285714285714": 1,
+    "count_in_band=1.1666666666666667": 3,
+    "count_in_band=1.1428571428571428": 1,
+    "count_in_band=1.6666666666666667": 66,
+    "count_in_band=1.6": 2,
+    "count_in_band=1.5": 4
+  },
+  "per_seed": {
+    "ood-edge-01": {
+      "category": "edge",
+      "n_input": 78,
+      "n_strict_pass": 78,
+      "n_shipped": 78,
+      "n_capped": 0,
+      "drop_reasons": {}
+    },
+    "ood-edge-02": {
+      "category": "edge",
+      "n_input": 57,
+      "n_strict_pass": 57,
+      "n_shipped": 57,
+      "n_capped": 0,
+      "drop_reasons": {}
+    },
+    "ood-edge-03": {
+      "category": "edge",
+      "n_input": 21,
+      "n_strict_pass": 16,
+      "n_shipped": 16,
+      "n_capped": 0,
+      "drop_reasons": {
+        "count_in_band=1.0": 5
+      }
+    },
+    "ood-edge-05": {
+      "category": "edge",
+      "n_input": 21,
+      "n_strict_pass": 21,
+      "n_shipped": 21,
+      "n_capped": 0,
+      "drop_reasons": {}
+    },
+    "ood-kren-01": {
+      "category": "kr_en",
+      "n_input": 72,
+      "n_strict_pass": 72,
+      "n_shipped": 72,
+      "n_capped": 0,
+      "drop_reasons": {}
+    },
+    "ood-kren-03": {
+      "category": "kr_en",
+      "n_input": 70,
+      "n_strict_pass": 70,
+      "n_shipped": 70,
+      "n_capped": 0,
+      "drop_reasons": {}
+    },
+    "ood-kren-04": {
+      "category": "kr_en",
+      "n_input": 72,
+      "n_strict_pass": 54,
+      "n_shipped": 54,
+      "n_capped": 0,
+      "drop_reasons": {
+        "count_in_band=1.6666666666666667": 18
+      }
+    },
+    "ood-kren-05": {
+      "category": "kr_en",
+      "n_input": 72,
+      "n_strict_pass": 54,
+      "n_shipped": 54,
+      "n_capped": 0,
+      "drop_reasons": {
+        "count_in_band=1.6666666666666667": 18
+      }
+    },
+    "ood-kren-06": {
+      "category": "kr_en",
+      "n_input": 72,
+      "n_strict_pass": 54,
+      "n_shipped": 54,
+      "n_capped": 0,
+      "drop_reasons": {
+        "count_in_band=1.6666666666666667": 18
+      }
+    },
+    "ood-long-01": {
+      "category": "long",
+      "n_input": 89,
+      "n_strict_pass": 89,
+      "n_shipped": 89,
+      "n_capped": 0,
+      "drop_reasons": {}
+    },
+    "ood-long-03": {
+      "category": "long",
+      "n_input": 87,
+      "n_strict_pass": 87,
+      "n_shipped": 87,
+      "n_capped": 0,
+      "drop_reasons": {}
+    },
+    "ood-long-04": {
+      "category": "long",
+      "n_input": 27,
+      "n_strict_pass": 27,
+      "n_shipped": 27,
+      "n_capped": 0,
+      "drop_reasons": {}
+    },
+    "ood-long-05": {
+      "category": "long",
+      "n_input": 84,
+      "n_strict_pass": 84,
+      "n_shipped": 84,
+      "n_capped": 0,
+      "drop_reasons": {}
+    },
+    "ood-long-06": {
+      "category": "long",
+      "n_input": 41,
+      "n_strict_pass": 41,
+      "n_shipped": 41,
+      "n_capped": 0,
+      "drop_reasons": {}
+    },
+    "ood-meta-01": {
+      "category": "metaphor",
+      "n_input": 75,
+      "n_strict_pass": 75,
+      "n_shipped": 75,
+      "n_capped": 0,
+      "drop_reasons": {}
+    },
+    "ood-meta-02": {
+      "category": "metaphor",
+      "n_input": 75,
+      "n_strict_pass": 75,
+      "n_shipped": 75,
+      "n_capped": 0,
+      "drop_reasons": {}
+    },
+    "ood-meta-03": {
+      "category": "metaphor",
+      "n_input": 50,
+      "n_strict_pass": 21,
+      "n_shipped": 21,
+      "n_capped": 0,
+      "drop_reasons": {
+        "struct=1.6666666666666667": 1,
+        "count_in_band=1.4": 1,
+        "count_in_band=1.6": 1,
+        "count_in_band=1.8333333333333333": 2,
+        "struct=1.5": 9,
+        "count_in_band=1.2": 3,
+        "count_in_band=1.75": 1,
+        "count_in_band=1.3333333333333333": 1,
+        "count_in_band=1.8": 6,
+        "struct=1.6": 2,
+        "count_in_band=1.0": 2
+      }
+    },
+    "ood-meta-04": {
+      "category": "metaphor",
+      "n_input": 50,
+      "n_strict_pass": 50,
+      "n_shipped": 50,
+      "n_capped": 0,
+      "drop_reasons": {}
+    },
+    "ood-meta-06": {
+      "category": "metaphor",
+      "n_input": 74,
+      "n_strict_pass": 72,
+      "n_shipped": 72,
+      "n_capped": 0,
+      "drop_reasons": {
+        "count_in_band=1.0": 2
+      }
+    },
+    "ood-meta-07": {
+      "category": "metaphor",
+      "n_input": 68,
+      "n_strict_pass": 29,
+      "n_shipped": 29,
+      "n_capped": 0,
+      "drop_reasons": {
+        "count_in_band=1.5714285714285714": 1,
+        "count_in_band=1.8571428571428572": 1,
+        "struct=1.6666666666666667": 2,
+        "struct=1.7142857142857142": 3,
+        "count_in_band=1.125": 1,
+        "count_in_band=1.1666666666666667": 3,
+        "count_in_band=1.3333333333333333": 3,
+        "struct=1.75": 1,
+        "count_in_band=1.1428571428571428": 1,
+        "count_in_band=1.0": 23
+      }
+    },
+    "ood-meta-08": {
+      "category": "metaphor",
+      "n_input": 66,
+      "n_strict_pass": 27,
+      "n_shipped": 27,
+      "n_capped": 0,
+      "drop_reasons": {
+        "count_in_band=1.5": 4,
+        "count_in_band=1.6": 1,
+        "count_in_band=1.6666666666666667": 12,
+        "count_in_band=1.75": 20,
+        "count_in_band=1.8": 2
+      }
+    },
+    "ood-poet-02": {
+      "category": "poetic",
+      "n_input": 90,
+      "n_strict_pass": 90,
+      "n_shipped": 90,
+      "n_capped": 0,
+      "drop_reasons": {}
+    },
+    "ood-poet-03": {
+      "category": "poetic",
+      "n_input": 11,
+      "n_strict_pass": 11,
+      "n_shipped": 11,
+      "n_capped": 0,
+      "drop_reasons": {}
+    },
+    "ood-poet-04": {
+      "category": "poetic",
+      "n_input": 40,
+      "n_strict_pass": 39,
+      "n_shipped": 39,
+      "n_capped": 0,
+      "drop_reasons": {
+        "struct=1.75": 1
+      }
+    },
+    "ood-poet-06": {
+      "category": "poetic",
+      "n_input": 26,
+      "n_strict_pass": 26,
+      "n_shipped": 26,
+      "n_capped": 0,
+      "drop_reasons": {}
+    }
+  }
+}

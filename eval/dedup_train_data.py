@@ -52,7 +52,9 @@ def load_seeds() -> dict:
     return {s["id"]: s for s in json.loads(OOD_FIXTURE.read_text())}
 
 
-def evaluate_label(seed: dict, assistant_content: str) -> LabelCheck:
+def evaluate_label(
+    seed: dict, assistant_content: str, *, no_kren_carveout: bool = False
+) -> LabelCheck:
     """Apply strict per-criterion + category-specific filters to one label."""
     sys.path.insert(0, str(REPO_ROOT))
     from eval.judge import rule_based_judge
@@ -80,7 +82,11 @@ def evaluate_label(seed: dict, assistant_content: str) -> LabelCheck:
     # kr_en lateral wrap-margin guard: a label whose az touches the wrap
     # boundary trains the model to do exactly that, which the judge then
     # rejects under structural_validity (consecutive-az-jump > pi).
-    if seed.get("category") == "kr_en" and seed.get("direction") == "lateral":
+    if (
+        not no_kren_carveout
+        and seed.get("category") == "kr_en"
+        and seed.get("direction") == "lateral"
+    ):
         try:
             sources = out if isinstance(out, list) else out.get("sources", [])
             for src in sources:
@@ -109,6 +115,11 @@ def main(argv: list[str] | None = None) -> int:
         default=50,
         help="Max records per seed_id; top-K by judge total. 0 = no cap.",
     )
+    ap.add_argument(
+        "--no-kren-carveout",
+        action="store_true",
+        help="Disable kr_en lateral wrap-margin guard (E1 falsification).",
+    )
     args = ap.parse_args(argv)
 
     seeds = load_seeds()
@@ -134,7 +145,9 @@ def main(argv: list[str] | None = None) -> int:
                 if m.get("role") == "assistant":
                     assistant = m.get("content", "")
                     break
-            chk = evaluate_label(seed, assistant)
+            chk = evaluate_label(
+                seed, assistant, no_kren_carveout=args.no_kren_carveout
+            )
             by_seed[sid].append((d, chk))
             if not chk.keep:
                 drop_reasons[chk.drop_reason] += 1
@@ -174,6 +187,7 @@ def main(argv: list[str] | None = None) -> int:
         "in_path": str(args.in_path.relative_to(REPO_ROOT)),
         "out_path": str(args.out.relative_to(REPO_ROOT)),
         "per_seed_cap": args.per_seed_cap,
+        "no_kren_carveout": args.no_kren_carveout,
         "n_total_input": n_total,
         "n_invalid_seed": n_invalid_seed,
         "n_strict_pass_total": sum(s["n_strict_pass"] for s in per_seed_audit.values()),
