@@ -27,3 +27,9 @@
 - [ ] Q3 — Decoding policy for AC-1 verdict (greedy-only PASS vs greedy + sample both required) — determines whether sample variance is a v2 gate or v2.x concern.
 - [ ] Q4 — API auth / host binding (confirm 127.0.0.1 only, no token, no CORS) — even unintentional LAN exposure of LLM endpoint is a footgun.
 - [ ] Q5 — UI rendering depth (JSON-only vs add SVG polar sketch in Phase 5) — adds ~2 h; demo credibility benefit non-zero but not gating.
+
+## v2 Phase 4 §5 r11 Step 2 — run10 closure (E1 falsification, AC-1' MISS) — 2026-05-10
+- [ ] kr_en aggregate held at 3/4 across run9→run10 despite +22 records on `ood-kren-01` lateral seed (no_carveout half of joint policy) — is the failing kr_en case (kren-01) **never** recoverable by data alone, or do we need targeted multi-kf seeds for kren-01 specifically? AC-Plan-7 structural trigger; resolve before Step 3 if model-side track also fails on kren-01.
+- [ ] Two non-gate prompts regressed (poet-03 10→3, meta-04 6→2) — was this purely from v6→v7 corpus expansion noise (+311 records) or from the cap=0 expansion specifically biasing the metaphor/poetic distribution? Bisect knob attribution requires Option B (10a/10b split, ~10h) — re-enter only if Step 3 model-side track also fails to recover poet-03/meta-04.
+- [ ] Step-50 train/loss = 3.2254 (off [1.30, 2.50] band, +0.72 above ceiling) — is the heuristic band itself stale (run6/7/9 sample is small), or does v7's larger corpus inherently shift the early-step loss curve? If band is stale, drop the diagnostic in future closures; if real signal, add a §1.2 sub-check on every SFT closure.
+- [ ] LoRA capacity hypothesis (r=8 → r=32) is the named Step 3 first experiment per closure §3.1 (c) — pre-decide whether falsification on this single knob is enough to surface v3 backbone ADR, or whether we should also try lr schedule / longer warmup before backbone change.

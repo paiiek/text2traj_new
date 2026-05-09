@@ -1,0 +1,16 @@
+accelerate==1.12.0
+bitsandbytes==0.49.2
+open_clip_torch==3.3.0
+peft==0.18.1
+pytorch-lightning==2.5.5
+torch==2.6.0+cu124
+torch-stoi==0.2.3
+torchaudio==2.6.0+cu124
+torchcodec==0.10.0
+torchcrepe==0.0.24
+torchdiffeq==0.2.5
+torchfcpe==0.0.4
+torchmetrics==1.8.2
+torchutil==0.1.1
+torchvision==0.21.0+cu124
+transformers==5.2.0

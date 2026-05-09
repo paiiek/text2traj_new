@@ -522,6 +522,18 @@
   - WIP `--no-kren-carveout` flag in `eval/dedup_train_data.py:55-104,112-122,149-150,190` shipped in this commit (was uncommitted at session start; user-approved bundling re-scoped to "prep commit" since SFT deferred).
   - Tests: pytest -q = 288 passed / 1 skipped / 0 failed (no regression from carveout flag).
   - **Next session auto-resume**: poll GPU0/1 ≥9000 MiB → `CUDA_VISIBLE_DEVICES=<n> bash train/run7_launch_single.sh run10 eval/train_data_v7.jsonl` → `bash eval/run_r1prime_run9.sh run10` → fill closure doc §1.2/§1.3/§2/§3/§3.1/§4 → r12 final entry + bundled commit.
+- 2026-05-10 — **r12 final: Phase 4 §5 Step 2 (E1) closure: AC-1' MISS, H-Step2 supported.** Closure doc: `docs/v2_phase4_section5_step2_run10_closure.md`.
+  - **run10 SFT** completed offline 2026-05-09 (W&B `paik402/claude-text2traj/runs/5emsim6e`, final_global_step=585, train/loss=1.39234 < run9's 1.63135 endpoint, no divergence). Step-50 train/loss=3.2254 off [1.30,2.50] band — adjudicated as dataset-shift transient (R3 default stance), comparability holds.
+  - **R1' eval** (n=20, May 10): pass_rate **0.600 (12/20)** — REGRESSED -10pp vs run9's 0.700; Wilson LCB exact = 0.387 < row-1 floor 0.50; kr_en held 3/4. **7-prompt gate: 2/7 (≥3 required) → FAIL.** Recovered = {meta-01, meta-03} both carry-overs; zero new recoveries.
+  - **5 unrecovered prompts movement**: zero — 3 single-kf-collapse cases (meta-05/meta-06/kren-01) all still kf_count=1; poet-04 kf_count 5→4 trivially shifted but rule_score still 2.0 (direction error); poet-05 unchanged. Joint policy `(--per-seed-cap 0) ∧ (¬kr_en carve-out)` did NOT unlock single-kf collapse and did NOT move kr_en aggregate despite +22 lateral records on `ood-kren-01`.
+  - **Net negative**: two non-gate prompts regressed (poet-03 10→3, meta-04 6→2), confirming H-Step2 beyond a null result — the joint relaxation actively degraded held-out behavior on previously-passing cases.
+  - **Verdict per matrix row-3**: AC-1' MISS, H-Step2 supported. Step 3 routes to **model-side track** — first experiment LoRA rank ↑ from r=8 to r=32 on v6 (single-variable capacity delta from run9). Falsification path documented in closure §3.1 (c).
+  - **Forbidden generalization**: per AC-Plan-4 / R6, the verdict string "data-side exhausted" is intentionally avoided — Step 2 only falsified the joint policy `(cap=0 ∧ ¬kren-carveout)`, not the broader data-side hypothesis space.
+  - **Open questions** appended to `.omc/plans/open-questions.md`: kren-01 recoverability by data alone; poet-03/meta-04 regression knob attribution (Option B re-entry candidate); step-50 band staleness; LoRA falsification scope before backbone ADR.
+  - **New artifacts**: `eval/parse_kf_count.py` (helper, plan task 2.5), `eval/env_run10_r1exp.txt` (env pin, task 1.5), `eval/results_phase6_run10_r1exp.{json,summary.md}`.
+  - Tests: `pytest -m 'not live'` = **288 passed, 1 skipped** (no regression).
+  - Stale `.omc/state/run10.pid` removed in this commit.
+  - **ralplan consensus**: round-1 Planner → Architect ITERATE (7-item punch) → r2 Planner → Critic ITERATE (1 CRITICAL `pytest=288 vs actual 279` + 3 MAJOR + 1 MINOR + 3 P-tests) → r3 Planner → Architect APPROVE → Critic APPROVE. Consensus reached at iteration 2/5.
 - 2026-05-02 — **r2**. Architect + Critic findings applied:
   - **Critical #1**: Phase 3 now creates new `eval/run_phase6.py` (not reuse `run_phase5c.py`) which emits `rule_based_pass_rate`, `llm_judge.lower_95_ci`, `kr_en_pass` in `eval/results_phase6_run6.json`. Schema documented inline.
   - **Critical #2**: AC-1 LLM gate changed from `mean >= 7.0` (non-discriminator vs run5's 7.276) to `lower_95_CI >= 6.5` (Phase 5a precedent). Field name `llm_judge.lower_95_ci`.
