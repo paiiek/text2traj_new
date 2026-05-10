@@ -1,0 +1,20 @@
+# AC-Tree2-D2 — UI verification (run9 adapter, GPU1)
+# date: 2026-05-10 11:49:48
+# adapter: /home/seung/mmhoa/claude_text2traj/train/adapters/run9/final_epoch3
+# base: Qwen/Qwen2.5-3B-Instruct
+# port: 32783
+# warmup_s: 12.01
+
+## (a) GET /
+status:        200
+body_size:     6659 bytes
+bytes_eq_static_index_html: True
+static/index.html: 6659 bytes (/home/seung/mmhoa/claude_text2traj/static/index.html)
+
+## (b) POST /generate
+status:        200
+prompt:        'A car passes from left to right'
+n_sources:     1
+sources[0] (truncated): {"label": "Car", "keyframes": [{"t": 0.0, "az": -3.14159, "el": 0.0, "dist": 0.5, "gain": 0.8}, {"t": 10.0, "az": 3.14159, "el": 0.0, "dist": 0.5, "gain": 0.8}]}
+
+## VERDICT: PASS
