@@ -33,3 +33,10 @@
 - [ ] Two non-gate prompts regressed (poet-03 10→3, meta-04 6→2) — was this purely from v6→v7 corpus expansion noise (+311 records) or from the cap=0 expansion specifically biasing the metaphor/poetic distribution? Bisect knob attribution requires Option B (10a/10b split, ~10h) — re-enter only if Step 3 model-side track also fails to recover poet-03/meta-04.
 - [ ] Step-50 train/loss = 3.2254 (off [1.30, 2.50] band, +0.72 above ceiling) — is the heuristic band itself stale (run6/7/9 sample is small), or does v7's larger corpus inherently shift the early-step loss curve? If band is stale, drop the diagnostic in future closures; if real signal, add a §1.2 sub-check on every SFT closure.
 - [ ] LoRA capacity hypothesis (r=8 → r=32) is the named Step 3 first experiment per closure §3.1 (c) — pre-decide whether falsification on this single knob is enough to surface v3 backbone ADR, or whether we should also try lr schedule / longer warmup before backbone change.
+
+## v2.1 C8 — Decoding Sweep on run9 — 2026-05-11
+- [ ] Should the orchestrator parallelize across both idle GPUs (0 + 1) to cut wall ~36 min → ~18 min? — Adds ~50 LOC + shared-disk-write contention surface; default is sequential GPU0 per ADR R5. Architect/Critic decision.
+- [ ] If C8 PASSes, should `claude_text2traj/api/server.py` LocalBackend default be auto-updated to winning (T,P,R) in the same commit? — Plan recommends NO; separate follow-up ralplan to preserve warm 3.48 s SLO validation surface.
+- [ ] If T=0.0/R=1.0 parity smoke fails (pass_rate ≠ 0.700 ± rounding) post-patch, do we abort the sweep or investigate-then-continue? — Plan default: abort and surface diff (drift in parity cell invalidates interpretation). User confirmation desired.
+- [ ] Promote dist_std / gain_std variance from "reported" to a verdict gate alongside multi_track_ratio? — Plan default: report-only. Critic should challenge if dist/gain variance is the more sensitive signal at n=20.
+- [ ] Should the 24-cell sweep grid be expanded to include `num_beams ∈ {1, 4}` as a separate axis? — Plan default: NO (beam search tests a different hypothesis; separate ralplan C8.1 if C8 PARTIALs).
