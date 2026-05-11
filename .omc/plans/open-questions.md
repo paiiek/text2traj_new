@@ -40,3 +40,14 @@
 - [ ] If T=0.0/R=1.0 parity smoke fails (pass_rate ≠ 0.700 ± rounding) post-patch, do we abort the sweep or investigate-then-continue? — Plan default: abort and surface diff (drift in parity cell invalidates interpretation). User confirmation desired.
 - [ ] Promote dist_std / gain_std variance from "reported" to a verdict gate alongside multi_track_ratio? — Plan default: report-only. Critic should challenge if dist/gain variance is the more sensitive signal at n=20.
 - [ ] Should the 24-cell sweep grid be expanded to include `num_beams ∈ {1, 4}` as a separate axis? — Plan default: NO (beam search tests a different hypothesis; separate ralplan C8.1 if C8 PARTIALs).
+
+## v2.1 C9 — Diversity-Weighted SFT — 2026-05-11
+- [ ] What is the empirical |S| (selection-set size) on v6? — Determines actual v9 corpus size and 4× math validity. Resolved cheaply in Phase 1 audit before any GPU spend.
+- [ ] Does `eval/run_r1prime_run9.sh` pass decoding flags through to `eval/run_phase6.py`, or must the executor invoke `eval/run_phase6.py` directly? — Affects Phase 6 command syntax; check during executor handoff. Not a blocker.
+- [ ] If train-val gap > 0.7 mid-training, abort early or run to completion for the loss-curve diagnostic? — Plan default: run to completion (3 epochs); cheap signal, complete diagnostic more valuable than saving ~2 GPU-h. Critic to challenge.
+- [ ] Should C9.1 (multi-track-axis-only ablation, opens only on C9 PASS) eval at both C8-winning + greedy or just greedy? — Defer to C9.1 ralplan when/if it opens.
+- [ ] n=100 fixture composition (R1'' = 80 new held-out prompts) — what is the elicitation source (LLM-generated + human-filtered, or fresh human-authored)? — Defer to C9.0 ralplan when/if it opens (pre-registered on C9 PASS).
+- [ ] On C9 PARTIAL with memorization signature (train-val gap > 0.7 + R1' multi-track outputs that repeat upsampled labels verbatim), open C9.2 (Option B augmented upsample) or jump straight to C10 (procedural synthesizer)? — Plan recommends C9.2 first (cheaper, still single-data-axis); Critic should challenge if C10 is the better information bet.
+- [ ] Promote `dist_std` / `gain_std` / `el_std` of model outputs from "reported" to verdict gate alongside `multi_track_ratio`? — Plan default: report-only. Multi-track is the cleanest single attractor at n=20; dist/gain/el are diagnostic axes. Critic to challenge if multi-axis verdict is statistically more powerful.
+- [ ] Should the upsample factor be re-derived after Phase 1 audit reveals empirical |S| (e.g., if |S| ≫ or ≪ expected)? — Plan default: hold at 4× per ADR §3 row C9 spec; document any deviation in closure §2.
+- [ ] Validation-set composition: 10% of v6 (125 records, random subset before upsample) vs 10% of v9 (post-upsample, ~300 records) — what is the right held-out for memorization diagnostic? — Plan default: 10% of v6 pre-upsample (so val never overlaps the upsampled cohort); Critic to confirm.
