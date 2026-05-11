@@ -40,7 +40,7 @@ This section names the durable artifacts produced by v2 — independent of wheth
 | run10 | 1561 (v7 cap=0) | r=16 q,v | 12/20 = 0.600 | E1 falsification (joint cap=0 ∧ ¬carveout) |
 | run11 | 1250 (v6, unchanged) | **r=32 all-linear** | 11/20 = 0.550 | E2 capacity falsification (Track A) |
 
-All seven adapters preserved at `train/adapters/run{5,6,7-A,7-D,9,10,11}/final_epoch3` — re-evaluable from any v2.1+ harness. run11 is the largest (~74 MB; 59.87M trainable params vs 9.4M for r=16/q,v).
+All seven adapters preserved at `train/adapters/run{5,6,7-A,7-D,9,10,11}/final_epoch3` — re-evaluable from any v2.1+ harness. run11 is the largest (~228 MB on-disk; 59.87M trainable params at fp32 vs ~14.8 MB / 9.4M for r=16/q,v).
 
 ### 1.5 Phase 4a FastAPI scaffold
 - **Server** (`claude_text2traj/api/server.py`) — `/health`, `/generate` endpoints; pluggable `LocalBackend` via `T2T_ADAPTER_PATH` env.
@@ -105,7 +105,7 @@ R4 gate (per Tree-2 plan): `aggregate < 0.700 OR all 3 still kf_count=1` → **b
 
 Behavioral notes:
 - All three single-kf-collapse prompts (`meta-05`, `meta-06`, `kren-01`) emit `kf_count=1` again — capacity scaling did not move the architectural prior.
-- **Active regressions vs run9**: `meta-01` (rule_score 7.00 ✅ → 2.00 ❌, kf_count 36 → 2) and `meta-03` (rule_score 9.00 ✅ → parse_fail ❌, kf_count 2 → null). The 6.4× capacity bump degraded outputs that v6 data had already taught run9.
+- **Active regressions vs run9** (3 prompts): `meta-01` (rule_score 7.00 ✅ → 2.00 ❌, kf_count 36 → 2), `meta-03` (rule_score 9.00 ✅ → parse_fail ❌, kf_count 2 → null), `meta-04` (rule_score 6.00 ✅ → 2.00 ❌, kf_count 3 → 1). The 6.4× capacity bump degraded outputs that v6 data had already taught run9. (Note: run10 also regressed `meta-04` to score 2.00 ❌ under cap=0 ∧ ¬carveout; run11 did not recover it. The capacity bump did not undo the run10 lesion either.)
 - Train/loss endpoint: 1.6554 (run9: ~1.63) — within ±0.3 envelope, so loss-curve isn't the explainer; the regression is in held-out generalization, not in optimization.
 
 **Implication for v2.1**: Capacity is *not* the lever for single-kf collapse on this recipe. The Track A branch closes question §3.1 with FAIL; v2.1 routes directly to §3.2 (DPO / preference signal) as the next-priority falsification. Backbone (§3.3) becomes a parallel exploratory track. See `docs/v2.1_capacity_track_adr.md` §2 for the routed first-iteration entry.
