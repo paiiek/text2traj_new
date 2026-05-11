@@ -20,6 +20,7 @@ def build_model_and_tokenizer(
     *,
     lora_r: int = 16,
     lora_alpha: int = 32,
+    target_modules: list[str] | str = ("q_proj", "v_proj"),
     device_map: str = "auto",
     resume_adapter: str | Path | None = None,
 ) -> tuple[Any, Any]:
@@ -66,10 +67,12 @@ def build_model_and_tokenizer(
         )
         print(f"[distill] resumed LoRA from {resume_adapter}")
     else:
+        if isinstance(target_modules, tuple):
+            target_modules = list(target_modules)
         lora_config = LoraConfig(
             r=lora_r,
             lora_alpha=lora_alpha,
-            target_modules=["q_proj", "v_proj"],
+            target_modules=target_modules,
             lora_dropout=0.05,
             bias="none",
             task_type=TaskType.CAUSAL_LM,
@@ -88,6 +91,7 @@ def train(
     output_dir: str | Path = "train/adapters",
     lora_r: int = 16,
     lora_alpha: int = 32,
+    target_modules: list[str] | str = ("q_proj", "v_proj"),
     max_length: int = 512,
     batch_size: int = 4,
     grad_accum: int = 4,
@@ -130,6 +134,7 @@ def train(
         model_id,
         lora_r=lora_r,
         lora_alpha=lora_alpha,
+        target_modules=target_modules,
         resume_adapter=resume_adapter,
     )
 
@@ -147,6 +152,7 @@ def train(
                     "n_records": len(records),
                     "lora_r": lora_r,
                     "lora_alpha": lora_alpha,
+                    "target_modules": target_modules,
                     "max_length": max_length,
                     "batch_size": batch_size,
                     "grad_accum": grad_accum,
@@ -255,6 +261,14 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--output-dir", default="train/adapters", help="Output dir for adapters")
     p.add_argument("--lora-r", type=int, default=16)
     p.add_argument("--lora-alpha", type=int, default=32)
+    p.add_argument(
+        "--target-modules",
+        default="q_proj,v_proj",
+        help=(
+            "LoRA target modules. Comma-separated module names "
+            "(e.g. 'q_proj,v_proj') or PEFT literal 'all-linear'."
+        ),
+    )
     p.add_argument("--max-length", type=int, default=512)
     p.add_argument("--batch-size", type=int, default=4)
     p.add_argument("--grad-accum", type=int, default=4)
@@ -277,6 +291,18 @@ def _build_parser() -> argparse.ArgumentParser:
     return p
 
 
+def _parse_target_modules(raw: str) -> list[str] | str:
+    """Parse --target-modules CLI value.
+
+    "all-linear" passes through as the PEFT literal; comma-separated names
+    become a list. Default "q_proj,v_proj" yields ["q_proj","v_proj"] —
+    bit-identical to the prior hardcoded LoraConfig.
+    """
+    if raw == "all-linear":
+        return "all-linear"
+    return [m.strip() for m in raw.split(",") if m.strip()]
+
+
 if __name__ == "__main__":
     args = _build_parser().parse_args()
     train(
@@ -285,6 +311,7 @@ if __name__ == "__main__":
         output_dir=args.output_dir,
         lora_r=args.lora_r,
         lora_alpha=args.lora_alpha,
+        target_modules=_parse_target_modules(args.target_modules),
         max_length=args.max_length,
         batch_size=args.batch_size,
         grad_accum=args.grad_accum,

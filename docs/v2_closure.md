@@ -29,17 +29,18 @@ This section names the durable artifacts produced by v2 — independent of wheth
 - **Multi-keyframe seed pack** (`eval/multi_kf_seed_pack.py` + `eval/multi_kf_seed_prompts.json`) — 152 deterministic multi-kf trajectory specs (Phase 4 §5 step 1).
 - **Composable union** — v6 = v5 ∪ multi_kf (1250 records); v7 = v6 ∪ cap=0 ∪ ¬kren-carveout (1561 records).
 
-### 1.4 Six SFT adapters
-| run | data records | best metric (R1' n=20) | role |
-|---|---:|---:|---|
-| run5 | 795 (v1) | — | baseline |
-| run6 | 1488 (v3) | 11/20 = 0.550 | Phase 3 / first AC-1 measurement |
-| run7-A | 1008 (v4 strict) | 11/20 = 0.550 | strict-data probe |
-| run7-D | 1098 (v5 +manual) | 10/20 = 0.500 | manual-seed contribution probe |
-| **run9** | **1250 (v6 +multi_kf)** | **14/20 = 0.700 (best)** | multi-kf carve probe |
-| run10 | 1561 (v7 cap=0) | 12/20 = 0.600 | E1 falsification (joint cap=0 ∧ ¬carveout) |
+### 1.4 Seven SFT adapters
+| run | data records | LoRA recipe | best metric (R1' n=20) | role |
+|---|---:|---|---:|---|
+| run5 | 795 (v1) | r=16 q,v | — | baseline |
+| run6 | 1488 (v3) | r=16 q,v | 11/20 = 0.550 | Phase 3 / first AC-1 measurement |
+| run7-A | 1008 (v4 strict) | r=16 q,v | 11/20 = 0.550 | strict-data probe |
+| run7-D | 1098 (v5 +manual) | r=16 q,v | 10/20 = 0.500 | manual-seed contribution probe |
+| **run9** | **1250 (v6 +multi_kf)** | r=16 q,v | **14/20 = 0.700 (best)** | multi-kf carve probe |
+| run10 | 1561 (v7 cap=0) | r=16 q,v | 12/20 = 0.600 | E1 falsification (joint cap=0 ∧ ¬carveout) |
+| run11 | 1250 (v6, unchanged) | **r=32 all-linear** | 11/20 = 0.550 | E2 capacity falsification (Track A) |
 
-All six adapters preserved at `train/adapters/run{5,6,7-A,7-D,9,10}/final_epoch3` (~14.7 MB each) — re-evaluable from any v2.1+ harness.
+All seven adapters preserved at `train/adapters/run{5,6,7-A,7-D,9,10,11}/final_epoch3` — re-evaluable from any v2.1+ harness. run11 is the largest (~74 MB; 59.87M trainable params vs 9.4M for r=16/q,v).
 
 ### 1.5 Phase 4a FastAPI scaffold
 - **Server** (`claude_text2traj/api/server.py`) — `/health`, `/generate` endpoints; pluggable `LocalBackend` via `T2T_ADAPTER_PATH` env.
@@ -90,7 +91,30 @@ The 20 R1 expansion prompts were authored by the same team that defined the fail
 
 **Track A run11 (in flight as of v2 closure)** raises capacity to `lora_r=32 + target_modules=all-linear` (~59.9M trainable, +6.4×). Single-variable delta from run9 = `(r, target_modules)` only; data unchanged at v6.
 
-**(a) Run11 verdict slot — pending A4 closure append.**
+**(a) Run11 verdict — ❌ FAIL (capacity falsified as the lever).**
+
+| metric | run11 | run9 (best) | Δ |
+|---|---:|---:|---:|
+| pass_rate (R1' n=20) | 11/20 = 0.550 | 14/20 = 0.700 | **−15 pp** |
+| Wilson LCB (exact) | 0.345 | 0.481 | −0.136 |
+| kr_en | 3/4 | 3/4 | 0 |
+| 7-prompt recovery gate | **0/7** | 2/7 | **−2** |
+| kf_count flip on {meta-05, meta-06, kren-01} | **0/3** | 0/3 (baseline) | 0 |
+
+R4 gate (per Tree-2 plan): `aggregate < 0.700 OR all 3 still kf_count=1` → **both conditions met → FAIL**.
+
+Behavioral notes:
+- All three single-kf-collapse prompts (`meta-05`, `meta-06`, `kren-01`) emit `kf_count=1` again — capacity scaling did not move the architectural prior.
+- **Active regressions vs run9**: `meta-01` (rule_score 7.00 ✅ → 2.00 ❌, kf_count 36 → 2) and `meta-03` (rule_score 9.00 ✅ → parse_fail ❌, kf_count 2 → null). The 6.4× capacity bump degraded outputs that v6 data had already taught run9.
+- Train/loss endpoint: 1.6554 (run9: ~1.63) — within ±0.3 envelope, so loss-curve isn't the explainer; the regression is in held-out generalization, not in optimization.
+
+**Implication for v2.1**: Capacity is *not* the lever for single-kf collapse on this recipe. The Track A branch closes question §3.1 with FAIL; v2.1 routes directly to §3.2 (DPO / preference signal) as the next-priority falsification. Backbone (§3.3) becomes a parallel exploratory track. See `docs/v2.1_capacity_track_adr.md` §2 for the routed first-iteration entry.
+
+Artifacts:
+- Adapter: `train/adapters/run11/final_epoch3` (preserved per §1.4).
+- Eval: `eval/results_phase6_run11_r1exp.{json,summary.md}`.
+- W&B: https://wandb.ai/paik402/claude-text2traj/runs/y4vojbhc.
+- Launch logs: `.omc/state/run11.log`, `.omc/state/run11_canary.log` (preflight `--limit 8 --epochs 1` survived → R3 OOM mitigation not triggered).
 
 ### 3.2 DPO / preference-learning
 **Open**: does pairwise preference signal over alt-output traces move single-kf collapse where SFT cannot?
