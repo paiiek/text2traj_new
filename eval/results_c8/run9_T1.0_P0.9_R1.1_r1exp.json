@@ -1,0 +1,815 @@
+{
+  "adapter_path": "train/adapters/run9/final_epoch3",
+  "base_model": "Qwen/Qwen2.5-3B-Instruct",
+  "ac_status": "MISSED",
+  "rule_based": {
+    "n_total": 20,
+    "n_pass": 12,
+    "pass_rate": 0.6,
+    "kr_en_pass": 4,
+    "kr_en_total": 4
+  },
+  "wall_clock_sec": 126.8,
+  "results": [
+    {
+      "id": "ood-r1exp-poet-01",
+      "category": "poetic",
+      "status": "ok",
+      "elapsed_sec": 16.15,
+      "output": [
+        {
+          "label": "Moonbeam",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -0.785398,
+              "el": 0.463646,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        },
+        {
+          "label": "Pool",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -0.362453,
+              "el": -0.168355,
+              "dist": 0.8,
+              "gain": 0.6
+            }
+          ]
+        }
+      ],
+      "rule_score": 10.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-poet-02",
+      "category": "poetic",
+      "status": "ok",
+      "elapsed_sec": 4.01,
+      "output": [
+        {
+          "label": "midnight ambient sound",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -0.2917,
+              "el": -0.4636,
+              "dist": 0.5,
+              "gain": 1.0
+            },
+            {
+              "t": 120.0,
+              "az": -0.1045,
+              "el": -0.3678,
+              "dist": 0.7,
+              "gain": 0.7
+            }
+          ]
+        }
+      ],
+      "rule_score": 3.0,
+      "rule_pass": false,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 1.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 0.0,
+        "envelope_coherence": 0.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-poet-03",
+      "category": "poetic",
+      "status": "ok",
+      "elapsed_sec": 4.8,
+      "output": [
+        {
+          "label": "window rain",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -0.5,
+              "el": 0.5,
+              "dist": 1.0,
+              "gain": 1.0
+            },
+            {
+              "t": 30.0,
+              "az": -0.5,
+              "el": 0.5,
+              "dist": 1.0,
+              "gain": 1.0
+            }
+          ]
+        }
+      ],
+      "rule_score": 3.0,
+      "rule_pass": false,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 1.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 0.0,
+        "envelope_coherence": 0.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-poet-04",
+      "category": "poetic",
+      "status": "error",
+      "error": "SchemaValidationError: schema: 'dist' is a required property",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/seung/mmhoa/claude_text2traj/claude_text2traj/validate.py\", line 102, in validate_sources\n    jsonschema.validate(payload, sources_validation_schema())\n  File \"/home/seung/miniforge3/lib/python3.12/site-packages/jsonschema/validators.py\", line 1332, in validate\n    raise error\njsonschema.exceptions.ValidationError: 'dist' is a required property\n\nFailed validating 'required' in schema['properties']['sources']['items']['properties']['keyframes']['items']:\n    {'type': 'object',\n     'properties': {'t': {'type': 'number',\n                          'minimum': 0.0,\n                          'description': 'Time in seconds, must be '\n                                         'non-decreasing across '\n                                         'keyframes.'},\n                    'az': {'type': 'number',\n                           'minimum': -3.142592653589793,\n                           'maximum': 3.142592653589793,\n                           'description': 'Azimuth in radians; right=+, '\n                                          'range (-pi, pi].'},\n                    'el': {'type': 'number',\n                           'minimum': -1.5717963267948964,\n                           'maximum': 1.5717963267948964,\n                           'description': 'Elevation in radians; up=+, '\n                                          'range [-pi/2, pi/2].'},\n                    'dist': {'type': 'number',\n                             'minimum': 0.0,\n                             'maximum': 1.0,\n                             'description': 'Normalized distance; 0=very '\n                                            'close, 1=very far.'},\n                    'gain': {'type': 'number',\n                             'minimum': 0.0,\n                             'maximum': 1.0,\n                             'description': 'Linear gain; 0=silent, '\n                                            '1=unity.'},\n                    'lpf_hz': {'type': 'number',\n                               'minimum': 20.0,\n                               'maximum': 24000.0,\n                               'description': 'Optional LPF cutoff in Hz; '\n                                              'if omitted, derived from '\n                                              'dist.'}},\n     'required': ['t', 'az', 'el', 'dist', 'gain'],\n     'additionalProperties': False}\n\nOn instance['sources'][0]['keyframes'][7]:\n    {'t': 12.0, 'az': 1.0, 'el': 0.0}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/seung/mmhoa/claude_text2traj/eval/run_phase6.py\", line 188, in main\n    local_out = backend.generate_sources(text)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/seung/mmhoa/claude_text2traj/claude_text2traj/backends/local.py\", line 658, in generate_sources\n    kfs, sources = _validate_any(payload2)\n                   ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/seung/mmhoa/claude_text2traj/claude_text2traj/backends/local.py\", line 486, in _validate_any\n    validated = validate_sources(payload)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/seung/mmhoa/claude_text2traj/claude_text2traj/validate.py\", line 104, in validate_sources\n    raise SchemaValidationError(f\"schema: {e.message}\") from e\nclaude_text2traj.errors.SchemaValidationError: schema: 'dist' is a required property\n",
+      "rule_score": null,
+      "rule_pass": false,
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-poet-05",
+      "category": "poetic",
+      "status": "ok",
+      "elapsed_sec": 7.82,
+      "output": [
+        {
+          "label": "Fog",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 1.0
+            },
+            {
+              "t": 10.0,
+              "az": -0.7853981634,
+              "el": 0.0,
+              "dist": 0.4,
+              "gain": 0.9
+            },
+            {
+              "t": 30.0,
+              "az": -1.5707963268,
+              "el": 0.0,
+              "dist": 0.3,
+              "gain": 0.8
+            },
+            {
+              "t": 60.0,
+              "az": -2.3561944902,
+              "el": 0.0,
+              "dist": 0.2,
+              "gain": 0.7
+            },
+            {
+              "t": 120.0,
+              "az": -2.3561944902,
+              "el": 0.5,
+              "dist": 0.1,
+              "gain": 0.6
+            }
+          ]
+        }
+      ],
+      "rule_score": 10.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-poet-06",
+      "category": "poetic",
+      "status": "ok",
+      "elapsed_sec": 4.59,
+      "output": [
+        {
+          "label": "Roof Antenna Soundtrack",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -0.369,
+              "el": 0.469,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 10.0,
+              "az": 0.369,
+              "el": 0.469,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 20.0,
+              "az": -0.369,
+              "el": 0.469,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 30.0,
+              "az": 0.369,
+              "el": 0.469,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 9.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 1.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-meta-01",
+      "category": "metaphor",
+      "status": "ok",
+      "elapsed_sec": 5.15,
+      "output": [
+        {
+          "label": "kitchen",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -0.7853981634,
+              "el": 0.4636459011,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        },
+        {
+          "label": "bedroom",
+          "keyframes": [
+            {
+              "t": 5.0,
+              "az": -2.3561944902,
+              "el": 0.4636459011,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 2.0,
+      "rule_pass": false,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 0.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 0.0,
+        "envelope_coherence": 0.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-meta-02",
+      "category": "metaphor",
+      "status": "ok",
+      "elapsed_sec": 3.22,
+      "output": [
+        {
+          "label": "fear",
+          "keyframes": [
+            {
+              "t": 4.5,
+              "az": 3.1,
+              "el": -1.4,
+              "dist": 0.6,
+              "gain": 0.7
+            },
+            {
+              "t": 6.0,
+              "az": 2.9,
+              "el": -1.3,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 7.0,
+              "az": 2.8,
+              "el": -1.2,
+              "dist": 0.4,
+              "gain": 0.9
+            }
+          ]
+        }
+      ],
+      "rule_score": 10.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-meta-03",
+      "category": "metaphor",
+      "status": "ok",
+      "elapsed_sec": 13.73,
+      "output": [
+        {
+          "label": "Sound Source Trajectory",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 1.0,
+              "gain": 1.0
+            }
+          ]
+        }
+      ],
+      "rule_score": 3.0,
+      "rule_pass": false,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 1.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 0.0,
+        "envelope_coherence": 0.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-meta-04",
+      "category": "metaphor",
+      "status": "ok",
+      "elapsed_sec": 1.66,
+      "output": [
+        {
+          "label": "anger",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 3.14,
+              "el": -0.1,
+              "dist": 0.7,
+              "gain": 0.9
+            }
+          ]
+        }
+      ],
+      "rule_score": 2.0,
+      "rule_pass": false,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 0.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 0.0,
+        "envelope_coherence": 0.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-meta-05",
+      "category": "metaphor",
+      "status": "ok",
+      "elapsed_sec": 6.63,
+      "output": [
+        {
+          "label": "name",
+          "keyframes": [
+            {
+              "t": 1.5,
+              "az": -1.6637724928755973,
+              "el": 1.063729664457186,
+              "dist": 0.5,
+              "gain": 1.0
+            },
+            {
+              "t": 3.0,
+              "az": 0.9424724136528898,
+              "el": 0.963836963733895,
+              "dist": 0.5,
+              "gain": 0.9
+            },
+            {
+              "t": 4.5,
+              "az": -1.1244880622879256,
+              "el": -0.9659258262899522,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 6.0,
+              "az": 0.4271548670339653,
+              "el": -0.9510565355345127,
+              "dist": 0.5,
+              "gain": 0.7
+            }
+          ]
+        }
+      ],
+      "rule_score": 10.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-meta-06",
+      "category": "metaphor",
+      "status": "ok",
+      "elapsed_sec": 2.34,
+      "output": [
+        {
+          "label": "Front Door",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -1.5708,
+              "el": 0.4636,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 3.0,
+      "rule_pass": false,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 1.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 0.0,
+        "envelope_coherence": 0.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-kren-01",
+      "category": "kr_en",
+      "status": "ok",
+      "elapsed_sec": 4.8,
+      "output": [
+        {
+          "label": "sound",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -1.570795,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 2.0,
+              "az": -0.7853975,
+              "el": 0.7853975,
+              "dist": 0.25,
+              "gain": 0.7
+            }
+          ]
+        }
+      ],
+      "rule_score": 6.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 1.0,
+        "direction_coherence": 1.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 0.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-kren-02",
+      "category": "kr_en",
+      "status": "ok",
+      "elapsed_sec": 14.64,
+      "output": [
+        {
+          "label": "TrainApproach",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -0.7853981633974483,
+              "el": 0.0,
+              "dist": 1.0,
+              "gain": 1.0
+            },
+            {
+              "t": 10.0,
+              "az": -0.6981103005451996,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.9
+            },
+            {
+              "t": 20.0,
+              "az": -0.5235987755982343,
+              "el": 0.0,
+              "dist": 0.25,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 7.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 1.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 0.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-kren-03",
+      "category": "kr_en",
+      "status": "ok",
+      "elapsed_sec": 4.15,
+      "output": [
+        {
+          "label": "helicopter",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 1.570796327,
+              "el": -1.5707963267948966,
+              "dist": 1.0,
+              "gain": 1.0
+            },
+            {
+              "t": 5.0,
+              "az": 0.0,
+              "el": -1.5707963267948966,
+              "dist": 0.5,
+              "gain": 1.0
+            },
+            {
+              "t": 7.5,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.25,
+              "gain": 1.0
+            }
+          ]
+        }
+      ],
+      "rule_score": 9.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 1.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-kren-04",
+      "category": "kr_en",
+      "status": "ok",
+      "elapsed_sec": 9.57,
+      "output": [
+        {
+          "label": "song_playback",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 45.0,
+              "az": 0.0,
+              "el": 0.3,
+              "dist": 0.5,
+              "gain": 0.7
+            },
+            {
+              "t": 60.0,
+              "az": 0.0,
+              "el": 0.3,
+              "dist": 0.5,
+              "gain": 0.6
+            },
+            {
+              "t": 90.0,
+              "az": 0.0,
+              "el": 0.3,
+              "dist": 0.5,
+              "gain": 0.5
+            },
+            {
+              "t": 120.0,
+              "az": 0.0,
+              "el": 0.3,
+              "dist": 0.5,
+              "gain": 0.4
+            },
+            {
+              "t": 150.0,
+              "az": 0.0,
+              "el": 0.3,
+              "dist": 0.5,
+              "gain": 0.3
+            },
+            {
+              "t": 180.0,
+              "az": 0.0,
+              "el": 0.3,
+              "dist": 0.5,
+              "gain": 0.2
+            },
+            {
+              "t": 210.0,
+              "az": 0.0,
+              "el": 0.3,
+              "dist": 0.5,
+              "gain": 0.1
+            }
+          ]
+        }
+      ],
+      "rule_score": 7.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 0.0,
+        "direction_coherence": 1.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-edge-01",
+      "category": "edge",
+      "status": "ok",
+      "elapsed_sec": 1.59,
+      "output": [
+        {
+          "label": "static broadband",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.0,
+              "el": -0.47942554,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 10.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-edge-02",
+      "category": "edge",
+      "status": "ok",
+      "elapsed_sec": 2.32,
+      "output": [
+        {
+          "label": "single_beep",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.4,
+              "gain": 0.8
+            },
+            {
+              "t": 0.3,
+              "az": 0.1,
+              "el": -0.2,
+              "dist": 0.6,
+              "gain": 0.7
+            }
+          ]
+        }
+      ],
+      "rule_score": 8.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 1.0,
+        "direction_coherence": 1.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-edge-03",
+      "category": "edge",
+      "status": "ok",
+      "elapsed_sec": 1.41,
+      "output": [
+        {
+          "label": "ambient",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.0,
+              "gain": 1.0
+            }
+          ]
+        }
+      ],
+      "rule_score": 10.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-edge-04",
+      "category": "edge",
+      "status": "ok",
+      "elapsed_sec": 2.48,
+      "output": [
+        {
+          "label": "footstep",
+          "keyframes": [
+            {
+              "t": 0.3,
+              "az": -0.785,
+              "el": 0.4636,
+              "dist": 0.9,
+              "gain": 1.0
+            },
+            {
+              "t": 0.5,
+              "az": -1.57,
+              "el": 0.9273,
+              "dist": 0.5,
+              "gain": 0.5
+            }
+          ]
+        }
+      ],
+      "rule_score": 3.0,
+      "rule_pass": false,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 1.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 0.0,
+        "envelope_coherence": 0.0
+      },
+      "az_mae": null
+    }
+  ]
+}

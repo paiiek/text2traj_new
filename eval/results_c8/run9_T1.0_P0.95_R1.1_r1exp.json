@@ -1,0 +1,897 @@
+{
+  "adapter_path": "train/adapters/run9/final_epoch3",
+  "base_model": "Qwen/Qwen2.5-3B-Instruct",
+  "ac_status": "MISSED",
+  "rule_based": {
+    "n_total": 20,
+    "n_pass": 11,
+    "pass_rate": 0.55,
+    "kr_en_pass": 3,
+    "kr_en_total": 4
+  },
+  "wall_clock_sec": 95.3,
+  "results": [
+    {
+      "id": "ood-r1exp-poet-01",
+      "category": "poetic",
+      "status": "ok",
+      "elapsed_sec": 12.4,
+      "output": [
+        {
+          "label": "name",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -3.14,
+              "el": 0.785,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 5.0,
+              "az": -2.94,
+              "el": 0.64,
+              "dist": 0.4,
+              "gain": 0.8
+            },
+            {
+              "t": 10.0,
+              "az": -2.5,
+              "el": 0.48,
+              "dist": 0.3,
+              "gain": 0.8
+            },
+            {
+              "t": 15.0,
+              "az": -2.16,
+              "el": 0.35,
+              "dist": 0.2,
+              "gain": 0.8
+            },
+            {
+              "t": 20.0,
+              "az": -1.8,
+              "el": 0.26,
+              "dist": 0.15,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 2.0,
+      "rule_pass": false,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 0.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 0.0,
+        "envelope_coherence": 0.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-poet-02",
+      "category": "poetic",
+      "status": "ok",
+      "elapsed_sec": 2.93,
+      "output": [
+        {
+          "label": "OldHouse",
+          "keyframes": [
+            {
+              "t": 10,
+              "az": -0.3,
+              "el": 0.4,
+              "dist": 0.6,
+              "gain": 0.9
+            },
+            {
+              "t": 20,
+              "az": -0.1,
+              "el": 0.7,
+              "dist": 0.5,
+              "gain": 0.85
+            }
+          ]
+        }
+      ],
+      "rule_score": 3.0,
+      "rule_pass": false,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 1.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 0.0,
+        "envelope_coherence": 0.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-poet-03",
+      "category": "poetic",
+      "status": "ok",
+      "elapsed_sec": 3.09,
+      "output": [
+        {
+          "label": "Rain Sound Source",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -0.7853981634,
+              "el": 1.5707963267948966,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 10.0,
+              "az": -0.7853981634,
+              "el": 1.5707963267948966,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 3.0,
+      "rule_pass": false,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 1.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 0.0,
+        "envelope_coherence": 0.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-poet-04",
+      "category": "poetic",
+      "status": "ok",
+      "elapsed_sec": 4.37,
+      "output": [
+        {
+          "label": "Chorus Fade Out",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -0.374,
+              "el": 0.3926,
+              "dist": 0.625,
+              "gain": 0.85
+            },
+            {
+              "t": 0.5,
+              "az": -0.248,
+              "el": 0.517,
+              "dist": 0.585,
+              "gain": 0.8
+            },
+            {
+              "t": 1,
+              "az": 0,
+              "el": 0.436,
+              "dist": 0.5,
+              "gain": 0.75
+            },
+            {
+              "t": 1.5,
+              "az": 0,
+              "el": 0.559,
+              "dist": 0.455,
+              "gain": 0.7
+            }
+          ]
+        }
+      ],
+      "rule_score": 2.0,
+      "rule_pass": false,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 0.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 0.0,
+        "envelope_coherence": 0.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-poet-05",
+      "category": "poetic",
+      "status": "ok",
+      "elapsed_sec": 3.2,
+      "output": [
+        {
+          "label": "river_fog",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -1.570796327,
+              "el": 0.0,
+              "dist": 0.9,
+              "gain": 0.6
+            },
+            {
+              "t": 20,
+              "az": -0.785398163,
+              "el": 0.0,
+              "dist": 0.7,
+              "gain": 0.8
+            },
+            {
+              "t": 30,
+              "az": 0,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 1.0
+            }
+          ]
+        }
+      ],
+      "rule_score": 9.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 1.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-poet-06",
+      "category": "poetic",
+      "status": "ok",
+      "elapsed_sec": 5.6,
+      "output": [
+        {
+          "label": "Rooftop Antenna",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -0.10966227112008071,
+              "el": -1.5707963267948966,
+              "dist": 1,
+              "gain": 1
+            },
+            {
+              "t": 5.0,
+              "az": -3.141592653589793,
+              "el": -1.5707963267948966,
+              "dist": 1,
+              "gain": 1
+            },
+            {
+              "t": 10.0,
+              "az": 0,
+              "el": -1.5707963267948966,
+              "dist": 1,
+              "gain": 1
+            },
+            {
+              "t": 15.0,
+              "az": 1.570796327,
+              "el": -1.5707963267948966,
+              "dist": 1,
+              "gain": 1
+            },
+            {
+              "t": 20.0,
+              "az": 3.141592653589793,
+              "el": -1.5707963267948966,
+              "dist": 1,
+              "gain": 1
+            },
+            {
+              "t": 25.0,
+              "az": 0.10966227112008071,
+              "el": -1.5707963267948966,
+              "dist": 1,
+              "gain": 1
+            }
+          ]
+        }
+      ],
+      "rule_score": 9.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 1.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-meta-01",
+      "category": "metaphor",
+      "status": "error",
+      "error": "SchemaValidationError: schema: 3.5864 is greater than the maximum of 1.0",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/seung/mmhoa/claude_text2traj/claude_text2traj/validate.py\", line 102, in validate_sources\n    jsonschema.validate(payload, sources_validation_schema())\n  File \"/home/seung/miniforge3/lib/python3.12/site-packages/jsonschema/validators.py\", line 1332, in validate\n    raise error\njsonschema.exceptions.ValidationError: 3.5864 is greater than the maximum of 1.0\n\nFailed validating 'maximum' in schema['properties']['sources']['items']['properties']['keyframes']['items']['properties']['dist']:\n    {'type': 'number',\n     'minimum': 0.0,\n     'maximum': 1.0,\n     'description': 'Normalized distance; 0=very close, 1=very far.'}\n\nOn instance['sources'][0]['keyframes'][0]['dist']:\n    3.5864\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/seung/mmhoa/claude_text2traj/eval/run_phase6.py\", line 188, in main\n    local_out = backend.generate_sources(text)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/seung/mmhoa/claude_text2traj/claude_text2traj/backends/local.py\", line 658, in generate_sources\n    kfs, sources = _validate_any(payload2)\n                   ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/seung/mmhoa/claude_text2traj/claude_text2traj/backends/local.py\", line 486, in _validate_any\n    validated = validate_sources(payload)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/seung/mmhoa/claude_text2traj/claude_text2traj/validate.py\", line 104, in validate_sources\n    raise SchemaValidationError(f\"schema: {e.message}\") from e\nclaude_text2traj.errors.SchemaValidationError: schema: 3.5864 is greater than the maximum of 1.0\n",
+      "rule_score": null,
+      "rule_pass": false,
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-meta-02",
+      "category": "metaphor",
+      "status": "error",
+      "error": "BackendError: model output contained no JSON: no valid JSON found in: '{\"sources\": [{\"label\": \"fear approaching\", \"keyframes\": [{\"t\": 0.0, \"az\": -0.3490658, \"el\": 0.4636457, \"dist\": 0.35, \"gain\": 0.7}], }] }'",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/seung/mmhoa/claude_text2traj/claude_text2traj/backends/local.py\", line 637, in generate_sources\n    payload = _extract_json(raw)\n              ^^^^^^^^^^^^^^^^^^\n  File \"/home/seung/mmhoa/claude_text2traj/claude_text2traj/backends/local.py\", line 422, in _extract_json\n    raise ValueError(f\"no valid JSON found in: {text[:200]!r}\")\nValueError: no valid JSON found in: '{\"sources\": [{\"label\": \"fear approaching\", \"keyframes\": [{\"t\": 0.0, \"az\": -0.3490658, \"el\": 0.4636457, \"dist\": 0.35, \"gain\": 0.7}], }] }'\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/seung/mmhoa/claude_text2traj/eval/run_phase6.py\", line 188, in main\n    local_out = backend.generate_sources(text)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/seung/mmhoa/claude_text2traj/claude_text2traj/backends/local.py\", line 639, in generate_sources\n    raise BackendError(f\"model output contained no JSON: {e}\") from e\nclaude_text2traj.errors.BackendError: model output contained no JSON: no valid JSON found in: '{\"sources\": [{\"label\": \"fear approaching\", \"keyframes\": [{\"t\": 0.0, \"az\": -0.3490658, \"el\": 0.4636457, \"dist\": 0.35, \"gain\": 0.7}], }] }'\n",
+      "rule_score": null,
+      "rule_pass": false,
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-meta-03",
+      "category": "metaphor",
+      "status": "ok",
+      "elapsed_sec": 10.82,
+      "output": [
+        {
+          "label": "Tide Receding",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -0.05483126378065386,
+              "el": -1.5707963267948966,
+              "dist": 0.2,
+              "gain": 0.9
+            },
+            {
+              "t": 3.0,
+              "az": -0.05483126378065386,
+              "el": -1.5707963267948966,
+              "dist": 0.2,
+              "gain": 0.9
+            },
+            {
+              "t": 5.0,
+              "az": -2.349,
+              "el": -1.1577,
+              "dist": 0.1,
+              "gain": 0.9
+            },
+            {
+              "t": 7.0,
+              "az": -1.4684,
+              "el": -0.8438,
+              "dist": 0.1,
+              "gain": 0.9
+            },
+            {
+              "t": 9.0,
+              "az": -0.5878,
+              "el": -0.5297,
+              "dist": 0.1,
+              "gain": 0.9
+            },
+            {
+              "t": 11.0,
+              "az": 0.5878,
+              "el": 0.5297,
+              "dist": 0.1,
+              "gain": 0.9
+            },
+            {
+              "t": 13.0,
+              "az": 1.4684,
+              "el": 0.8438,
+              "dist": 0.1,
+              "gain": 0.9
+            },
+            {
+              "t": 15.0,
+              "az": 2.349,
+              "el": 1.1577,
+              "dist": 0.1,
+              "gain": 0.9
+            },
+            {
+              "t": 18.0,
+              "az": 0.05483126378065386,
+              "el": 1.5707963267948966,
+              "dist": 0.2,
+              "gain": 0.9
+            }
+          ]
+        }
+      ],
+      "rule_score": 6.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 0.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-meta-04",
+      "category": "metaphor",
+      "status": "ok",
+      "elapsed_sec": 3.32,
+      "output": [
+        {
+          "label": "Anger Arrival",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 3.14,
+              "el": -1.57,
+              "dist": 1.0,
+              "gain": 1.0
+            },
+            {
+              "t": 60.0,
+              "az": 2.94,
+              "el": -0.46,
+              "dist": 0.8,
+              "gain": 1.0
+            },
+            {
+              "t": 120.0,
+              "az": 2.94,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.7
+            }
+          ]
+        }
+      ],
+      "rule_score": 8.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 1.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 1.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-meta-05",
+      "category": "metaphor",
+      "status": "ok",
+      "elapsed_sec": 10.58,
+      "output": [
+        {
+          "label": "patience",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -1.4,
+              "el": 0.786,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 10.0,
+              "az": -3.1,
+              "el": 1.047,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 20.0,
+              "az": -0.79,
+              "el": 0.92,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 30.0,
+              "az": 0.5,
+              "el": 0.77,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 40.0,
+              "az": 0.38,
+              "el": 0.65,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 50.0,
+              "az": 0.0,
+              "el": 0.45,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 60.0,
+              "az": 0.0,
+              "el": 0.37,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 70.0,
+              "az": 0.0,
+              "el": 0.32,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 80.0,
+              "az": 0.0,
+              "el": 0.15,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 90.0,
+              "az": 0.0,
+              "el": 0.09,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 100.0,
+              "az": 0.0,
+              "el": 0.02,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 8.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 1.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 1.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-meta-06",
+      "category": "metaphor",
+      "status": "ok",
+      "elapsed_sec": 4.85,
+      "output": [
+        {
+          "label": "front-door-talkie",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -0.7853981633974483,
+              "el": 0.4063674839523216,
+              "dist": 0.0,
+              "gain": 1.0
+            },
+            {
+              "t": 1.0,
+              "az": -0.3217505247347502,
+              "el": 0.9313613946017036,
+              "dist": 0.3,
+              "gain": 0.8
+            },
+            {
+              "t": 2.0,
+              "az": -0.0,
+              "el": 1.2306173524989465,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 7.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 1.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-kren-01",
+      "category": "kr_en",
+      "status": "ok",
+      "elapsed_sec": 2.28,
+      "output": [
+        {
+          "label": "rain",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -3.14159,
+              "el": -1.57079,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 2.0,
+      "rule_pass": false,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 0.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 0.0,
+        "envelope_coherence": 0.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-kren-02",
+      "category": "kr_en",
+      "status": "ok",
+      "elapsed_sec": 5.61,
+      "output": [
+        {
+          "label": "Amtrak Train Departure",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -0.6349,
+              "el": 0.8947,
+              "dist": 1.0,
+              "gain": 0.9
+            },
+            {
+              "t": 1.0,
+              "az": -1.5708,
+              "el": 0.9052,
+              "dist": 0.7,
+              "gain": 0.9
+            },
+            {
+              "t": 2.0,
+              "az": -2.3562,
+              "el": 0.7161,
+              "dist": 0.4,
+              "gain": 0.8
+            },
+            {
+              "t": 3.0,
+              "az": -2.3562,
+              "el": 0.184,
+              "dist": 0.2,
+              "gain": 0.7
+            },
+            {
+              "t": 4.0,
+              "az": -1.5708,
+              "el": 0.0716,
+              "dist": 0.1,
+              "gain": 0.6
+            }
+          ]
+        }
+      ],
+      "rule_score": 7.5,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 1.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 0.5
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-kren-03",
+      "category": "kr_en",
+      "status": "ok",
+      "elapsed_sec": 4.09,
+      "output": [
+        {
+          "label": "helicopter",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.785398163,
+              "el": -0.785398163,
+              "dist": 1.0,
+              "gain": 1.0
+            },
+            {
+              "t": 3.0,
+              "az": -0.785398163,
+              "el": 0.785398163,
+              "dist": 0.7,
+              "gain": 0.9
+            },
+            {
+              "t": 6.0,
+              "az": 0,
+              "el": 0,
+              "dist": 0.3,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 7.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 1.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 0.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-kren-04",
+      "category": "kr_en",
+      "status": "ok",
+      "elapsed_sec": 3.29,
+      "output": [
+        {
+          "label": "song",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.75,
+              "gain": 1.0
+            },
+            {
+              "t": 3.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.25,
+              "gain": 0.2
+            }
+          ]
+        }
+      ],
+      "rule_score": 9.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 1.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-edge-01",
+      "category": "edge",
+      "status": "ok",
+      "elapsed_sec": 1.6,
+      "output": [
+        {
+          "label": "static",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -3.14159,
+              "el": -1.570796,
+              "dist": 0.5,
+              "gain": 1.0
+            }
+          ]
+        }
+      ],
+      "rule_score": 9.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 1.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-edge-02",
+      "category": "edge",
+      "status": "ok",
+      "elapsed_sec": 3.62,
+      "output": [
+        {
+          "label": "beep",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.3630147908149414,
+              "el": -0.2617993877927197,
+              "dist": 1.2246467991473533e-10,
+              "gain": 1.0
+            }
+          ]
+        }
+      ],
+      "rule_score": 2.0,
+      "rule_pass": false,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 0.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 0.0,
+        "envelope_coherence": 0.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-edge-03",
+      "category": "edge",
+      "status": "ok",
+      "elapsed_sec": 1.43,
+      "output": [
+        {
+          "label": "ambient sound",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.0,
+              "el": -0.1,
+              "dist": 1.0,
+              "gain": 1.0
+            }
+          ]
+        }
+      ],
+      "rule_score": 10.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-edge-04",
+      "category": "edge",
+      "status": "ok",
+      "elapsed_sec": 2.59,
+      "output": [
+        {
+          "label": "footstep",
+          "keyframes": [
+            {
+              "t": 1.0,
+              "az": -3.14159,
+              "el": 1.5707963267948966,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 2.0,
+              "az": -3.14159,
+              "el": 1.5707963267948966,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 3.0,
+      "rule_pass": false,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 1.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 0.0,
+        "envelope_coherence": 0.0
+      },
+      "az_mae": null
+    }
+  ]
+}

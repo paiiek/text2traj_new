@@ -120,6 +120,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--do-sample", action="store_true")
     ap.add_argument("--temperature", type=float, default=0.3)
     ap.add_argument("--top-p", type=float, default=0.9)
+    ap.add_argument("--repetition-penalty", type=float, default=1.0)
     ap.add_argument("--limit", type=int, default=None,
                     help="Limit to first N prompts (smoke test).")
     ap.add_argument("--llm-judge", action="store_true",
@@ -161,6 +162,7 @@ def main(argv: list[str] | None = None) -> int:
         do_sample=args.do_sample,
         temperature=args.temperature,
         top_p=args.top_p,
+        repetition_penalty=args.repetition_penalty,
     )
 
     prompts = fixture

@@ -1,0 +1,1336 @@
+{
+  "adapter_path": "train/adapters/run9/final_epoch3",
+  "base_model": "Qwen/Qwen2.5-3B-Instruct",
+  "ac_status": "MISSED",
+  "rule_based": {
+    "n_total": 20,
+    "n_pass": 14,
+    "pass_rate": 0.7,
+    "kr_en_pass": 3,
+    "kr_en_total": 4
+  },
+  "wall_clock_sec": 139.4,
+  "results": [
+    {
+      "id": "ood-r1exp-poet-01",
+      "category": "poetic",
+      "status": "ok",
+      "elapsed_sec": 8.65,
+      "output": [
+        {
+          "label": "name",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 10.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-poet-02",
+      "category": "poetic",
+      "status": "ok",
+      "elapsed_sec": 2.92,
+      "output": [
+        {
+          "label": "Ambient Sound",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -0.7853981633974483,
+              "el": 0.46364566981199806,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 10.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-poet-03",
+      "category": "poetic",
+      "status": "ok",
+      "elapsed_sec": 1.42,
+      "output": [
+        {
+          "label": "rain",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -0.25,
+              "el": 0.3,
+              "dist": 0.7,
+              "gain": 0.9
+            }
+          ]
+        }
+      ],
+      "rule_score": 10.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-poet-04",
+      "category": "poetic",
+      "status": "ok",
+      "elapsed_sec": 4.85,
+      "output": [
+        {
+          "label": "Chord End",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.0,
+              "el": -0.2,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 0.3,
+              "az": 0.0,
+              "el": -0.2,
+              "dist": 0.5,
+              "gain": 0.6
+            },
+            {
+              "t": 0.5,
+              "az": 0.0,
+              "el": -0.2,
+              "dist": 0.5,
+              "gain": 0.4
+            },
+            {
+              "t": 0.7,
+              "az": 0.0,
+              "el": -0.2,
+              "dist": 0.5,
+              "gain": 0.2
+            },
+            {
+              "t": 1.0,
+              "az": 0.0,
+              "el": -0.2,
+              "dist": 0.5,
+              "gain": 0.1
+            }
+          ]
+        }
+      ],
+      "rule_score": 2.0,
+      "rule_pass": false,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 0.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 0.0,
+        "envelope_coherence": 0.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-poet-05",
+      "category": "poetic",
+      "status": "ok",
+      "elapsed_sec": 2.96,
+      "output": [
+        {
+          "label": "Fog",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 10.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 3.0,
+      "rule_pass": false,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 0.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 0.0,
+        "envelope_coherence": 1.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-poet-06",
+      "category": "poetic",
+      "status": "ok",
+      "elapsed_sec": 10.82,
+      "output": [
+        {
+          "label": "Rooftop Antenna",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 10.0,
+              "az": 3.14,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 20.0,
+              "az": 3.14,
+              "el": 0.785,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 30.0,
+              "az": 3.14,
+              "el": 1.57,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 40.0,
+              "az": 3.14,
+              "el": 1.5707963267948966,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 50.0,
+              "az": 3.14,
+              "el": 1.5707963267948966,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 60.0,
+              "az": 3.14,
+              "el": 1.5707963267948966,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 70.0,
+              "az": 3.14,
+              "el": 1.5707963267948966,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 80.0,
+              "az": 3.14,
+              "el": 1.57,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 90.0,
+              "az": 3.14,
+              "el": 0.785,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 100.0,
+              "az": 3.14,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 7.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 0.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 1.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-meta-01",
+      "category": "metaphor",
+      "status": "ok",
+      "elapsed_sec": 33.46,
+      "output": [
+        {
+          "label": "loneliness",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -0.2,
+              "el": 0.3,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 10.0,
+              "az": -0.2,
+              "el": 1.0,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 20.0,
+              "az": 0.0,
+              "el": 1.0,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 30.0,
+              "az": 0.0,
+              "el": 0.7,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 40.0,
+              "az": 0.0,
+              "el": 0.4,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 50.0,
+              "az": 0.0,
+              "el": 0.1,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 60.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 70.0,
+              "az": 0.0,
+              "el": -0.1,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 80.0,
+              "az": 0.0,
+              "el": -0.4,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 90.0,
+              "az": 0.0,
+              "el": -0.7,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 100.0,
+              "az": 0.0,
+              "el": -0.9,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 110.0,
+              "az": 0.0,
+              "el": -0.9,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 120.0,
+              "az": 0.0,
+              "el": -0.9,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 130.0,
+              "az": 0.0,
+              "el": -0.9,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 140.0,
+              "az": 0.0,
+              "el": -0.9,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 150.0,
+              "az": 0.0,
+              "el": -0.9,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 160.0,
+              "az": 0.0,
+              "el": -0.9,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 170.0,
+              "az": 0.0,
+              "el": -0.9,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 180.0,
+              "az": 0.0,
+              "el": -0.9,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 190.0,
+              "az": 0.0,
+              "el": -0.9,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 200.0,
+              "az": 0.0,
+              "el": -0.9,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 210.0,
+              "az": 0.0,
+              "el": -0.9,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 220.0,
+              "az": 0.0,
+              "el": -0.9,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 230.0,
+              "az": 0.0,
+              "el": -0.9,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 240.0,
+              "az": 0.0,
+              "el": -0.9,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 250.0,
+              "az": 0.0,
+              "el": -0.9,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 260.0,
+              "az": 0.0,
+              "el": -0.9,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 270.0,
+              "az": 0.0,
+              "el": -0.9,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 280.0,
+              "az": 0.0,
+              "el": -0.9,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 290.0,
+              "az": 0.0,
+              "el": -0.9,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 300.0,
+              "az": 0.0,
+              "el": -0.9,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 310.0,
+              "az": 0.0,
+              "el": -0.9,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 320.0,
+              "az": 0.0,
+              "el": -0.9,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 330.0,
+              "az": 0.0,
+              "el": -0.9,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 340.0,
+              "az": 0.0,
+              "el": -0.9,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 350.0,
+              "az": 0.0,
+              "el": -0.9,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 7.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 0.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 1.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-meta-02",
+      "category": "metaphor",
+      "status": "ok",
+      "elapsed_sec": 33.49,
+      "output": [
+        {
+          "label": "fear",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 5.0,
+              "az": 0.0,
+              "el": -0.3,
+              "dist": 0.5,
+              "gain": 0.9
+            },
+            {
+              "t": 10.0,
+              "az": 0.0,
+              "el": -0.3,
+              "dist": 0.5,
+              "gain": 0.95
+            },
+            {
+              "t": 15.0,
+              "az": 0.0,
+              "el": -0.3,
+              "dist": 0.5,
+              "gain": 0.95
+            },
+            {
+              "t": 20.0,
+              "az": 0.0,
+              "el": -0.3,
+              "dist": 0.5,
+              "gain": 0.95
+            },
+            {
+              "t": 25.0,
+              "az": 0.0,
+              "el": -0.3,
+              "dist": 0.5,
+              "gain": 0.95
+            },
+            {
+              "t": 30.0,
+              "az": 0.0,
+              "el": -0.3,
+              "dist": 0.5,
+              "gain": 0.95
+            },
+            {
+              "t": 35.0,
+              "az": 0.0,
+              "el": -0.3,
+              "dist": 0.5,
+              "gain": 0.95
+            },
+            {
+              "t": 40.0,
+              "az": 0.0,
+              "el": -0.3,
+              "dist": 0.5,
+              "gain": 0.95
+            },
+            {
+              "t": 45.0,
+              "az": 0.0,
+              "el": -0.3,
+              "dist": 0.5,
+              "gain": 0.95
+            },
+            {
+              "t": 50.0,
+              "az": 0.0,
+              "el": -0.3,
+              "dist": 0.5,
+              "gain": 0.95
+            },
+            {
+              "t": 55.0,
+              "az": 0.0,
+              "el": -0.3,
+              "dist": 0.5,
+              "gain": 0.95
+            },
+            {
+              "t": 60.0,
+              "az": 0.0,
+              "el": -0.3,
+              "dist": 0.5,
+              "gain": 0.95
+            },
+            {
+              "t": 65.0,
+              "az": 0.0,
+              "el": -0.3,
+              "dist": 0.5,
+              "gain": 0.95
+            },
+            {
+              "t": 70.0,
+              "az": 0.0,
+              "el": -0.3,
+              "dist": 0.5,
+              "gain": 0.95
+            },
+            {
+              "t": 75.0,
+              "az": 0.0,
+              "el": -0.3,
+              "dist": 0.5,
+              "gain": 0.95
+            },
+            {
+              "t": 80.0,
+              "az": 0.0,
+              "el": -0.3,
+              "dist": 0.5,
+              "gain": 0.95
+            },
+            {
+              "t": 85.0,
+              "az": 0.0,
+              "el": -0.3,
+              "dist": 0.5,
+              "gain": 0.95
+            },
+            {
+              "t": 90.0,
+              "az": 0.0,
+              "el": -0.3,
+              "dist": 0.5,
+              "gain": 0.95
+            },
+            {
+              "t": 95.0,
+              "az": 0.0,
+              "el": -0.3,
+              "dist": 0.5,
+              "gain": 0.95
+            },
+            {
+              "t": 100.0,
+              "az": 0.0,
+              "el": -0.3,
+              "dist": 0.5,
+              "gain": 0.95
+            },
+            {
+              "t": 105.0,
+              "az": 0.0,
+              "el": -0.3,
+              "dist": 0.5,
+              "gain": 0.95
+            },
+            {
+              "t": 110.0,
+              "az": 0.0,
+              "el": -0.3,
+              "dist": 0.5,
+              "gain": 0.95
+            },
+            {
+              "t": 115.0,
+              "az": 0.0,
+              "el": -0.3,
+              "dist": 0.5,
+              "gain": 0.95
+            },
+            {
+              "t": 120.0,
+              "az": 0.0,
+              "el": -0.3,
+              "dist": 0.5,
+              "gain": 0.95
+            },
+            {
+              "t": 125.0,
+              "az": 0.0,
+              "el": -0.3,
+              "dist": 0.5,
+              "gain": 0.95
+            },
+            {
+              "t": 130.0,
+              "az": 0.0,
+              "el": -0.3,
+              "dist": 0.5,
+              "gain": 0.95
+            },
+            {
+              "t": 135.0,
+              "az": 0.0,
+              "el": -0.3,
+              "dist": 0.5,
+              "gain": 0.95
+            },
+            {
+              "t": 140.0,
+              "az": 0.0,
+              "el": -0.3,
+              "dist": 0.5,
+              "gain": 0.95
+            },
+            {
+              "t": 145.0,
+              "az": 0.0,
+              "el": -0.3,
+              "dist": 0.5,
+              "gain": 0.95
+            },
+            {
+              "t": 150.0,
+              "az": 0.0,
+              "el": -0.3,
+              "dist": 0.5,
+              "gain": 0.95
+            },
+            {
+              "t": 155.0,
+              "az": 0.0,
+              "el": -0.3,
+              "dist": 0.5,
+              "gain": 0.95
+            },
+            {
+              "t": 160.0,
+              "az": 0.0,
+              "el": -0.3,
+              "dist": 0.5,
+              "gain": 0.95
+            },
+            {
+              "t": 165.0,
+              "az": 0.0,
+              "el": -0.3,
+              "dist": 0.5,
+              "gain": 0.95
+            },
+            {
+              "t": 170.0,
+              "az": 0.0,
+              "el": -0.3,
+              "dist": 0.5,
+              "gain": 0.95
+            },
+            {
+              "t": 175.0,
+              "az": 0.0,
+              "el": -0.3,
+              "dist": 0.5,
+              "gain": 0.9
+            }
+          ]
+        }
+      ],
+      "rule_score": 6.943,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 0.0,
+        "direction_coherence": 1.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 1.943
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-meta-03",
+      "category": "metaphor",
+      "status": "ok",
+      "elapsed_sec": 6.26,
+      "output": [
+        {
+          "label": "Tide",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -0.7853981633974483,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 1.0,
+              "az": -1.5707963267948966,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.5
+            }
+          ]
+        }
+      ],
+      "rule_score": 9.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 1.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-meta-04",
+      "category": "metaphor",
+      "status": "ok",
+      "elapsed_sec": 3.16,
+      "output": [
+        {
+          "label": "anger",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -0.5,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 10.0,
+              "az": -0.5,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 30.0,
+              "az": -0.5,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 6.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 0.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-meta-05",
+      "category": "metaphor",
+      "status": "ok",
+      "elapsed_sec": 2.04,
+      "output": [
+        {
+          "label": "name",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -1.5707963267948966,
+              "el": 0.4636476090008061,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 2.0,
+      "rule_pass": false,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 0.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 0.0,
+        "envelope_coherence": 0.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-meta-06",
+      "category": "metaphor",
+      "status": "ok",
+      "elapsed_sec": 1.71,
+      "output": [
+        {
+          "label": "name",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -0.7853981633974483,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 3.0,
+      "rule_pass": false,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 1.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 0.0,
+        "envelope_coherence": 0.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-kren-01",
+      "category": "kr_en",
+      "status": "ok",
+      "elapsed_sec": 2.32,
+      "output": [
+        {
+          "label": "name",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -3.14159,
+              "el": -0.785398,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 2.0,
+      "rule_pass": false,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 0.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 0.0,
+        "envelope_coherence": 0.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-kren-02",
+      "category": "kr_en",
+      "status": "ok",
+      "elapsed_sec": 4.12,
+      "output": [
+        {
+          "label": "TrainApproach",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -0.25,
+              "el": 0.3,
+              "dist": 1.0,
+              "gain": 1.0
+            },
+            {
+              "t": 5.0,
+              "az": -0.75,
+              "el": 0.4,
+              "dist": 0.5,
+              "gain": 1.0
+            },
+            {
+              "t": 10.0,
+              "az": -0.75,
+              "el": 0.4,
+              "dist": 0.25,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 8.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 1.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 1.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-kren-03",
+      "category": "kr_en",
+      "status": "ok",
+      "elapsed_sec": 3.02,
+      "output": [
+        {
+          "label": "helicopter",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -0.785398163,
+              "el": 1.5707963267948966,
+              "dist": 1.0,
+              "gain": 1.0
+            },
+            {
+              "t": 5.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 6.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 1.0,
+        "direction_coherence": 1.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 0.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-kren-04",
+      "category": "kr_en",
+      "status": "ok",
+      "elapsed_sec": 2.95,
+      "output": [
+        {
+          "label": "Front",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 1.0
+            },
+            {
+              "t": 15.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.0
+            }
+          ]
+        }
+      ],
+      "rule_score": 7.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 1.0,
+        "dynamic_range": 0.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-edge-01",
+      "category": "edge",
+      "status": "ok",
+      "elapsed_sec": 1.4,
+      "output": [
+        {
+          "label": "name",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.5
+            }
+          ]
+        }
+      ],
+      "rule_score": 10.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-edge-02",
+      "category": "edge",
+      "status": "ok",
+      "elapsed_sec": 10.05,
+      "output": [
+        {
+          "label": "beep",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 1.0
+            },
+            {
+              "t": 0.1,
+              "az": 0.1,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 1.0
+            },
+            {
+              "t": 0.2,
+              "az": 0.2,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 1.0
+            },
+            {
+              "t": 0.3,
+              "az": 0.3,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 1.0
+            },
+            {
+              "t": 0.4,
+              "az": 0.4,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 1.0
+            },
+            {
+              "t": 0.5,
+              "az": 0.5,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 1.0
+            },
+            {
+              "t": 0.6,
+              "az": 0.6,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 1.0
+            },
+            {
+              "t": 0.7,
+              "az": 0.7,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 1.0
+            },
+            {
+              "t": 0.8,
+              "az": 0.8,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 1.0
+            },
+            {
+              "t": 0.9,
+              "az": 0.9,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 1.0
+            },
+            {
+              "t": 1.0,
+              "az": 1.0,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 1.0
+            }
+          ]
+        }
+      ],
+      "rule_score": 7.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 0.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 1.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-edge-03",
+      "category": "edge",
+      "status": "ok",
+      "elapsed_sec": 1.39,
+      "output": [
+        {
+          "label": "ambient",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.0,
+              "gain": 1.0
+            }
+          ]
+        }
+      ],
+      "rule_score": 10.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-edge-04",
+      "category": "edge",
+      "status": "ok",
+      "elapsed_sec": 2.44,
+      "output": [
+        {
+          "label": "footstep",
+          "keyframes": [
+            {
+              "t": 0.5,
+              "az": -3.14159,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 1.5,
+              "az": -3.14159,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 3.0,
+      "rule_pass": false,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 1.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 0.0,
+        "envelope_coherence": 0.0
+      },
+      "az_mae": null
+    }
+  ]
+}

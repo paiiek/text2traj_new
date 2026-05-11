@@ -515,6 +515,7 @@ class LocalBackend(BackendInterface):
         do_sample: bool = False,
         temperature: float = 1.0,
         top_p: float = 1.0,
+        repetition_penalty: float = 1.0,
     ) -> None:
         self._adapter_path = str(adapter_path) if adapter_path else ""
         self._base_model_id = base_model_id
@@ -523,6 +524,7 @@ class LocalBackend(BackendInterface):
         self._do_sample = do_sample
         self._temperature = temperature
         self._top_p = top_p
+        self._repetition_penalty = repetition_penalty
         # Lazy: model + tokenizer loaded on first call
         self._model: Any = None
         self._tokenizer: Any = None
@@ -611,6 +613,8 @@ class LocalBackend(BackendInterface):
             if self._do_sample:
                 gen_kwargs["temperature"] = self._temperature
                 gen_kwargs["top_p"] = self._top_p
+            if self._repetition_penalty > 1.0:
+                gen_kwargs["repetition_penalty"] = self._repetition_penalty
             output_ids = self._model.generate(input_ids, **gen_kwargs)
         new_tokens = output_ids[0][input_ids.shape[-1]:]
         return self._tokenizer.decode(new_tokens, skip_special_tokens=True)

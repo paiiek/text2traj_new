@@ -1,0 +1,512 @@
+{
+  "adapter_path": "train/adapters/run9/final_epoch3",
+  "base_model": "Qwen/Qwen2.5-3B-Instruct",
+  "ac_status": "MISSED",
+  "rule_based": {
+    "n_total": 20,
+    "n_pass": 9,
+    "pass_rate": 0.45,
+    "kr_en_pass": 2,
+    "kr_en_total": 4
+  },
+  "wall_clock_sec": 85.6,
+  "results": [
+    {
+      "id": "ood-r1exp-poet-01",
+      "category": "poetic",
+      "status": "ok",
+      "elapsed_sec": 8.76,
+      "output": [
+        {
+          "label": "source_0",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -3.14159,
+              "el": 0.785398,
+              "dist": 0.6,
+              "gain": 0.7
+            }
+          ]
+        }
+      ],
+      "rule_score": 9.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 1.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-poet-02",
+      "category": "poetic",
+      "status": "error",
+      "error": "BackendError: model output contained no JSON: no valid JSON found in: '{\\n    \"sources\": [\\n        {\\n            \"label\": \"Ambient Sound\",\\n            \"keyframes\": [\\n                {\\n                    \"t\": 0.0,\\n                    \"az\": -0.785398163,\\n                  '",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/seung/mmhoa/claude_text2traj/claude_text2traj/backends/local.py\", line 637, in generate_sources\n    payload = _extract_json(raw)\n              ^^^^^^^^^^^^^^^^^^\n  File \"/home/seung/mmhoa/claude_text2traj/claude_text2traj/backends/local.py\", line 422, in _extract_json\n    raise ValueError(f\"no valid JSON found in: {text[:200]!r}\")\nValueError: no valid JSON found in: '{\\n    \"sources\": [\\n        {\\n            \"label\": \"Ambient Sound\",\\n            \"keyframes\": [\\n                {\\n                    \"t\": 0.0,\\n                    \"az\": -0.785398163,\\n                  '\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/seung/mmhoa/claude_text2traj/eval/run_phase6.py\", line 188, in main\n    local_out = backend.generate_sources(text)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/seung/mmhoa/claude_text2traj/claude_text2traj/backends/local.py\", line 639, in generate_sources\n    raise BackendError(f\"model output contained no JSON: {e}\") from e\nclaude_text2traj.errors.BackendError: model output contained no JSON: no valid JSON found in: '{\\n    \"sources\": [\\n        {\\n            \"label\": \"Ambient Sound\",\\n            \"keyframes\": [\\n                {\\n                    \"t\": 0.0,\\n                    \"az\": -0.785398163,\\n                  '\n",
+      "rule_score": null,
+      "rule_pass": false,
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-poet-03",
+      "category": "poetic",
+      "status": "error",
+      "error": "BackendError: model output contained no JSON: no valid JSON found in: '{\"sources\": [{\"label\": \"Rain Attic Window\", \"keyframes\": [{\"t\": 0.0, \"az\": -1.570796327, \"el\": 0.785398163, \"dist\": 3.0, \"gain\": 1.0}, { \"t\": 60.0, \"az\": -1.570796327 + (Math.random() * 0.7) - (Math.r'",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/seung/mmhoa/claude_text2traj/claude_text2traj/backends/local.py\", line 637, in generate_sources\n    payload = _extract_json(raw)\n              ^^^^^^^^^^^^^^^^^^\n  File \"/home/seung/mmhoa/claude_text2traj/claude_text2traj/backends/local.py\", line 422, in _extract_json\n    raise ValueError(f\"no valid JSON found in: {text[:200]!r}\")\nValueError: no valid JSON found in: '{\"sources\": [{\"label\": \"Rain Attic Window\", \"keyframes\": [{\"t\": 0.0, \"az\": -1.570796327, \"el\": 0.785398163, \"dist\": 3.0, \"gain\": 1.0}, { \"t\": 60.0, \"az\": -1.570796327 + (Math.random() * 0.7) - (Math.r'\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/seung/mmhoa/claude_text2traj/eval/run_phase6.py\", line 188, in main\n    local_out = backend.generate_sources(text)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/seung/mmhoa/claude_text2traj/claude_text2traj/backends/local.py\", line 639, in generate_sources\n    raise BackendError(f\"model output contained no JSON: {e}\") from e\nclaude_text2traj.errors.BackendError: model output contained no JSON: no valid JSON found in: '{\"sources\": [{\"label\": \"Rain Attic Window\", \"keyframes\": [{\"t\": 0.0, \"az\": -1.570796327, \"el\": 0.785398163, \"dist\": 3.0, \"gain\": 1.0}, { \"t\": 60.0, \"az\": -1.570796327 + (Math.random() * 0.7) - (Math.r'\n",
+      "rule_score": null,
+      "rule_pass": false,
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-poet-04",
+      "category": "poetic",
+      "status": "error",
+      "error": "BackendError: model output contained no JSON: no valid JSON found in: '{\"sources\": [{\"label\": \"\", \"keyframes\": [{\"t\": 0.0, \"az\": -1.570796327, \"el\": 0.785398163, \"dist\": 3.0, \"gain\": 1.0}, {\"t\": 0.5, \"az\": -3.141592653589793 + (3.141592653589793 * 6) % (2 * 3.14159265358'",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/seung/mmhoa/claude_text2traj/claude_text2traj/backends/local.py\", line 637, in generate_sources\n    payload = _extract_json(raw)\n              ^^^^^^^^^^^^^^^^^^\n  File \"/home/seung/mmhoa/claude_text2traj/claude_text2traj/backends/local.py\", line 422, in _extract_json\n    raise ValueError(f\"no valid JSON found in: {text[:200]!r}\")\nValueError: no valid JSON found in: '{\"sources\": [{\"label\": \"\", \"keyframes\": [{\"t\": 0.0, \"az\": -1.570796327, \"el\": 0.785398163, \"dist\": 3.0, \"gain\": 1.0}, {\"t\": 0.5, \"az\": -3.141592653589793 + (3.141592653589793 * 6) % (2 * 3.14159265358'\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/seung/mmhoa/claude_text2traj/eval/run_phase6.py\", line 188, in main\n    local_out = backend.generate_sources(text)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/seung/mmhoa/claude_text2traj/claude_text2traj/backends/local.py\", line 639, in generate_sources\n    raise BackendError(f\"model output contained no JSON: {e}\") from e\nclaude_text2traj.errors.BackendError: model output contained no JSON: no valid JSON found in: '{\"sources\": [{\"label\": \"\", \"keyframes\": [{\"t\": 0.0, \"az\": -1.570796327, \"el\": 0.785398163, \"dist\": 3.0, \"gain\": 1.0}, {\"t\": 0.5, \"az\": -3.141592653589793 + (3.141592653589793 * 6) % (2 * 3.14159265358'\n",
+      "rule_score": null,
+      "rule_pass": false,
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-poet-05",
+      "category": "poetic",
+      "status": "error",
+      "error": "BackendError: model output contained no JSON: no valid JSON found in: '{\\n    \"sources\": [\\n        {\\n            \"label\": \"Fog\",\\n            \"keyframes\": [\\n                {\\n                    \"t\": 0.0,\\n                    \"az\": -0.785398163,\\n                    \"el\": 0.'",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/seung/mmhoa/claude_text2traj/claude_text2traj/backends/local.py\", line 637, in generate_sources\n    payload = _extract_json(raw)\n              ^^^^^^^^^^^^^^^^^^\n  File \"/home/seung/mmhoa/claude_text2traj/claude_text2traj/backends/local.py\", line 422, in _extract_json\n    raise ValueError(f\"no valid JSON found in: {text[:200]!r}\")\nValueError: no valid JSON found in: '{\\n    \"sources\": [\\n        {\\n            \"label\": \"Fog\",\\n            \"keyframes\": [\\n                {\\n                    \"t\": 0.0,\\n                    \"az\": -0.785398163,\\n                    \"el\": 0.'\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/seung/mmhoa/claude_text2traj/eval/run_phase6.py\", line 188, in main\n    local_out = backend.generate_sources(text)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/seung/mmhoa/claude_text2traj/claude_text2traj/backends/local.py\", line 639, in generate_sources\n    raise BackendError(f\"model output contained no JSON: {e}\") from e\nclaude_text2traj.errors.BackendError: model output contained no JSON: no valid JSON found in: '{\\n    \"sources\": [\\n        {\\n            \"label\": \"Fog\",\\n            \"keyframes\": [\\n                {\\n                    \"t\": 0.0,\\n                    \"az\": -0.785398163,\\n                    \"el\": 0.'\n",
+      "rule_score": null,
+      "rule_pass": false,
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-poet-06",
+      "category": "poetic",
+      "status": "ok",
+      "elapsed_sec": 5.24,
+      "output": [
+        {
+          "label": "Rooftop Antenna Hum",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -2.35619449,
+              "el": 0.7,
+              "dist": 0.6,
+              "gain": 0.9
+            },
+            {
+              "t": 10.0,
+              "az": -0.785398163,
+              "el": 0.7,
+              "dist": 0.6,
+              "gain": 0.9
+            },
+            {
+              "t": 20.0,
+              "az": 0,
+              "el": 0.7,
+              "dist": 0.6,
+              "gain": 0.9
+            },
+            {
+              "t": 30.0,
+              "az": 0.785398163,
+              "el": 0.7,
+              "dist": 0.6,
+              "gain": 0.9
+            },
+            {
+              "t": 40.0,
+              "az": 2.35619449,
+              "el": 0.7,
+              "dist": 0.6,
+              "gain": 0.9
+            }
+          ]
+        }
+      ],
+      "rule_score": 9.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 1.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-meta-01",
+      "category": "metaphor",
+      "status": "error",
+      "error": "BackendError: model output contained no JSON: no valid JSON found in: '{\"sources\": [{\"label\": \"Loneliness Moving Through House\", \"keyframes\": [{\"t\": 0.0, \"az\": -0.7853981634, \"el\": 0.4636456694, \"dist\": 0.5, \"gain\": 0.8}, {\"t\": 5.0, \"az\": -1.5707963268, \"el\": 0.463645669'",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/seung/mmhoa/claude_text2traj/claude_text2traj/backends/local.py\", line 637, in generate_sources\n    payload = _extract_json(raw)\n              ^^^^^^^^^^^^^^^^^^\n  File \"/home/seung/mmhoa/claude_text2traj/claude_text2traj/backends/local.py\", line 422, in _extract_json\n    raise ValueError(f\"no valid JSON found in: {text[:200]!r}\")\nValueError: no valid JSON found in: '{\"sources\": [{\"label\": \"Loneliness Moving Through House\", \"keyframes\": [{\"t\": 0.0, \"az\": -0.7853981634, \"el\": 0.4636456694, \"dist\": 0.5, \"gain\": 0.8}, {\"t\": 5.0, \"az\": -1.5707963268, \"el\": 0.463645669'\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/seung/mmhoa/claude_text2traj/eval/run_phase6.py\", line 188, in main\n    local_out = backend.generate_sources(text)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/seung/mmhoa/claude_text2traj/claude_text2traj/backends/local.py\", line 639, in generate_sources\n    raise BackendError(f\"model output contained no JSON: {e}\") from e\nclaude_text2traj.errors.BackendError: model output contained no JSON: no valid JSON found in: '{\"sources\": [{\"label\": \"Loneliness Moving Through House\", \"keyframes\": [{\"t\": 0.0, \"az\": -0.7853981634, \"el\": 0.4636456694, \"dist\": 0.5, \"gain\": 0.8}, {\"t\": 5.0, \"az\": -1.5707963268, \"el\": 0.463645669'\n",
+      "rule_score": null,
+      "rule_pass": false,
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-meta-02",
+      "category": "metaphor",
+      "status": "ok",
+      "elapsed_sec": 2.47,
+      "output": [
+        {
+          "label": "fear approaching",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -2.35619449,
+              "el": 0.0,
+              "dist": 0.7,
+              "gain": 0.9
+            },
+            {
+              "t": 6.0,
+              "az": -1.570796327,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 6.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 1.0,
+        "direction_coherence": 1.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 0.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-meta-03",
+      "category": "metaphor",
+      "status": "ok",
+      "elapsed_sec": 10.95,
+      "output": [
+        {
+          "label": "Tide Sound",
+          "keyframes": [
+            {
+              "t": 0,
+              "az": -2.35619449,
+              "el": -0.523598776,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 3.0,
+      "rule_pass": false,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 1.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 0.0,
+        "envelope_coherence": 0.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-meta-04",
+      "category": "metaphor",
+      "status": "error",
+      "error": "BackendError: model output contained no JSON: no valid JSON found in: '{\"sources\": [{\"label\": \"anger\", \"keyframes\": [{\"t\": 0.0, \"az\": -2.35619449, \"el\": 0.0, \"dist\": 0.7, \"gain\": 0.9}, { \"t\": 60.0, \"az\": -1.570796327 + (Math.random() - 0.5) * 0.1, \"el\": 0.0, \"dist\": 0.5,'",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/seung/mmhoa/claude_text2traj/claude_text2traj/backends/local.py\", line 637, in generate_sources\n    payload = _extract_json(raw)\n              ^^^^^^^^^^^^^^^^^^\n  File \"/home/seung/mmhoa/claude_text2traj/claude_text2traj/backends/local.py\", line 422, in _extract_json\n    raise ValueError(f\"no valid JSON found in: {text[:200]!r}\")\nValueError: no valid JSON found in: '{\"sources\": [{\"label\": \"anger\", \"keyframes\": [{\"t\": 0.0, \"az\": -2.35619449, \"el\": 0.0, \"dist\": 0.7, \"gain\": 0.9}, { \"t\": 60.0, \"az\": -1.570796327 + (Math.random() - 0.5) * 0.1, \"el\": 0.0, \"dist\": 0.5,'\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/seung/mmhoa/claude_text2traj/eval/run_phase6.py\", line 188, in main\n    local_out = backend.generate_sources(text)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/seung/mmhoa/claude_text2traj/claude_text2traj/backends/local.py\", line 639, in generate_sources\n    raise BackendError(f\"model output contained no JSON: {e}\") from e\nclaude_text2traj.errors.BackendError: model output contained no JSON: no valid JSON found in: '{\"sources\": [{\"label\": \"anger\", \"keyframes\": [{\"t\": 0.0, \"az\": -2.35619449, \"el\": 0.0, \"dist\": 0.7, \"gain\": 0.9}, { \"t\": 60.0, \"az\": -1.570796327 + (Math.random() - 0.5) * 0.1, \"el\": 0.0, \"dist\": 0.5,'\n",
+      "rule_score": null,
+      "rule_pass": false,
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-meta-05",
+      "category": "metaphor",
+      "status": "ok",
+      "elapsed_sec": 2.42,
+      "output": [
+        {
+          "label": "name",
+          "keyframes": [
+            {
+              "t": 3.46,
+              "az": -2.356,
+              "el": 1.27,
+              "dist": 0.9,
+              "gain": 0.6
+            },
+            {
+              "t": 6.92,
+              "az": -1.18,
+              "el": 0.64,
+              "dist": 0.7,
+              "gain": 0.7
+            }
+          ]
+        }
+      ],
+      "rule_score": 8.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 0.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-meta-06",
+      "category": "metaphor",
+      "status": "ok",
+      "elapsed_sec": 3.06,
+      "output": [
+        {
+          "label": "doorway",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -0.7853981634,
+              "el": 0.4636456694,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 0.5,
+              "az": -0.7853981634,
+              "el": 0.4636456694,
+              "dist": 0.5,
+              "gain": 0.8
+            }
+          ]
+        }
+      ],
+      "rule_score": 6.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 0.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-kren-01",
+      "category": "kr_en",
+      "status": "ok",
+      "elapsed_sec": 3.01,
+      "output": [
+        {
+          "label": "sound",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -2.35619449,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.8
+            },
+            {
+              "t": 1.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 0.9
+            }
+          ]
+        }
+      ],
+      "rule_score": 8.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 1.0,
+        "direction_coherence": 1.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-kren-02",
+      "category": "kr_en",
+      "status": "ok",
+      "elapsed_sec": 3.53,
+      "output": [
+        {
+          "label": "TrainApproach",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -0.7853981634,
+              "el": 0.0,
+              "dist": 1.0,
+              "gain": 1.0
+            },
+            {
+              "t": 5.0,
+              "az": -0.7853981634,
+              "el": 0.0,
+              "dist": 0.5,
+              "gain": 1.0
+            }
+          ]
+        }
+      ],
+      "rule_score": 8.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 1.0,
+        "direction_coherence": 1.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-kren-03",
+      "category": "kr_en",
+      "status": "ok",
+      "elapsed_sec": 6.16,
+      "output": [
+        {
+          "label": "helicopter",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -0.785398163,
+              "el": 1.5707963267948966,
+              "dist": 1.0,
+              "gain": 1.0
+            },
+            {
+              "t": 6.0,
+              "az": 0.0,
+              "el": 0.0,
+              "dist": 1.0,
+              "gain": 0.9
+            }
+          ]
+        }
+      ],
+      "rule_score": 5.0,
+      "rule_pass": false,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 1.0,
+        "direction_coherence": 0.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 0.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-kren-04",
+      "category": "kr_en",
+      "status": "error",
+      "error": "BackendError: model output contained no JSON: no valid JSON found in: '{\\n    \"sources\": [\\n        {\\n            \"label\": \"Front\",\\n            \"keyframes\": [\\n                {\\n                    \"t\": 0.0,\\n                    \"az\": 0.0,\\n                    \"el\": -0.373_ra'",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/seung/mmhoa/claude_text2traj/claude_text2traj/backends/local.py\", line 637, in generate_sources\n    payload = _extract_json(raw)\n              ^^^^^^^^^^^^^^^^^^\n  File \"/home/seung/mmhoa/claude_text2traj/claude_text2traj/backends/local.py\", line 422, in _extract_json\n    raise ValueError(f\"no valid JSON found in: {text[:200]!r}\")\nValueError: no valid JSON found in: '{\\n    \"sources\": [\\n        {\\n            \"label\": \"Front\",\\n            \"keyframes\": [\\n                {\\n                    \"t\": 0.0,\\n                    \"az\": 0.0,\\n                    \"el\": -0.373_ra'\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/seung/mmhoa/claude_text2traj/eval/run_phase6.py\", line 188, in main\n    local_out = backend.generate_sources(text)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/seung/mmhoa/claude_text2traj/claude_text2traj/backends/local.py\", line 639, in generate_sources\n    raise BackendError(f\"model output contained no JSON: {e}\") from e\nclaude_text2traj.errors.BackendError: model output contained no JSON: no valid JSON found in: '{\\n    \"sources\": [\\n        {\\n            \"label\": \"Front\",\\n            \"keyframes\": [\\n                {\\n                    \"t\": 0.0,\\n                    \"az\": 0.0,\\n                    \"el\": -0.373_ra'\n",
+      "rule_score": null,
+      "rule_pass": false,
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-edge-01",
+      "category": "edge",
+      "status": "error",
+      "error": "BackendError: model output contained no JSON: no valid JSON found in: '{\"sources\": [{\"label\": \"static broadband\", \"keyframes\": [{\"t\": 0.0, \"az\": -1.570796327, \"el\": 0.0, \"dist\": 0.5, \"gain\": 0.8}, { \"t\": 10.0, \"az\": -1.570796327 + (Math.random() * 3.141592653589793), \"el'",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/seung/mmhoa/claude_text2traj/claude_text2traj/backends/local.py\", line 637, in generate_sources\n    payload = _extract_json(raw)\n              ^^^^^^^^^^^^^^^^^^\n  File \"/home/seung/mmhoa/claude_text2traj/claude_text2traj/backends/local.py\", line 422, in _extract_json\n    raise ValueError(f\"no valid JSON found in: {text[:200]!r}\")\nValueError: no valid JSON found in: '{\"sources\": [{\"label\": \"static broadband\", \"keyframes\": [{\"t\": 0.0, \"az\": -1.570796327, \"el\": 0.0, \"dist\": 0.5, \"gain\": 0.8}, { \"t\": 10.0, \"az\": -1.570796327 + (Math.random() * 3.141592653589793), \"el'\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/seung/mmhoa/claude_text2traj/eval/run_phase6.py\", line 188, in main\n    local_out = backend.generate_sources(text)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/seung/mmhoa/claude_text2traj/claude_text2traj/backends/local.py\", line 639, in generate_sources\n    raise BackendError(f\"model output contained no JSON: {e}\") from e\nclaude_text2traj.errors.BackendError: model output contained no JSON: no valid JSON found in: '{\"sources\": [{\"label\": \"static broadband\", \"keyframes\": [{\"t\": 0.0, \"az\": -1.570796327, \"el\": 0.0, \"dist\": 0.5, \"gain\": 0.8}, { \"t\": 10.0, \"az\": -1.570796327 + (Math.random() * 3.141592653589793), \"el'\n",
+      "rule_score": null,
+      "rule_pass": false,
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-edge-02",
+      "category": "edge",
+      "status": "ok",
+      "elapsed_sec": 2.85,
+      "output": [
+        {
+          "label": "source_0",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": -3.14159,
+              "el": 0.785398,
+              "dist": 0.6,
+              "gain": 0.9
+            },
+            {
+              "t": 1.0,
+              "az": 5.31e-07,
+              "el": 0.785398,
+              "dist": 0.6,
+              "gain": 0.9
+            }
+          ]
+        }
+      ],
+      "rule_score": 8.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 1.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 1.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-edge-03",
+      "category": "edge",
+      "status": "ok",
+      "elapsed_sec": 2.14,
+      "output": [
+        {
+          "label": "ambient sound source",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "az": 0.3490674501394311,
+              "el": -0.1745329251602586,
+              "dist": 0.0,
+              "gain": 1.0
+            }
+          ]
+        }
+      ],
+      "rule_score": 10.0,
+      "rule_pass": true,
+      "rule_breakdown": {
+        "structural_validity": 2.0,
+        "count_in_band": 2.0,
+        "direction_coherence": 2.0,
+        "dynamic_range": 2.0,
+        "envelope_coherence": 2.0
+      },
+      "az_mae": null
+    },
+    {
+      "id": "ood-r1exp-edge-04",
+      "category": "edge",
+      "status": "error",
+      "error": "BackendError: model output contained no JSON: no valid JSON found in: '{\"sources\": [{\"label\": \"footstep\", \"keyframes\": [{\"t\": 0.3, \"az\": -M_PI / 4, \"el\": M_PI / 6, \"dist\": 0.7, \"gain\": 1.0}, {\"t\": 1.0, \"az\": -M_PI / 4, \"el\": M_PI / 6, \"dist\": 0.7, \"gain\": 1.0}]方}}]'",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/seung/mmhoa/claude_text2traj/claude_text2traj/backends/local.py\", line 637, in generate_sources\n    payload = _extract_json(raw)\n              ^^^^^^^^^^^^^^^^^^\n  File \"/home/seung/mmhoa/claude_text2traj/claude_text2traj/backends/local.py\", line 422, in _extract_json\n    raise ValueError(f\"no valid JSON found in: {text[:200]!r}\")\nValueError: no valid JSON found in: '{\"sources\": [{\"label\": \"footstep\", \"keyframes\": [{\"t\": 0.3, \"az\": -M_PI / 4, \"el\": M_PI / 6, \"dist\": 0.7, \"gain\": 1.0}, {\"t\": 1.0, \"az\": -M_PI / 4, \"el\": M_PI / 6, \"dist\": 0.7, \"gain\": 1.0}]方}}]'\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/seung/mmhoa/claude_text2traj/eval/run_phase6.py\", line 188, in main\n    local_out = backend.generate_sources(text)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/seung/mmhoa/claude_text2traj/claude_text2traj/backends/local.py\", line 639, in generate_sources\n    raise BackendError(f\"model output contained no JSON: {e}\") from e\nclaude_text2traj.errors.BackendError: model output contained no JSON: no valid JSON found in: '{\"sources\": [{\"label\": \"footstep\", \"keyframes\": [{\"t\": 0.3, \"az\": -M_PI / 4, \"el\": M_PI / 6, \"dist\": 0.7, \"gain\": 1.0}, {\"t\": 1.0, \"az\": -M_PI / 4, \"el\": M_PI / 6, \"dist\": 0.7, \"gain\": 1.0}]方}}]'\n",
+      "rule_score": null,
+      "rule_pass": false,
+      "az_mae": null
+    }
+  ]
+}
